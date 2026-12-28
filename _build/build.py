@@ -14,6 +14,8 @@ GITHUB = "https://github.com/Lune-Macro/Lune-Macro"
 RELEASES = DATA["releases"]
 LATEST = RELEASES[0]
 DL_URL = DATA.get("download_url")
+DL_VERSION = DATA.get("download_version")
+DL_REL = next((r for r in RELEASES if r["version"] == DL_VERSION), LATEST) if DL_VERSION else LATEST
 e = html.escape
 
 def date(s):
@@ -44,7 +46,7 @@ def shot(name, alt, eager=False, cap=None):
 def download_button(big=False):
     cls = "btn btn-primary" + ("" if big else "")
     if DL_URL:
-        return f'<a class="{cls}" href="{e(DL_URL)}" download>{ic("download")}Download Lune v{e(LATEST["version"])}</a>'
+        return f'<a class="{cls}" href="{e(DL_URL)}" download>{ic("download")}Download Lune v{e(DL_VERSION or LATEST["version"])}</a>'
     # Placeholder until the first public release: set download_url in _build/releases.json
     return f'<a class="btn" aria-disabled="true" role="link" tabindex="-1">{ic("download")}Download not available yet</a>'
 
@@ -174,7 +176,7 @@ home = f"""
         <a class="btn btn-primary" href="/download/">{ic("download")}Download</a>
         <a class="btn btn-line" href="{DISCORD}" target="_blank" rel="noopener">{ic("discord")}Join the Discord</a>
       </div>
-      <p class="cta-note"><b>v{e(LATEST['version'])}</b> {e(LATEST['kind'].lower())} · {date(LATEST['date'])} · No public download yet</p>
+      <p class="cta-note"><b>v{e(DL_REL['version'])}</b> {e(DL_REL['kind'].lower())} · {date(DL_REL['date'])} · {"Free download for Windows" if DL_URL else "No public download yet"}</p>
     </div>
     <div class="hero-shot">{shot("hive", "Lune's Hive Builder showing a full hive (sample data)", eager=True)}</div>
   </div>
@@ -331,11 +333,11 @@ download = f"""
 <section class="phead"><div class="wrap"><span class="eyebrow">Download</span><h1>Get Lune.</h1><p>Free for Windows 10 and 11.</p></div></section>
 <section class="section" style="border-top:0;padding-top:48px"><div class="wrap dl">
   <div class="dl-card">
-    <div class="dl-top"><img src="/assets/img/icon-192.png" width="72" height="72" alt=""><div><h2>Lune v{e(LATEST['version'])}</h2>{ver_meta(LATEST)}</div></div>
+    <div class="dl-top"><img src="/assets/img/icon-192.png" width="72" height="72" alt=""><div><h2>Lune v{e(DL_REL['version'])}</h2>{ver_meta(DL_REL)}</div></div>
     <div class="dl-body">
       {download_button(True)}
       {DL_NOTICE}
-      <div class="cta" style="margin-top:16px"><a class="btn btn-line btn-sm" href="{DISCORD}" target="_blank" rel="noopener">{ic("discord")}Get notified on Discord</a><a class="link arrow" href="/changelog/">What's in v{e(LATEST['version'])}</a></div>
+      <div class="cta" style="margin-top:16px"><a class="btn btn-line btn-sm" href="{DISCORD}" target="_blank" rel="noopener">{ic("discord")}Get notified on Discord</a><a class="link arrow" href="/changelog/">What's in v{e(DL_REL['version'])}</a></div>
     </div>
   </div>
   <div>
@@ -369,7 +371,7 @@ download = f"""
 <section class="section alt tight"><div class="wrap"><span class="idx">PREVIOUS VERSIONS</span><h2 style="margin:12px 0 12px">Older downloads</h2>
 <p class="muted" style="margin:0">None yet: v0.11.0 is the first public build. Earlier test builds weren't published. Their notes are in the <a class="link" href="/changelog/">changelog</a>.</p></div></section>
 """
-page("download", "/download/", "Download", f"Download Lune for Windows. Current build v{LATEST['version']}, release status, system requirements and install steps.", download)
+page("download", "/download/", "Download", f"Download Lune for Windows. Current download v{DL_REL['version']}, release status, system requirements and install steps.", download)
 
 # =====================================================================
 # CHANGELOG

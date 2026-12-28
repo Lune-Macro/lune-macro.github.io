@@ -2,6 +2,54 @@
   "download_url": "/download/Lune-v0.11.0.exe",
   "releases": [
     {
+      "version": "0.11.4",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Hive Builder comb cells.",
+      "changes": [
+        [
+          "improved",
+          "Bee icons sit whole inside their comb cell, which takes on the icon's own background colours, so there's no cropped square."
+        ]
+      ]
+    },
+    {
+      "version": "0.11.5",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Hotkeys fixed.",
+      "changes": [
+        [
+          "fixed",
+          "F1/F2/F3 didn't work when another program (like Natro) already used those keys. Lune now watches the keyboard the way AutoHotkey does, so they work regardless."
+        ]
+      ]
+    },
+    {
+      "version": "0.12.0",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "New Progress tab.",
+      "changes": [
+        [
+          "new",
+          "Progress tab with a staged progression guide (stages 2–6 from a BSS progression guide video: gear, honey costs and materials, swap recommendations, bees to get, a Petal Belt vs Diamond Mask comparison, coconut gear and the 40 gifted types plan). Stage 1 is left for your own items because the guide's version isn't readable."
+        ],
+        [
+          "new",
+          "Mark items done, skip them, add notes, add your own goals and reorder them, and keep several progression profiles."
+        ],
+        [
+          "new",
+          "Materials page: what everything you haven't finished still needs, what you have (shared with your Collect inventory), what's saved for it and what's still to get."
+        ],
+        [
+          "new",
+          "Gifted types page: track gifted bee types toward 40, Star Eggs and Star Treats, with a button to fill it in from your saved hives."
+        ]
+      ]
+    },
+    {
       "version": "0.11.0",
       "date": "2026-12-28",
       "kind": "Early test build",
@@ -546,5 +594,6 @@
       ]
     }
   ],
-  "download_sha256": "7dc334b77dc120c1732595fd87266fa5167198e38a0c30143d5214f922a3010e"
+  "download_sha256": "7dc334b77dc120c1732595fd87266fa5167198e38a0c30143d5214f922a3010e",
+  "download_version": "0.11.0"
 }
