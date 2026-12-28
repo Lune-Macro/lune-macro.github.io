@@ -3,6 +3,22 @@
   "_download_url_note": "Set download_url to the real Lune.exe link (for example a GitHub release asset) when the first public build is published, then run: python3 _build/build.py",
   "releases": [
     {
+      "version": "0.9.2",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Macro settings get their own page.",
+      "changes": [
+        [
+          "changed",
+          "Hive slot, move speed and key delay moved from Settings → Profiles to a new Settings → Macro page."
+        ],
+        [
+          "changed",
+          "Discord message colours match the Lune logo's orange."
+        ]
+      ]
+    },
+    {
       "version": "0.9.1",
       "date": "2026-12-28",
       "kind": "Test build",
