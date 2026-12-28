@@ -3,6 +3,22 @@
   "_download_url_note": "Set download_url to the real Lune.exe link (for example a GitHub release asset) when the first public build is published, then run: python3 _build/build.py",
   "releases": [
     {
+      "version": "0.9.5",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Hives with fewer than 50 slots.",
+      "changes": [
+        [
+          "new",
+          "Set how many slots your hive has, from 1 to 50: use − and + in the Hive toolbar, click the count to type a number, or click the dashed + cell to unlock the next slot."
+        ],
+        [
+          "improved",
+          "Bee counts, empty slots and Fill all use your slot count. Removing a slot with a bee in it asks first, and Ctrl+Z undoes it."
+        ]
+      ]
+    },
+    {
       "version": "0.9.4",
       "date": "2026-12-28",
       "kind": "Test build",

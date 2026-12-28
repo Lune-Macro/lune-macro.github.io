@@ -418,7 +418,7 @@ DOCS = [
 <li><strong>Always on top:</strong> off by default. Click the pin in the top bar, or use the switch in the same settings page.</li>
 <li><strong>Text size:</strong> <kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>−</kbd> scales the interface from 90% to 175%; <kbd>Ctrl</kbd> + <kbd>0</kbd> resets it.</li></ul>"""),
   ("hive", "Hive Builder", """<p>Open <strong>Hive → Hive</strong>. You fill in your hive yourself; Lune never scans the game for it.</p>
-<ul><li>Click an empty slot to add a bee, or pick a bee on the left and click slots to fill them quickly.</li><li>Click a bee to set its level, gifted, mutation and beequip.</li>
+<ul><li>Set how many slots your hive has (1–50) with <strong>−</strong> and <strong>+</strong> in the toolbar, or click the dashed <strong>+</strong> cell to unlock the next one.</li><li>Click an empty slot to add a bee, or pick a bee on the left and click slots to fill them quickly.</li><li>Click a bee to set its level, gifted, mutation and beequip.</li>
 <li>Right-click for bulk actions. <kbd>Ctrl</kbd> + <kbd>A</kbd> selects all, <kbd>G</kbd> toggles gifted, <kbd>Del</kbd> removes, <kbd>Ctrl</kbd> + <kbd>Z</kbd> undoes.</li>
 <li>Drag bees to rearrange. <kbd>Ctrl</kbd> + scroll zooms.</li><li>Use the hive menu at the top to create, rename, duplicate or delete saved hives.</li></ul>
 <p>You can swap in your own bee pictures: put PNGs named after each bee in this folder and click <strong>Reload</strong>:</p><div class="code"><code>%APPDATA%\\Lune\\custom-bee-icons</code></div>"""),
