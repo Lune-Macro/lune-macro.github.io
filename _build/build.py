@@ -8,7 +8,7 @@ import json, html, datetime, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "_build" / "releases.json").read_text())
-SITE = "https://arc-macro.github.io"
+SITE = "https://lune-macro.github.io"
 DISCORD = "https://discord.gg/P6Z3xewhE6"
 RELEASES = DATA["releases"]
 LATEST = RELEASES[0]
