@@ -3,6 +3,26 @@
   "_download_url_note": "Set download_url to the real Lune.exe link (for example a GitHub release asset) when the first public build is published, then run: python3 _build/build.py",
   "releases": [
     {
+      "version": "0.9.1",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Discord messages post as your webhook.",
+      "changes": [
+        [
+          "changed",
+          "Discord messages now use the name and picture you gave the webhook in Discord, instead of always posting as \"Lune\"."
+        ],
+        [
+          "new",
+          "Optional custom sender name and picture in Settings → Notifications."
+        ],
+        [
+          "changed",
+          "Message colors match Lune's orange."
+        ]
+      ]
+    },
+    {
       "version": "0.9.0",
       "date": "2026-12-28",
       "kind": "Test build",
