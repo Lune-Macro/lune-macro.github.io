@@ -3,6 +3,18 @@
   "_download_url_note": "Set download_url to the real Lune.exe link (for example a GitHub release asset) when the first public build is published, then run: python3 _build/build.py",
   "releases": [
     {
+      "version": "0.9.7",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Sturdier hive banner check.",
+      "changes": [
+        [
+          "improved",
+          "The hive banner is recognised from any of its phrases (\"To Make Honey\", \"Collect Pollen\" or \"From Flower Fields\"), so it still counts when part of it is covered or cut off."
+        ]
+      ]
+    },
+    {
       "version": "0.9.6",
       "date": "2026-12-28",
       "kind": "Test build",
