@@ -3,6 +3,26 @@
   "_download_url_note": "Set download_url to the real Lune.exe link (for example a GitHub release asset) when the first public build is published, then run: python3 _build/build.py",
   "releases": [
     {
+      "version": "0.9.4",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Upright hive and better troubleshooting.",
+      "changes": [
+        [
+          "changed",
+          "The Hive Builder honeycomb stands upright like in the game, even in the small window. The layout button still switches to sideways."
+        ],
+        [
+          "new",
+          "Home → Tools → Check what Lune sees: runs every screen check the macro uses, logs the results and saves a screenshot."
+        ],
+        [
+          "improved",
+          "When Lune can't line up with the hive after a reset, the log says how close it got and a screenshot is saved for troubleshooting."
+        ]
+      ]
+    },
+    {
       "version": "0.9.3",
       "date": "2026-12-28",
       "kind": "Test build",
