@@ -215,7 +215,7 @@ home = f"""
       <p>Lune is in active development. Here is exactly what the current build does, and what is being built. No feature is listed as working until it actually ships.</p>
     </div>
     <div class="status">
-      <div><h3>Works today <span class="pill ok">v{e(LATEST['version'])}</span></h3>{status_list(WORKS, True)}</div>
+      <div><h3>Works today <span class="pill ok">v{e(DL_REL['version'])}</span></h3>{status_list(WORKS, True)}</div>
       <div><h3>Being built <span class="pill soon">In development</span></h3>{status_list(SOON, False)}
         <p class="muted small" style="margin-top:16px">The settings for these are already in the app, so your setup is ready when they ship.</p></div>
     </div>
