@@ -88,7 +88,16 @@
       let cur = targets[0];
       for (const t of targets) if (!t.hidden && t.offsetTop <= y) cur = t;
       links.forEach((a) => a.classList.remove(onClass));
-      const a = map.get(cur.id); if (a) { a.classList.add(onClass); if (a.closest(".subnav")) a.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+      const a = map.get(cur.id);
+      if (a) {
+        a.classList.add(onClass);
+        const bar = a.closest("ul");
+        if (a.closest(".subnav") && bar) { // keep the active tab visible by scrolling the bar only, never the page
+          const l = a.offsetLeft - bar.offsetLeft, r = l + a.offsetWidth;
+          if (l < bar.scrollLeft) bar.scrollLeft = l - 12;
+          else if (r > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = r - bar.clientWidth + 12;
+        }
+      }
     };
     addEventListener("scroll", update, { passive: true }); update();
   }

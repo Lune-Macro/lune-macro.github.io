@@ -72,7 +72,7 @@ def page(key, path, title, desc, body, extra_head=""):
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v={LATEST['version']}">
+<link rel="stylesheet" href="/assets/site.css?v={LATEST["version"]}b">
 {extra_head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -103,7 +103,7 @@ def page(key, path, title, desc, body, extra_head=""):
     <div class="foot-bot"><span>Lune v{e(LATEST['version'])} · {e(LATEST['kind'].lower())}, {date(LATEST['date'])}</span><span>Not affiliated with Roblox Corporation or Onett. Bee Swarm Simulator belongs to its owners.</span></div>
   </div>
 </footer>
-<script src="/assets/site.js?v={LATEST['version']}" defer></script>
+<script src="/assets/site.js?v={LATEST["version"]}b" defer></script>
 </body>
 </html>
 """
