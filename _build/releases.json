@@ -3,6 +3,18 @@
   "_download_url_note": "Set download_url to the real Lune.exe link (for example a GitHub release asset) when the first public build is published, then run: python3 _build/build.py",
   "releases": [
     {
+      "version": "0.9.3",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Easier decimal move speed.",
+      "changes": [
+        [
+          "improved",
+          "The move speed box takes any decimal (like 33.35), and its arrows step by 1 instead of 0.01."
+        ]
+      ]
+    },
+    {
       "version": "0.9.2",
       "date": "2026-12-28",
       "kind": "Test build",
