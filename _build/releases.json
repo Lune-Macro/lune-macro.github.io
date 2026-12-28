@@ -3,6 +3,18 @@
   "_download_url_note": "Set download_url to the real Lune.exe link (for example a GitHub release asset) when the first public build is published, then run: python3 _build/build.py",
   "releases": [
     {
+      "version": "0.10.1",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "One-click paste.",
+      "changes": [
+        [
+          "improved",
+          "Paste settings now applies whatever settings string you last copied straight away, with no text box."
+        ]
+      ]
+    },
+    {
       "version": "0.10.0",
       "date": "2026-12-28",
       "kind": "Test build",
