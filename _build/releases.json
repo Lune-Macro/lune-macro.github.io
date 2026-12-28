@@ -3,6 +3,22 @@
   "_download_url_note": "Set download_url to the real Lune.exe link (for example a GitHub release asset) when the first public build is published, then run: python3 _build/build.py",
   "releases": [
     {
+      "version": "0.9.9",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Your own gather patterns.",
+      "changes": [
+        [
+          "new",
+          "Import Natro-style .ahk gather patterns in Macro → Gather → Patterns. Lune does a dry run of each one first, refuses scripts it can't run or that never finish, and skips files that are copies of a pattern it already has."
+        ],
+        [
+          "new",
+          "Imported patterns appear under \"Your patterns\" in every slot's pattern list. Removing one puts slots that used it back on the field default."
+        ]
+      ]
+    },
+    {
       "version": "0.9.8",
       "date": "2026-12-28",
       "kind": "Test build",

@@ -410,6 +410,7 @@ DOCS = [
 <li>Pick up to 3 fields. Each uses that field's usual pattern, size and sprinkler spot unless you change them.</li>
 <li>Choose how long to stay (minutes) and when to leave (backpack %), then press <kbd>F1</kbd>.</li></ol>
 <p>Lune cycles through your fields: reset at the hive, travel there, place the sprinkler, gather, go back and make honey. Paths and patterns come from Natro Macro.</p>
+<p><strong>Your own patterns:</strong> in <strong>Macro → Gather → Patterns</strong>, click <strong>Import…</strong> and pick Natro-style <code>.ahk</code> pattern files. Lune test-runs each one before adding it and skips copies of patterns it already has. Imported patterns show under "Your patterns" in each slot's pattern list.</p>
 <div class="callout warn">Gathering is new. Haste buffs aren't detected yet, so walks are timed from your base speed; if Lune overshoots fields while hasted, that's why.</div>
 <h3>Settings for features still being built</h3><p>The <strong>Quests</strong> and <strong>Auto-collect</strong> pages, and the macro switches in the Kill tab, are saved now and used once those features ship. Each page says so at the top.</p>
 <h3>Profiles</h3><p>Save your whole macro setup as a profile in <strong>Settings → Profiles</strong> and load it again in one click. The dashboard shows which profile is loaded.</p>"""),
