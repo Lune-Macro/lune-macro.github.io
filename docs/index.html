@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=0.10.3b">
+<link rel="stylesheet" href="/assets/site.css?v=0.11.0b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -61,6 +61,10 @@
 <li>Pick up to 3 fields. Each uses that field's usual pattern, size and sprinkler spot unless you change them.</li>
 <li>Choose how long to stay (minutes) and when to leave (backpack %), then press <kbd>F1</kbd>.</li></ol>
 <p>Lune cycles through your fields: reset at the hive, travel there, place the sprinkler, gather, go back and make honey. Paths and patterns come from Natro Macro.</p>
+<h3>Quests</h3><ol><li>Turn on the quest givers you want in <strong>Macro → Quests</strong>.</li>
+<li>With Bee Swarm open, run <strong>Home → Tools → Check quests</strong> once: it opens your quest log and logs every goal Lune read.</li>
+<li>Start the macro. Between gather trips Lune reads your quests, hands in finished ones, picks up new ones and gathers where they need pollen or goo.</li></ol>
+<p>Goals Lune can't do yet (kills, items, tokens, the Wealth Clock) are shown as "You" on the Quests page.</p>
 <p><strong>Your own patterns:</strong> in <strong>Macro → Gather → Patterns</strong>, click <strong>Import…</strong> and pick Natro-style <code>.ahk</code> pattern files. Lune test-runs each one before adding it and skips copies of patterns it already has. Imported patterns show under "Your patterns" in each slot's pattern list.</p>
 <p><strong>Settings strings:</strong> each slot has <strong>Copy settings</strong> and <strong>Paste settings</strong>, using the same text as Natro's field settings, for example <code>{"Name":"Pine Tree","Pattern":"Kettle","PatternSize":"M","SprinklerLoc":"Upper Left",...}</code>. <strong>More options</strong> shows width, camera turns, sprinkler spot and distance, pattern flips and return method for that slot.</p>
 <div class="callout warn">Gathering is new. Haste buffs aren't detected yet, so walks are timed from your base speed; if Lune overshoots fields while hasted, that's why.</div>
@@ -89,7 +93,7 @@
 <details><summary>My settings were reset</summary><p>If the settings file gets damaged, Lune sets it aside and starts fresh rather than crashing. Restore a backup in Settings → Data. Backups are kept here:</p><div class="code"><code>%APPDATA%\Lune\backups</code></div></details>
 <details><summary>Discord updates don't arrive</summary><p>Click <strong>Send test message</strong> in Settings → Notifications. If nothing arrives, copy the webhook URL again from your Discord channel settings.</p></details></section><section id="faq" aria-labelledby="faq-h"><h2 id="faq-h">FAQ</h2><details><summary>Is Lune free?</summary><p>Yes.</p></details>
 <details><summary>Does Lune read Roblox's memory or inject anything?</summary><p>No. It only looks at the screen and presses keys, like you would.</p></details>
-<details><summary>Can Lune gather or do quests yet?</summary><p>Gathering, yes, as of v0.9.0 (still being tested). Quests aren't built yet.</p></details>
+<details><summary>Can Lune gather or do quests yet?</summary><p>Yes, both are new and being tested: gathering since v0.9.0 and quests since v0.11.0. For quests Lune does the pollen and goo goals; kills, items and tokens are listed for you.</p></details>
 <details><summary>Does it work on Mac or mobile?</summary><p>No, Lune is Windows only.</p></details>
 <details><summary>Where's the download?</summary><p>There's no public release yet. The <a class="link" href="/download/">download page</a> and the Discord will have it first.</p></details>
 <details><summary>Can I move my data to another PC?</summary><p>Yes. Make a backup in Settings → Data, copy it over and restore it there.</p></details></section></div>
@@ -105,9 +109,9 @@
       <div><h5>Help</h5><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/#troubleshooting">Troubleshooting</a></li><li><a href="/community/">Community</a></li></ul></div>
       <div><h5>Lune</h5><ul><li><a href="/about/">About</a></li><li><a href="https://discord.gg/P6Z3xewhE6" target="_blank" rel="noopener">Discord</a></li><li><a href="https://github.com/Lune-Macro/Lune-Macro" target="_blank" rel="noopener">Source code</a></li></ul></div>
     </div>
-    <div class="foot-bot"><span>Lune v0.10.3 · test build, Dec 28, 2026</span><span>Not affiliated with Roblox Corporation or Onett. Bee Swarm Simulator belongs to its owners.</span></div>
+    <div class="foot-bot"><span>Lune v0.11.0 · test build, Dec 28, 2026</span><span>Not affiliated with Roblox Corporation or Onett. Bee Swarm Simulator belongs to its owners.</span></div>
   </div>
 </footer>
-<script src="/assets/site.js?v=0.10.3b" defer></script>
+<script src="/assets/site.js?v=0.11.0b" defer></script>
 </body>
 </html>

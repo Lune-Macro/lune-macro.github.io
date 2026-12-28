@@ -3,6 +3,30 @@
   "_download_url_note": "Set download_url to the real Lune.exe link (for example a GitHub release asset) when the first public build is published, then run: python3 _build/build.py",
   "releases": [
     {
+      "version": "0.11.0",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Quests.",
+      "changes": [
+        [
+          "new",
+          "Quests for Spirit Bear, Polar Bear, Black Bear, Brown Bear, Riley Bee, Bucko Bee and Honey Bee. Between gather trips Lune reads your quest log with Windows' text reader, walks to givers to hand in and pick up quests, and gathers in the fields the quests need (by field or by colour)."
+        ],
+        [
+          "new",
+          "Macro → Quests shows each quest's goals, which ones are done, and which Lune does versus which are up to you (kills, items, tokens and so on, for now)."
+        ],
+        [
+          "new",
+          "Home → Tools → Check quests reads your quest log once and logs every goal, without walking anywhere."
+        ],
+        [
+          "improved",
+          "With quests on, Lune can run with no gather fields set: it gathers for quests and waits when none need gathering."
+        ]
+      ]
+    },
+    {
       "version": "0.10.3",
       "date": "2026-12-28",
       "kind": "Test build",

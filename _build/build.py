@@ -251,13 +251,14 @@ FEATS = [
  ("macro", "Macro automation", None, "home", "Lune's dashboard",
   "The macro runs from the dashboard or with your hotkeys, even while Roblox is focused. It only looks at the screen and presses keys, like you would.",
   [("Gathering: reset to hive, travel, sprinkler, pattern, return and convert (new, being tested)", 1),
+   ("Quests: read the quest log, hand in, pick up and gather for 7 givers (new, being tested)", 1),
    ("Natro Macro's paths for all 17 fields, walk or cannon, and all 12 of its patterns", 1),
    ("Finds the Roblox window and reads your honey with the OCR built into Windows", 1),
    ("Honey per hour and session time on the dashboard", 1),
    ("Discord webhook updates with screenshots, every few minutes", 1),
    ("Start, pause and stop on any of F1 to F12", 1),
    ("Setup tools: find Roblox, read honey, test movement, save a screenshot, send a test Discord message", 1),
-   ("Haste and speed-buff timing", 0), ("AI token gathering", 0), ("Quests, Spirit Bear first", 0), ("Auto-collect and boosts", 0)],
+   ("Haste and speed-buff timing", 0), ("AI token gathering", 0), ("Quest kills, items and Wealth Clock", 0), ("Auto-collect and boosts", 0)],
   "Gathering in testing"),
  ("hive", "Hive Builder", None, "hive", "Hive Builder with a full hive (sample data)",
   "A full 50-slot honeycomb you fill in yourself. Lune doesn't scan your hive: you're in control of what's recorded.",
@@ -410,6 +411,10 @@ DOCS = [
 <li>Pick up to 3 fields. Each uses that field's usual pattern, size and sprinkler spot unless you change them.</li>
 <li>Choose how long to stay (minutes) and when to leave (backpack %), then press <kbd>F1</kbd>.</li></ol>
 <p>Lune cycles through your fields: reset at the hive, travel there, place the sprinkler, gather, go back and make honey. Paths and patterns come from Natro Macro.</p>
+<h3>Quests</h3><ol><li>Turn on the quest givers you want in <strong>Macro → Quests</strong>.</li>
+<li>With Bee Swarm open, run <strong>Home → Tools → Check quests</strong> once: it opens your quest log and logs every goal Lune read.</li>
+<li>Start the macro. Between gather trips Lune reads your quests, hands in finished ones, picks up new ones and gathers where they need pollen or goo.</li></ol>
+<p>Goals Lune can't do yet (kills, items, tokens, the Wealth Clock) are shown as "You" on the Quests page.</p>
 <p><strong>Your own patterns:</strong> in <strong>Macro → Gather → Patterns</strong>, click <strong>Import…</strong> and pick Natro-style <code>.ahk</code> pattern files. Lune test-runs each one before adding it and skips copies of patterns it already has. Imported patterns show under "Your patterns" in each slot's pattern list.</p>
 <p><strong>Settings strings:</strong> each slot has <strong>Copy settings</strong> and <strong>Paste settings</strong>, using the same text as Natro's field settings, for example <code>{"Name":"Pine Tree","Pattern":"Kettle","PatternSize":"M","SprinklerLoc":"Upper Left",...}</code>. <strong>More options</strong> shows width, camera turns, sprinkler spot and distance, pattern flips and return method for that slot.</p>
 <div class="callout warn">Gathering is new. Haste buffs aren't detected yet, so walks are timed from your base speed; if Lune overshoots fields while hasted, that's why.</div>
@@ -447,7 +452,7 @@ DOCS = [
 <details><summary>Discord updates don't arrive</summary><p>Click <strong>Send test message</strong> in Settings → Notifications. If nothing arrives, copy the webhook URL again from your Discord channel settings.</p></details>"""),
   ("faq", "FAQ", """<details><summary>Is Lune free?</summary><p>Yes.</p></details>
 <details><summary>Does Lune read Roblox's memory or inject anything?</summary><p>No. It only looks at the screen and presses keys, like you would.</p></details>
-<details><summary>Can Lune gather or do quests yet?</summary><p>Gathering, yes, as of v0.9.0 (still being tested). Quests aren't built yet.</p></details>
+<details><summary>Can Lune gather or do quests yet?</summary><p>Yes, both are new and being tested: gathering since v0.9.0 and quests since v0.11.0. For quests Lune does the pollen and goo goals; kills, items and tokens are listed for you.</p></details>
 <details><summary>Does it work on Mac or mobile?</summary><p>No, Lune is Windows only.</p></details>
 <details><summary>Where's the download?</summary><p>There's no public release yet. The <a class="link" href="/download/">download page</a> and the Discord will have it first.</p></details>
 <details><summary>Can I move my data to another PC?</summary><p>Yes. Make a backup in Settings → Data, copy it over and restore it there.</p></details>"""),
