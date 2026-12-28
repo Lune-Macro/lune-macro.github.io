@@ -3,6 +3,22 @@
   "_download_url_note": "Set download_url to the real Lune.exe link (for example a GitHub release asset) when the first public build is published, then run: python3 _build/build.py",
   "releases": [
     {
+      "version": "0.10.3",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Stuck check, and a better hive direction check.",
+      "changes": [
+        [
+          "new",
+          "If neither honey nor pollen changes for 5 minutes (time paused doesn't count), Lune decides it's stuck, resets and moves on to the next field. It logs this and sends a Discord message with a screenshot."
+        ],
+        [
+          "fixed",
+          "Lining the camera up with the hive could mistake the yellow wall beside a hive for the hive. Lune now only counts the bright honeycomb frame and weighs each direction together with its neighbours."
+        ]
+      ]
+    },
+    {
       "version": "0.10.2",
       "date": "2026-12-28",
       "kind": "Test build",
