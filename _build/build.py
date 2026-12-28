@@ -316,6 +316,14 @@ features = f"""
 """
 page("features", "/features/", "Features", "Everything Lune does: Hive Builder, Gear Showcase, Kill and Collect planners, themes, profiles, tracking and macro automation status.", features)
 
+DL_SHA = DATA.get("download_sha256", "")
+if DL_URL:
+    DL_NOTICE = (f'<div class="notice"><b>Early test build, work in progress.</b> Gathering and quests are new and still being tested, '
+                 f'and some features aren\'t built yet. Please report problems in the <a class="link" href="{DISCORD}" target="_blank" rel="noopener">Discord</a> with your log.</div>'
+                 + (f'<p class="muted" style="margin:12px 0 0;font-size:13px;word-break:break-all">SHA-256: <code>{e(DL_SHA)}</code></p>' if DL_SHA else ""))
+else:
+    DL_NOTICE = f'<div class="notice"><b>No public release yet.</b> {e(DL_STATUS)}</div>'
+
 # =====================================================================
 # DOWNLOAD
 # =====================================================================
@@ -326,7 +334,7 @@ download = f"""
     <div class="dl-top"><img src="/assets/img/icon-192.png" width="72" height="72" alt=""><div><h2>Lune v{e(LATEST['version'])}</h2>{ver_meta(LATEST)}</div></div>
     <div class="dl-body">
       {download_button(True)}
-      <div class="notice"><b>No public release yet.</b> {e(DL_STATUS)}</div>
+      {DL_NOTICE}
       <div class="cta" style="margin-top:16px"><a class="btn btn-line btn-sm" href="{DISCORD}" target="_blank" rel="noopener">{ic("discord")}Get notified on Discord</a><a class="link arrow" href="/changelog/">What's in v{e(LATEST['version'])}</a></div>
     </div>
   </div>
@@ -344,7 +352,7 @@ download = f"""
 <section class="section"><div class="wrap two">
   <div><span class="idx">INSTALL</span><h2 style="margin:12px 0 32px">Installing Lune</h2>
     <ol class="steps">
-      <li><h4>Download Lune.exe</h4><p>Use the button above once the first release is out.</p></li>
+      <li><h4>Download Lune.exe</h4><p>Use the button above. It's a single file, about 13 MB.</p></li>
       <li><h4>Put it in its own folder</h4><p>Anywhere you like, for example Documents\\Lune. There's no installer.</p></li>
       <li><h4>Open it</h4><p>Windows may show "Windows protected your PC" because Lune isn't code-signed yet. Click <b>More info</b>, then <b>Run anyway</b>.</p></li>
       <li><h4>Set it up</h4><p>Open Bee Swarm, then follow <a class="link" href="/docs/#setup">Initial setup</a> in the docs.</p></li>
@@ -359,7 +367,7 @@ download = f"""
   </div>
 </div></section>
 <section class="section alt tight"><div class="wrap"><span class="idx">PREVIOUS VERSIONS</span><h2 style="margin:12px 0 12px">Older downloads</h2>
-<p class="muted" style="margin:0">None yet. Every build so far has been a test build. Once releases are public, older versions will be listed here. Their notes are in the <a class="link" href="/changelog/">changelog</a>.</p></div></section>
+<p class="muted" style="margin:0">None yet: v0.11.0 is the first public build. Earlier test builds weren't published. Their notes are in the <a class="link" href="/changelog/">changelog</a>.</p></div></section>
 """
 page("download", "/download/", "Download", f"Download Lune for Windows. Current build v{LATEST['version']}, release status, system requirements and install steps.", download)
 
@@ -375,7 +383,7 @@ for i, r in enumerate(RELEASES):
 </article>""")
 chips = "".join(f'<button class="chip" type="button" data-type="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t}</button>' for k, t in [("all", "All"), ("new", "New"), ("improved", "Improved"), ("changed", "Changed"), ("fixed", "Fixed"), ("known", "Known issues")])
 changelog = f"""
-<section class="phead"><div class="wrap"><span class="eyebrow">Changelog</span><h1>Every change, every build.</h1><p>Newest first. All builds so far are test builds; public releases will be marked once they start.</p></div></section>
+<section class="phead"><div class="wrap"><span class="eyebrow">Changelog</span><h1>Every change, every build.</h1><p>Newest first. v0.11.0 is the first public build, an early test build; earlier versions were private test builds.</p></div></section>
 <section class="section" style="border-top:0;padding-top:40px"><div class="wrap">
   <div class="filters" role="group" aria-label="Filter changes">{chips}<label class="search"><span class="sr">Search the changelog</span>{ic("search")}<input id="cl-q" type="search" placeholder="Search changes" autocomplete="off"></label></div>
   <div class="timeline" data-changelog>{''.join(rels)}</div>
@@ -454,7 +462,7 @@ DOCS = [
 <details><summary>Does Lune read Roblox's memory or inject anything?</summary><p>No. It only looks at the screen and presses keys, like you would.</p></details>
 <details><summary>Can Lune gather or do quests yet?</summary><p>Yes, both are new and being tested: gathering since v0.9.0 and quests since v0.11.0. For quests Lune does the pollen and goo goals; kills, items and tokens are listed for you.</p></details>
 <details><summary>Does it work on Mac or mobile?</summary><p>No, Lune is Windows only.</p></details>
-<details><summary>Where's the download?</summary><p>There's no public release yet. The <a class="link" href="/download/">download page</a> and the Discord will have it first.</p></details>
+<details><summary>Where's the download?</summary><p>On the <a class="link" href="/download/">download page</a>. It's an early test build, so expect rough edges and report problems in the Discord.</p></details>
 <details><summary>Can I move my data to another PC?</summary><p>Yes. Make a backup in Settings → Data, copy it over and restore it there.</p></details>"""),
  ]),
 ]

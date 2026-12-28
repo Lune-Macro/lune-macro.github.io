@@ -1,11 +1,10 @@
 {
-  "download_url": null,
-  "_download_url_note": "Set download_url to the real Lune.exe link (for example a GitHub release asset) when the first public build is published, then run: python3 _build/build.py",
+  "download_url": "/download/Lune-v0.11.0.exe",
   "releases": [
     {
       "version": "0.11.0",
       "date": "2026-12-28",
-      "kind": "Test build",
+      "kind": "Early test build",
       "summary": "Quests.",
       "changes": [
         [
@@ -546,5 +545,6 @@
         ]
       ]
     }
-  ]
+  ],
+  "download_sha256": "7dc334b77dc120c1732595fd87266fa5167198e38a0c30143d5214f922a3010e"
 }
