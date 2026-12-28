@@ -406,7 +406,7 @@ DOCS = [
  ("Using Lune", [
   ("macro", "Macro configuration", """<p>Press <kbd>F1</kbd> to start, <kbd>F2</kbd> to pause or resume and <kbd>F3</kbd> to stop. Change these in <strong>Settings → General → Hotkeys</strong>. They work while Roblox is focused.</p>
 <h3>Gathering</h3><ol><li>In <strong>Settings → Macro</strong>, set your <strong>hive slot</strong> (1 is closest to the red cannon) and your exact <strong>move speed</strong> from the game's stats, without haste.</li>
-<li>Put your sprinkler in hotbar slot 1 and pick its type on <strong>Macro → Gather</strong>.</li>
+<li>Put your sprinkler in hotbar slot 1 and pick which one you have, also in <strong>Settings → Macro</strong>.</li>
 <li>Pick up to 3 fields. Each uses that field's usual pattern, size and sprinkler spot unless you change them.</li>
 <li>Choose how long to stay (minutes) and when to leave (backpack %), then press <kbd>F1</kbd>.</li></ol>
 <p>Lune cycles through your fields: reset at the hive, travel there, place the sprinkler, gather, go back and make honey. Paths and patterns come from Natro Macro.</p>

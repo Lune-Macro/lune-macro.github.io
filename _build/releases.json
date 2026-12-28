@@ -3,6 +3,18 @@
   "_download_url_note": "Set download_url to the real Lune.exe link (for example a GitHub release asset) when the first public build is published, then run: python3 _build/build.py",
   "releases": [
     {
+      "version": "0.10.2",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Sprinkler choice moved to Settings → Macro.",
+      "changes": [
+        [
+          "improved",
+          "Which sprinkler you own is now set in Settings → Macro next to your hive slot and move speed, and Reset game settings resets it too."
+        ]
+      ]
+    },
+    {
       "version": "0.10.1",
       "date": "2026-12-28",
       "kind": "Test build",
