@@ -3,6 +3,26 @@
   "_download_url_note": "Set download_url to the real Lune.exe link (for example a GitHub release asset) when the first public build is published, then run: python3 _build/build.py",
   "releases": [
     {
+      "version": "0.9.6",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Hive detection that works with how Roblox looks now.",
+      "changes": [
+        [
+          "fixed",
+          "Lune couldn't tell it was at the hive, because Roblox now draws text and the top bar differently from the screenshots Natro's checks were made from. Lune now recognises the hive banner and the honey/pollen bar by the shape of their text, and spots prompt banners by their colour."
+        ],
+        [
+          "improved",
+          "Lining the camera up with the hive now turns a full circle, measures how much honeycomb is in view at each step and faces away from the best one, so graphics settings and time of day matter less. If the camera doesn't turn at all, the log says so."
+        ],
+        [
+          "improved",
+          "Making honey only presses E again if the backpack stops emptying, so it can't switch converting off by accident."
+        ]
+      ]
+    },
+    {
       "version": "0.9.5",
       "date": "2026-12-28",
       "kind": "Test build",
