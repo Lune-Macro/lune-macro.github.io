@@ -1,0 +1,116 @@
+{
+  "download_url": null,
+  "_download_url_note": "Set download_url to the real Lune.exe link (for example a GitHub release asset) when the first public build is published, then run: python3 _build/build.py",
+  "releases": [
+    {
+      "version": "0.8.3", "date": "2026-12-28", "kind": "Test build",
+      "summary": "Clearer about what the macro does today.",
+      "changes": [
+        ["improved", "The Gather, Quests and Auto-collect pages now say that those macro features are still being built, and that your settings are saved for when they ship."],
+        ["improved", "The Kill tab explains that mob hunting isn't in the macro yet, so every switch there is for planning for now."]
+      ]
+    },
+    {
+      "version": "0.8.2", "date": "2026-12-28", "kind": "Test build",
+      "summary": "Always-on-top is off unless you turn it on.",
+      "changes": [
+        ["changed", "Always stay on top is off by default. Turn it on with the pin in the top bar or in Settings → General → Window."]
+      ]
+    },
+    {
+      "version": "0.8.1", "date": "2026-12-28", "kind": "Test build",
+      "summary": "A smaller window and a one-click pin.",
+      "changes": [
+        ["new", "Compact window size (880 × 560), now the default."],
+        ["new", "Pin button in the top bar to switch always-on-top on or off."],
+        ["new", "Always stay on top switch in Settings → General → Window."],
+        ["improved", "The Collect inventory side panel tucks under the table at small sizes so the item list has room."]
+      ]
+    },
+    {
+      "version": "0.8.0", "date": "2026-12-28", "kind": "Test build",
+      "summary": "Lune is now a floating window, like Natro.",
+      "changes": [
+        ["new", "Fixed-size floating window: no maximize, no fullscreen, no drag-resizing. Drag the top bar to move it."],
+        ["new", "Window size setting: Small, Medium or Large."],
+        ["new", "Stay-on-top option."],
+        ["fixed", "The Equipped slots on the gear Collection page overlapped at smaller sizes."],
+        ["fixed", "Long gear names such as Porcelain Port-O-Hive were cut off."]
+      ]
+    },
+    {
+      "version": "0.7.2", "date": "2026-12-28", "kind": "Test build",
+      "summary": "Cleaner mob list.",
+      "changes": [
+        ["changed", "Removed the letter placeholders next to mobs and bosses. There are no official mob icons, so the list shows names only."]
+      ]
+    },
+    {
+      "version": "0.7.1", "date": "2026-12-28", "kind": "Test build",
+      "summary": "Real item icons.",
+      "changes": [
+        ["new", "Official Bee Swarm Simulator icons for all 52 items in the Collect tab, taken from the BSS wiki's icon files."]
+      ]
+    },
+    {
+      "version": "0.7.0", "date": "2026-12-28", "kind": "Test build",
+      "summary": "The Kill and Collect tabs.",
+      "changes": [
+        ["new", "Kill tab: 31 mobs and bosses with search, filters, priority, kill targets, respawn countdowns, notes and Select all / Deselect all."],
+        ["new", "Robo Bear log: rounds reached, rewards and notes, with your best round."],
+        ["new", "Kill stats that keep numbers you enter separate from anything Lune records."],
+        ["new", "Collect tab: inventory with saved inventories, favorites, targets, import and export."],
+        ["new", "Collection goals with progress bars, plus checklists."],
+        ["new", "Crafting planner with 10 recipes checked against the BSS wiki, ingredient breakdown and \"I crafted this\"."],
+        ["changed", "The macro's Bugs and Collect settings moved into the new tabs."],
+        ["fixed", "Removed the line between the sidebar and the page."],
+        ["known", "The Tropical Drink recipe isn't verified yet, so it can't be planned."]
+      ]
+    },
+    {
+      "version": "0.6.3", "date": "2026-12-28", "kind": "Test build",
+      "summary": "Tidier sidebar.",
+      "changes": [
+        ["improved", "The Discord link and version sit right under the tabs instead of at the bottom of the sidebar."]
+      ]
+    },
+    {
+      "version": "0.6.2", "date": "2026-12-28", "kind": "Test build",
+      "summary": "Fewer tabs, same features.",
+      "changes": [
+        ["improved", "Sidebar grouped into Home, Hive, Macro and Settings."],
+        ["improved", "Themes, logo and colors merged into one Appearance page. Hotkeys moved into General, About into Data."],
+        ["improved", "Hive slot numbers use a rounder, crisper font."],
+        ["fixed", "The tab bar no longer fades out at the end."]
+      ]
+    },
+    {
+      "version": "0.6.1", "date": "2026-12-28", "kind": "Test build",
+      "summary": "A logo for every theme.",
+      "changes": [
+        ["new", "Each built-in theme has its own cat logo, with a logo picker in Appearance."]
+      ]
+    },
+    {
+      "version": "0.6", "date": "2026-12-28", "kind": "Test build",
+      "summary": "Themes, settings and backups.",
+      "changes": [
+        ["new", "Theme system: 8 built-in themes, editable colors, fonts, density, roundness and background image."],
+        ["new", "Custom themes you can save, rename, duplicate, import and export."],
+        ["new", "Macro profiles and configurable F1 to F12 hotkeys."],
+        ["new", "Backups: automatic daily backup (keeps 15), manual backup, export and restore."],
+        ["new", "Log search, filter, copy and export. Ctrl + K searches every setting and page."],
+        ["improved", "Lune reopens on the page you had open."]
+      ]
+    },
+    {
+      "version": "0.3 – 0.5", "date": "2026-12-28", "kind": "Early test builds",
+      "summary": "Hive Builder, Gear Showcase and interface scaling.",
+      "changes": [
+        ["new", "Hive Builder: a 50-slot honeycomb with bee levels, gifted bees, mutations and beequips, saved hives and multi-select."],
+        ["new", "Gear Showcase: loadout, owned-gear collection, loadout compare and saved loadouts."],
+        ["new", "Interface scaling from 90% to 175%."]
+      ]
+    }
+  ]
+}

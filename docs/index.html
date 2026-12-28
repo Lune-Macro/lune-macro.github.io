@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation · Lune</title>
+<meta name="description" content="Lune documentation: installation, setup, macro configuration, Hive Builder, Gear Showcase, Kill and Collect, themes, troubleshooting and FAQ.">
+<link rel="canonical" href="https://arc-macro.github.io/docs/">
+<meta name="theme-color" content="#0d0b0a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lune">
+<meta property="og:title" content="Documentation · Lune">
+<meta property="og:description" content="Lune documentation: installation, setup, macro configuration, Hive Builder, Gear Showcase, Kill and Collect, themes, troubleshooting and FAQ.">
+<meta property="og:url" content="https://arc-macro.github.io/docs/">
+<meta property="og:image" content="https://arc-macro.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=0.8.3">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Lune home"><img src="/assets/img/icon-64.png" width="30" height="30" alt="">Lune</a>
+    <nav aria-label="Main"><ul class="nav-links"><li><a href="/features/">Features</a></li><li><a href="/download/">Download</a></li><li><a href="/docs/" aria-current="page">Docs</a></li><li><a href="/changelog/">Changelog</a></li></ul></nav>
+    <div class="nav-right">
+      <a class="icon-link" href="https://discord.gg/P6Z3xewhE6" target="_blank" rel="noopener" aria-label="Lune Discord (opens in a new tab)" title="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 17c-2 0-4-1-5-2 0-4 1-8 3-10 1-.5 2-1 3-1l1 1.5h4L15 4c1 0 2 .5 3 1 2 2 3 6 3 10-1 1-3 2-5 2l-1-2"/><circle cx="9" cy="11.5" r="1.2"/><circle cx="15" cy="11.5" r="1.2"/></svg></a>
+      <a class="btn btn-primary btn-sm" href="/download/">Download</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Mobile"><a href="/">Home<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M9 6l6 6-6 6"/></svg></a><a href="/features/">Features<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M9 6l6 6-6 6"/></svg></a><a href="/download/">Download<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M9 6l6 6-6 6"/></svg></a><a href="/docs/" aria-current="page">Docs<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M9 6l6 6-6 6"/></svg></a><a href="/changelog/">Changelog<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M9 6l6 6-6 6"/></svg></a><a href="/community/">Community<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M9 6l6 6-6 6"/></svg></a><a href="/about/">About<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M9 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="https://discord.gg/P6Z3xewhE6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 17c-2 0-4-1-5-2 0-4 1-8 3-10 1-.5 2-1 3-1l1 1.5h4L15 4c1 0 2 .5 3 1 2 2 3 6 3 10-1 1-3 2-5 2l-1-2"/><circle cx="9" cy="11.5" r="1.2"/><circle cx="15" cy="11.5" r="1.2"/></svg>Join the Discord</a></nav>
+<main id="main">
+
+<section class="phead"><div class="wrap"><span class="eyebrow">Documentation</span><h1>How to use Lune.</h1><p>Setup, every tab, and fixes for common problems.</p></div></section>
+<div class="wrap docs">
+  <aside class="dside" aria-label="Documentation">
+    <label class="search"><span class="sr">Search the docs</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="doc-q" type="search" placeholder="Search docs  ( / )" autocomplete="off"></label>
+    <button class="btn btn-line btn-sm dtoggle" type="button" aria-expanded="false">Sections<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M9 6l6 6-6 6"/></svg></button>
+    <nav><h5>Getting started</h5><a href="#install">Installation</a><a href="#setup">Initial setup</a><h5>Using Lune</h5><a href="#macro">Macro configuration</a><a href="#window">The Lune window</a><a href="#hive">Hive Builder</a><a href="#gear">Gear Showcase</a><a href="#killcollect">Kill and Collect</a><a href="#themes">Theme customization</a><h5>Help</h5><a href="#troubleshooting">Troubleshooting</a><a href="#faq">FAQ</a></nav>
+  </aside>
+  <div class="dcontent"><p class="dhits" hidden aria-live="polite"></p><section id="install" aria-labelledby="install-h"><h2 id="install-h">Installation</h2><p>Lune is a single app, <strong>Lune.exe</strong>. There is no installer.</p>
+<div class="callout warn">There's no public download yet. See the <a class="link" href="/download/">download page</a> for the current status.</div>
+<ol><li>Download Lune.exe and put it in its own folder.</li><li>Double-click it. If Windows shows "Windows protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>. Lune isn't code-signed yet, so Windows warns about it.</li>
+<li>If Lune doesn't open at all, install the Microsoft Edge WebView2 Runtime from Microsoft and try again.</li></ol>
+<p>Your settings, hives, gear, profiles, themes and planner data are saved here:</p><div class="code"><code>%APPDATA%\Lune</code></div>
+<p>To update, replace Lune.exe with the new one. Your data stays where it is.</p></section><section id="setup" aria-labelledby="setup-h"><h2 id="setup-h">Initial setup</h2><ol><li>Open Roblox and join Bee Swarm Simulator. Keep the game window visible, not minimized.</li>
+<li>Open Lune and go to <strong>Home → Tools</strong>.</li>
+<li>Next to <strong>Find Roblox</strong>, click <strong>Run</strong>. The log should say Lune found the window.</li>
+<li>Run <strong>Read honey</strong> to check that Lune can read your honey.</li>
+<li>Run <strong>Test movement</strong>. Your character walks forward and back for a second each.</li>
+<li>Optional: paste a Discord webhook URL in <strong>Settings → Notifications</strong>, then click <strong>Send test message</strong>.</li></ol>
+<div class="callout">Lune works only with what's on screen. If something is covering the game, it can't see it.</div></section><section id="macro" aria-labelledby="macro-h"><h2 id="macro-h">Macro configuration</h2><p>Press <kbd>F1</kbd> to start, <kbd>F2</kbd> to pause or resume and <kbd>F3</kbd> to stop. Change these in <strong>Settings → General → Hotkeys</strong>. They work while Roblox is focused.</p>
+<h3>What the macro does today</h3><ul><li>Finds the Roblox window and reads your honey every few minutes.</li><li>Shows honey per hour and session time on the dashboard.</li><li>Sends honey updates with screenshots to your Discord webhook.</li></ul>
+<h3>Settings for features still being built</h3><p>The <strong>Gather</strong>, <strong>Quests</strong> and <strong>Auto-collect</strong> pages, and the macro switches in the Kill tab, are saved now and used once those features ship. Each page says so at the top.</p>
+<h3>Profiles</h3><p>Save your whole macro setup as a profile in <strong>Settings → Profiles</strong> and load it again in one click. The dashboard shows which profile is loaded.</p></section><section id="window" aria-labelledby="window-h"><h2 id="window-h">The Lune window</h2><p>Lune is a fixed-size floating window, like Natro. Drag the top bar to move it. Lune remembers where you left it.</p>
+<ul><li><strong>Size:</strong> Compact (880 × 560), Small, Medium or Large in <strong>Settings → General → Window</strong>.</li>
+<li><strong>Always on top:</strong> off by default. Click the pin in the top bar, or use the switch in the same settings page.</li>
+<li><strong>Text size:</strong> <kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>−</kbd> scales the interface from 90% to 175%; <kbd>Ctrl</kbd> + <kbd>0</kbd> resets it.</li></ul></section><section id="hive" aria-labelledby="hive-h"><h2 id="hive-h">Hive Builder</h2><p>Open <strong>Hive → Hive</strong>. You fill in your hive yourself; Lune never scans the game for it.</p>
+<ul><li>Click an empty slot to add a bee, or pick a bee on the left and click slots to fill them quickly.</li><li>Click a bee to set its level, gifted, mutation and beequip.</li>
+<li>Right-click for bulk actions. <kbd>Ctrl</kbd> + <kbd>A</kbd> selects all, <kbd>G</kbd> toggles gifted, <kbd>Del</kbd> removes, <kbd>Ctrl</kbd> + <kbd>Z</kbd> undoes.</li>
+<li>Drag bees to rearrange. <kbd>Ctrl</kbd> + scroll zooms.</li><li>Use the hive menu at the top to create, rename, duplicate or delete saved hives.</li></ul>
+<p>You can swap in your own bee pictures: put PNGs named after each bee in this folder and click <strong>Reload</strong>:</p><div class="code"><code>%APPDATA%\Lune\custom-bee-icons</code></div></section><section id="gear" aria-labelledby="gear-h"><h2 id="gear-h">Gear Showcase</h2><p><strong>Hive → Loadout</strong> records what you have equipped: click a slot and choose the item. <strong>Hive → Collection</strong> lists every piece of gear: tick what you own, double-click to equip.</p>
+<ul><li>Right-click a category to mark everything in it as owned.</li><li>Save several loadouts and compare two of them.</li><li>Beequips go on bees, so you set them in the Hive Builder.</li></ul>
+<p>Gear has no icons yet. You can add your own PNGs here:</p><div class="code"><code>%APPDATA%\Lune\custom-gear-icons</code></div></section><section id="killcollect" aria-labelledby="killcollect-h"><h2 id="killcollect-h">Kill and Collect</h2><h3>Kill</h3><ul><li><strong>Mobs and bosses:</strong> click a mob for priority, kill target, kills, respawn timer and notes. <strong>Killed just now</strong> starts its respawn countdown.</li>
+<li>Switches on mobs tagged <strong>macro</strong> are the macro's own settings; the rest are for planning.</li><li><strong>Robo Bear:</strong> log each run's round, rewards and notes.</li>
+<li><strong>Stats:</strong> totals, per-mob counts and history. Numbers you enter are labeled "entered by you", kept apart from anything Lune records.</li></ul>
+<h3>Collect</h3><ul><li><strong>Inventory:</strong> type amounts or use <strong>−</strong> / <strong>+</strong> (hold <kbd>Shift</kbd> for 10). Set targets to see what you still need.</li>
+<li>The <strong>⋯</strong> menu next to the inventory name creates, duplicates, renames, imports, exports and deletes inventories.</li>
+<li><strong>Goals and lists:</strong> goals track amounts from your inventory and tell you when they're done. Checklists are free text.</li>
+<li><strong>Crafting:</strong> pick a recipe and an amount to see what's missing. <strong>Add missing to a goal</strong> turns the shortfall into a goal; <strong>I crafted</strong> updates your inventory.</li></ul></section><section id="themes" aria-labelledby="themes-h"><h2 id="themes-h">Theme customization</h2><p>Open <strong>Settings → Appearance</strong>.</p>
+<ul><li>Pick one of 8 built-in themes. Each comes with its own logo, which you can also pick on its own.</li><li>Change any color by hex code, plus font, text size, density, roundness, animations and a background image.</li>
+<li>Save your changes as a custom theme, then rename, duplicate, export or import it. Exported themes are small files you can share.</li></ul></section><section id="troubleshooting" aria-labelledby="troubleshooting-h"><h2 id="troubleshooting-h">Troubleshooting</h2><details><summary>"Roblox not found"</summary><p>Make sure Bee Swarm is open and not minimized, then run <strong>Find Roblox</strong> in Home → Tools again.</p></details>
+<details><summary>Honey shows "couldn't read"</summary><p>Lune uses the text recognition built into Windows. Check that an English language pack is installed in Windows settings, and that the honey counter isn't covered by another window.</p></details>
+<details><summary>A hotkey doesn't work</summary><p>Another program is already using that key, and the log says which one. Pick a different key in Settings → General → Hotkeys.</p></details>
+<details><summary>Lune won't open</summary><p>Install the Microsoft Edge WebView2 Runtime, then open Lune again. If Windows blocked it, use More info → Run anyway.</p></details>
+<details><summary>My settings were reset</summary><p>If the settings file gets damaged, Lune sets it aside and starts fresh rather than crashing. Restore a backup in Settings → Data. Backups are kept here:</p><div class="code"><code>%APPDATA%\Lune\backups</code></div></details>
+<details><summary>Discord updates don't arrive</summary><p>Click <strong>Send test message</strong> in Settings → Notifications. If nothing arrives, copy the webhook URL again from your Discord channel settings.</p></details></section><section id="faq" aria-labelledby="faq-h"><h2 id="faq-h">FAQ</h2><details><summary>Is Lune free?</summary><p>Yes.</p></details>
+<details><summary>Does Lune read Roblox's memory or inject anything?</summary><p>No. It only looks at the screen and presses keys, like you would.</p></details>
+<details><summary>Can Lune gather or do quests yet?</summary><p>Not yet. Those are being built. Today the macro reads honey and sends Discord updates, and the planners (Hive, Gear, Kill, Collect) are complete.</p></details>
+<details><summary>Does it work on Mac or mobile?</summary><p>No, Lune is Windows only.</p></details>
+<details><summary>Where's the download?</summary><p>There's no public release yet. The <a class="link" href="/download/">download page</a> and the Discord will have it first.</p></details>
+<details><summary>Can I move my data to another PC?</summary><p>Yes. Make a backup in Settings → Data, copy it over and restore it there.</p></details></section></div>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="/"><img src="/assets/img/icon-64.png" width="30" height="30" alt="">Lune</a>
+        <p>A free Bee Swarm Simulator macro for Windows, in active development.</p></div>
+      <div><h5>Product</h5><ul><li><a href="/features/">Features</a></li><li><a href="/download/">Download</a></li><li><a href="/changelog/">Changelog</a></li></ul></div>
+      <div><h5>Help</h5><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/#troubleshooting">Troubleshooting</a></li><li><a href="/community/">Community</a></li></ul></div>
+      <div><h5>Lune</h5><ul><li><a href="/about/">About</a></li><li><a href="https://discord.gg/P6Z3xewhE6" target="_blank" rel="noopener">Discord</a></li></ul></div>
+    </div>
+    <div class="foot-bot"><span>Lune v0.8.3 · test build, Dec 28, 2026</span><span>Not affiliated with Roblox Corporation or Onett. Bee Swarm Simulator belongs to its owners.</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=0.8.3" defer></script>
+</body>
+</html>

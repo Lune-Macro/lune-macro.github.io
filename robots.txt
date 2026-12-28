@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arc-macro.github.io/sitemap.xml
