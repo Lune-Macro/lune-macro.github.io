@@ -30,30 +30,6 @@
       ]
     },
     {
-      "version": "0.11.4",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Hive Builder comb cells.",
-      "changes": [
-        [
-          "improved",
-          "Bee icons sit whole inside their comb cell, which takes on the icon's own background colours, so there's no cropped square."
-        ]
-      ]
-    },
-    {
-      "version": "0.11.5",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Hotkeys fixed.",
-      "changes": [
-        [
-          "fixed",
-          "F1/F2/F3 didn't work when another program (like Natro) already used those keys. Lune now watches the keyboard the way AutoHotkey does, so they work regardless."
-        ]
-      ]
-    },
-    {
       "version": "0.12.0",
       "date": "2026-12-28",
       "kind": "Test build",
@@ -74,6 +50,30 @@
         [
           "new",
           "Gifted types page: track gifted bee types toward 40, Star Eggs and Star Treats, with a button to fill it in from your saved hives."
+        ]
+      ]
+    },
+    {
+      "version": "0.11.5",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Hotkeys fixed.",
+      "changes": [
+        [
+          "fixed",
+          "F1/F2/F3 didn't work when another program (like Natro) already used those keys. Lune now watches the keyboard the way AutoHotkey does, so they work regardless."
+        ]
+      ]
+    },
+    {
+      "version": "0.11.4",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Hive Builder comb cells.",
+      "changes": [
+        [
+          "improved",
+          "Bee icons sit whole inside their comb cell, which takes on the icon's own background colours, so there's no cropped square."
         ]
       ]
     },
