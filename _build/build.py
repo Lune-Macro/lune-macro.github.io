@@ -10,6 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "_build" / "releases.json").read_text())
 SITE = "https://lune-macro.github.io"
 DISCORD = "https://discord.gg/P6Z3xewhE6"
+GITHUB = "https://github.com/Lune-Macro/Lune-Macro"
 RELEASES = DATA["releases"]
 LATEST = RELEASES[0]
 DL_URL = DATA.get("download_url")
@@ -98,7 +99,7 @@ def page(key, path, title, desc, body, extra_head=""):
         <p>A free Bee Swarm Simulator macro for Windows, in active development.</p></div>
       <div><h5>Product</h5><ul><li><a href="/features/">Features</a></li><li><a href="/download/">Download</a></li><li><a href="/changelog/">Changelog</a></li></ul></div>
       <div><h5>Help</h5><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/#troubleshooting">Troubleshooting</a></li><li><a href="/community/">Community</a></li></ul></div>
-      <div><h5>Lune</h5><ul><li><a href="/about/">About</a></li><li><a href="{DISCORD}" target="_blank" rel="noopener">Discord</a></li></ul></div>
+      <div><h5>Lune</h5><ul><li><a href="/about/">About</a></li><li><a href="{DISCORD}" target="_blank" rel="noopener">Discord</a></li><li><a href="{GITHUB}" target="_blank" rel="noopener">Source code</a></li></ul></div>
     </div>
     <div class="foot-bot"><span>Lune v{e(LATEST['version'])} · {e(LATEST['kind'].lower())}, {date(LATEST['date'])}</span><span>Not affiliated with Roblox Corporation or Onett. Bee Swarm Simulator belongs to its owners.</span></div>
   </div>
@@ -184,7 +185,7 @@ home = f"""
     <li><b>Free</b><span>No keys, no paid tiers.</span></li>
     <li><b>Windows 10 and 11</b><span>One small app, no installer.</span></li>
     <li><b>Screen and keys only</b><span>Never reads or changes Roblox's memory.</span></li>
-    <li><b>Built from scratch</b><span>Written in Go, made for Bee Swarm.</span></li>
+    <li><b>Open source</b><span>Written in Go. <a class="link" href="{GITHUB}" target="_blank" rel="noopener">Read the code</a>.</span></li>
   </ul></div>
 </section>
 
@@ -390,7 +391,8 @@ DOCS = [
 <ol><li>Download Lune.exe and put it in its own folder.</li><li>Double-click it. If Windows shows "Windows protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>. Lune isn't code-signed yet, so Windows warns about it.</li>
 <li>If Lune doesn't open at all, install the Microsoft Edge WebView2 Runtime from Microsoft and try again.</li></ol>
 <p>Your settings, hives, gear, profiles, themes and planner data are saved here:</p><div class="code"><code>%APPDATA%\\Lune</code></div>
-<p>To update, replace Lune.exe with the new one. Your data stays where it is.</p>"""),
+<p>To update, replace Lune.exe with the new one. Your data stays where it is.</p>
+<h3>Building from source</h3><p>The code is on <a class="link" href="https://github.com/Lune-Macro/Lune-Macro" target="_blank" rel="noopener">GitHub</a>. With Go 1.24 or newer installed, run this in the project folder:</p><div class="code"><code>go build -tags desktop,production -ldflags "-H windowsgui" -o build/Lune.exe .</code></div>"""),
   ("setup", "Initial setup", """<ol><li>Open Roblox and join Bee Swarm Simulator. Keep the game window visible, not minimized.</li>
 <li>Open Lune and go to <strong>Home → Tools</strong>.</li>
 <li>Next to <strong>Find Roblox</strong>, click <strong>Run</strong>. The log should say Lune found the window.</li>
@@ -493,6 +495,8 @@ about = f"""
     <p>The planners are done: Hive Builder, Gear Showcase, Kill and Collect. The macro finds Roblox, reads your honey and reports to Discord. Gathering, AI token gathering and quests are what's being built next. The <a class="link" href="/changelog/">changelog</a> has every step.</p>
     <h2>Honest by design</h2>
     <p>Lune doesn't pretend. Anything you type in is labeled as yours, anything Lune records is labeled as recorded, and features that aren't finished say so.</p>
+    <h2>Open source</h2>
+    <p>Lune's full source code is on <a class="link" href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>, so you can see exactly what it does and build it yourself.</p>
     <p class="muted small">Lune was previously called Arc Macro.</p>
   </div>
   <div>{shot("themes", "Lune's Appearance settings", cap="Lune's Appearance settings")}</div>

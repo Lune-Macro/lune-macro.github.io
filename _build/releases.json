@@ -3,6 +3,22 @@
   "_download_url_note": "Set download_url to the real Lune.exe link (for example a GitHub release asset) when the first public build is published, then run: python3 _build/build.py",
   "releases": [
     {
+      "version": "0.8.5",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Lune's source code is on GitHub.",
+      "changes": [
+        [
+          "new",
+          "Lune's full source code is public at github.com/Lune-Macro/Lune-Macro."
+        ],
+        [
+          "new",
+          "Source code link in Settings → Data."
+        ]
+      ]
+    },
+    {
       "version": "0.8.4",
       "date": "2026-12-28",
       "kind": "Test build",
