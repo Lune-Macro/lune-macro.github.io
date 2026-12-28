@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=0.8.5b">
+<link rel="stylesheet" href="/assets/site.css?v=0.9.0b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -56,8 +56,13 @@
 <li>Run <strong>Test movement</strong>. Your character walks forward and back for a second each.</li>
 <li>Optional: paste a Discord webhook URL in <strong>Settings → Notifications</strong>, then click <strong>Send test message</strong>.</li></ol>
 <div class="callout">Lune works only with what's on screen. If something is covering the game, it can't see it.</div></section><section id="macro" aria-labelledby="macro-h"><h2 id="macro-h">Macro configuration</h2><p>Press <kbd>F1</kbd> to start, <kbd>F2</kbd> to pause or resume and <kbd>F3</kbd> to stop. Change these in <strong>Settings → General → Hotkeys</strong>. They work while Roblox is focused.</p>
-<h3>What the macro does today</h3><ul><li>Finds the Roblox window and reads your honey every few minutes.</li><li>Shows honey per hour and session time on the dashboard.</li><li>Sends honey updates with screenshots to your Discord webhook.</li></ul>
-<h3>Settings for features still being built</h3><p>The <strong>Gather</strong>, <strong>Quests</strong> and <strong>Auto-collect</strong> pages, and the macro switches in the Kill tab, are saved now and used once those features ship. Each page says so at the top.</p>
+<h3>Gathering</h3><ol><li>In <strong>Settings → Profiles → Game</strong>, set your <strong>hive slot</strong> (1 is closest to the red cannon) and your exact <strong>move speed</strong> from the game's stats, without haste.</li>
+<li>Put your sprinkler in hotbar slot 1 and pick its type on <strong>Macro → Gather</strong>.</li>
+<li>Pick up to 3 fields. Each uses that field's usual pattern, size and sprinkler spot unless you change them.</li>
+<li>Choose how long to stay (minutes) and when to leave (backpack %), then press <kbd>F1</kbd>.</li></ol>
+<p>Lune cycles through your fields: reset at the hive, travel there, place the sprinkler, gather, go back and make honey. Paths and patterns come from Natro Macro.</p>
+<div class="callout warn">Gathering is new. Haste buffs aren't detected yet, so walks are timed from your base speed; if Lune overshoots fields while hasted, that's why.</div>
+<h3>Settings for features still being built</h3><p>The <strong>Quests</strong> and <strong>Auto-collect</strong> pages, and the macro switches in the Kill tab, are saved now and used once those features ship. Each page says so at the top.</p>
 <h3>Profiles</h3><p>Save your whole macro setup as a profile in <strong>Settings → Profiles</strong> and load it again in one click. The dashboard shows which profile is loaded.</p></section><section id="window" aria-labelledby="window-h"><h2 id="window-h">The Lune window</h2><p>Lune is a fixed-size floating window, like Natro. Drag the top bar to move it. Lune remembers where you left it.</p>
 <ul><li><strong>Size:</strong> Compact (880 × 560), Small, Medium or Large in <strong>Settings → General → Window</strong>.</li>
 <li><strong>Always on top:</strong> off by default. Click the pin in the top bar, or use the switch in the same settings page.</li>
@@ -82,7 +87,7 @@
 <details><summary>My settings were reset</summary><p>If the settings file gets damaged, Lune sets it aside and starts fresh rather than crashing. Restore a backup in Settings → Data. Backups are kept here:</p><div class="code"><code>%APPDATA%\Lune\backups</code></div></details>
 <details><summary>Discord updates don't arrive</summary><p>Click <strong>Send test message</strong> in Settings → Notifications. If nothing arrives, copy the webhook URL again from your Discord channel settings.</p></details></section><section id="faq" aria-labelledby="faq-h"><h2 id="faq-h">FAQ</h2><details><summary>Is Lune free?</summary><p>Yes.</p></details>
 <details><summary>Does Lune read Roblox's memory or inject anything?</summary><p>No. It only looks at the screen and presses keys, like you would.</p></details>
-<details><summary>Can Lune gather or do quests yet?</summary><p>Not yet. Those are being built. Today the macro reads honey and sends Discord updates, and the planners (Hive, Gear, Kill, Collect) are complete.</p></details>
+<details><summary>Can Lune gather or do quests yet?</summary><p>Gathering, yes, as of v0.9.0 (still being tested). Quests aren't built yet.</p></details>
 <details><summary>Does it work on Mac or mobile?</summary><p>No, Lune is Windows only.</p></details>
 <details><summary>Where's the download?</summary><p>There's no public release yet. The <a class="link" href="/download/">download page</a> and the Discord will have it first.</p></details>
 <details><summary>Can I move my data to another PC?</summary><p>Yes. Make a backup in Settings → Data, copy it over and restore it there.</p></details></section></div>
@@ -98,9 +103,9 @@
       <div><h5>Help</h5><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/#troubleshooting">Troubleshooting</a></li><li><a href="/community/">Community</a></li></ul></div>
       <div><h5>Lune</h5><ul><li><a href="/about/">About</a></li><li><a href="https://discord.gg/P6Z3xewhE6" target="_blank" rel="noopener">Discord</a></li><li><a href="https://github.com/Lune-Macro/Lune-Macro" target="_blank" rel="noopener">Source code</a></li></ul></div>
     </div>
-    <div class="foot-bot"><span>Lune v0.8.5 · test build, Dec 28, 2026</span><span>Not affiliated with Roblox Corporation or Onett. Bee Swarm Simulator belongs to its owners.</span></div>
+    <div class="foot-bot"><span>Lune v0.9.0 · test build, Dec 28, 2026</span><span>Not affiliated with Roblox Corporation or Onett. Bee Swarm Simulator belongs to its owners.</span></div>
   </div>
 </footer>
-<script src="/assets/site.js?v=0.8.5b" defer></script>
+<script src="/assets/site.js?v=0.9.0b" defer></script>
 </body>
 </html>

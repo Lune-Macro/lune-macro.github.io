@@ -147,13 +147,13 @@ WORKS = [
     ("Gear Showcase", "Loadouts, owned gear, compare loadouts."),
     ("Kill planner", "Mobs, bosses, respawn timers, kill targets, Robo Bear log."),
     ("Collect planner", "Inventory, goals, checklists, crafting with verified recipes."),
+    ("Gathering", "Resets, travels to your fields, places sprinklers, gathers and makes honey. New, being tested."),
     ("Honey tracking", "Reads your honey from the screen and works out honey per hour."),
     ("Discord updates", "Honey reports with screenshots sent to your webhook."),
     ("Themes and profiles", "8 themes, custom colors, macro profiles, backups."),
     ("Floating window", "Fixed-size window with an optional always-on-top pin."),
 ]
 SOON = [
-    ("Gathering", "Fields, patterns and returning to the hive to convert."),
     ("AI token gathering", "Reading the field and walking to the best tokens."),
     ("Quests", "Spirit Bear first, then the other bears."),
     ("Auto-collect", "Wealth Clock, dispensers, boosters and the Wind Shrine."),
@@ -169,7 +169,7 @@ home = f"""
     <div>
       <span class="eyebrow">Bee Swarm Simulator macro</span>
       <h1>Know your hive. <em>Then let it run.</em></h1>
-      <p class="lead">Lune is a free Windows macro for Bee Swarm Simulator. Today it plans your hive, gear, kills and crafting and reports your honey to Discord. Gathering and quests are being built now.</p>
+      <p class="lead">Lune is a free, open-source Windows macro for Bee Swarm Simulator. It gathers in your fields and makes honey, plans your hive, gear, kills and crafting, and reports to Discord. Quests are being built now.</p>
       <div class="cta">
         <a class="btn btn-primary" href="/download/">{ic("download")}Download</a>
         <a class="btn btn-line" href="{DISCORD}" target="_blank" rel="noopener">{ic("discord")}Join the Discord</a>
@@ -250,13 +250,15 @@ page("home", "/", "Lune: the Bee Swarm Simulator macro", "Lune is a free Bee Swa
 FEATS = [
  ("macro", "Macro automation", None, "home", "Lune's dashboard",
   "The macro runs from the dashboard or with your hotkeys, even while Roblox is focused. It only looks at the screen and presses keys, like you would.",
-  [("Finds the Roblox window and reads your honey with the OCR built into Windows", 1),
+  [("Gathering: reset to hive, travel, sprinkler, pattern, return and convert (new, being tested)", 1),
+   ("Natro Macro's paths for all 17 fields, walk or cannon, and all 12 of its patterns", 1),
+   ("Finds the Roblox window and reads your honey with the OCR built into Windows", 1),
    ("Honey per hour and session time on the dashboard", 1),
    ("Discord webhook updates with screenshots, every few minutes", 1),
    ("Start, pause and stop on any of F1 to F12", 1),
    ("Setup tools: find Roblox, read honey, test movement, save a screenshot, send a test Discord message", 1),
-   ("Gathering with patterns and fields", 0), ("AI token gathering", 0), ("Quests, Spirit Bear first", 0), ("Auto-collect and boosts", 0)],
-  "Partly built"),
+   ("Haste and speed-buff timing", 0), ("AI token gathering", 0), ("Quests, Spirit Bear first", 0), ("Auto-collect and boosts", 0)],
+  "Gathering in testing"),
  ("hive", "Hive Builder", None, "hive", "Hive Builder with a full hive (sample data)",
   "A full 50-slot honeycomb you fill in yourself. Lune doesn't scan your hive: you're in control of what's recorded.",
   [("Bee level, gifted (with a gold glow), mutation and beequip per slot", 1), ("Bee list with search, rarity groups and counts", 1),
@@ -403,8 +405,13 @@ DOCS = [
  ]),
  ("Using Lune", [
   ("macro", "Macro configuration", """<p>Press <kbd>F1</kbd> to start, <kbd>F2</kbd> to pause or resume and <kbd>F3</kbd> to stop. Change these in <strong>Settings → General → Hotkeys</strong>. They work while Roblox is focused.</p>
-<h3>What the macro does today</h3><ul><li>Finds the Roblox window and reads your honey every few minutes.</li><li>Shows honey per hour and session time on the dashboard.</li><li>Sends honey updates with screenshots to your Discord webhook.</li></ul>
-<h3>Settings for features still being built</h3><p>The <strong>Gather</strong>, <strong>Quests</strong> and <strong>Auto-collect</strong> pages, and the macro switches in the Kill tab, are saved now and used once those features ship. Each page says so at the top.</p>
+<h3>Gathering</h3><ol><li>In <strong>Settings → Profiles → Game</strong>, set your <strong>hive slot</strong> (1 is closest to the red cannon) and your exact <strong>move speed</strong> from the game's stats, without haste.</li>
+<li>Put your sprinkler in hotbar slot 1 and pick its type on <strong>Macro → Gather</strong>.</li>
+<li>Pick up to 3 fields. Each uses that field's usual pattern, size and sprinkler spot unless you change them.</li>
+<li>Choose how long to stay (minutes) and when to leave (backpack %), then press <kbd>F1</kbd>.</li></ol>
+<p>Lune cycles through your fields: reset at the hive, travel there, place the sprinkler, gather, go back and make honey. Paths and patterns come from Natro Macro.</p>
+<div class="callout warn">Gathering is new. Haste buffs aren't detected yet, so walks are timed from your base speed; if Lune overshoots fields while hasted, that's why.</div>
+<h3>Settings for features still being built</h3><p>The <strong>Quests</strong> and <strong>Auto-collect</strong> pages, and the macro switches in the Kill tab, are saved now and used once those features ship. Each page says so at the top.</p>
 <h3>Profiles</h3><p>Save your whole macro setup as a profile in <strong>Settings → Profiles</strong> and load it again in one click. The dashboard shows which profile is loaded.</p>"""),
   ("window", "The Lune window", """<p>Lune is a fixed-size floating window, like Natro. Drag the top bar to move it. Lune remembers where you left it.</p>
 <ul><li><strong>Size:</strong> Compact (880 × 560), Small, Medium or Large in <strong>Settings → General → Window</strong>.</li>
@@ -438,7 +445,7 @@ DOCS = [
 <details><summary>Discord updates don't arrive</summary><p>Click <strong>Send test message</strong> in Settings → Notifications. If nothing arrives, copy the webhook URL again from your Discord channel settings.</p></details>"""),
   ("faq", "FAQ", """<details><summary>Is Lune free?</summary><p>Yes.</p></details>
 <details><summary>Does Lune read Roblox's memory or inject anything?</summary><p>No. It only looks at the screen and presses keys, like you would.</p></details>
-<details><summary>Can Lune gather or do quests yet?</summary><p>Not yet. Those are being built. Today the macro reads honey and sends Discord updates, and the planners (Hive, Gear, Kill, Collect) are complete.</p></details>
+<details><summary>Can Lune gather or do quests yet?</summary><p>Gathering, yes, as of v0.9.0 (still being tested). Quests aren't built yet.</p></details>
 <details><summary>Does it work on Mac or mobile?</summary><p>No, Lune is Windows only.</p></details>
 <details><summary>Where's the download?</summary><p>There's no public release yet. The <a class="link" href="/download/">download page</a> and the Discord will have it first.</p></details>
 <details><summary>Can I move my data to another PC?</summary><p>Yes. Make a backup in Settings → Data, copy it over and restore it there.</p></details>"""),
@@ -491,6 +498,7 @@ about = f"""
   <div class="prose">
     <p>Lune is a Bee Swarm Simulator macro built from scratch. It started as a fork of existing macros and turned into its own project, with the aim of combining the best ideas from the macros players already use with a cleaner, calmer app.</p>
     <p>It's written in Go, runs as one small Windows app and only works with what's on your screen. It never touches Roblox's memory.</p>
+    <p>Gathering is built on <a class="link" href="https://github.com/NatroTeam/NatroMacro" target="_blank" rel="noopener">Natro Macro</a>'s field paths and patterns, used under the GNU GPL v3, so Lune is GPL v3 too.</p>
     <h2>Where it's at</h2>
     <p>The planners are done: Hive Builder, Gear Showcase, Kill and Collect. The macro finds Roblox, reads your honey and reports to Discord. Gathering, AI token gathering and quests are what's being built next. The <a class="link" href="/changelog/">changelog</a> has every step.</p>
     <h2>Honest by design</h2>

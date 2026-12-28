@@ -3,6 +3,46 @@
   "_download_url_note": "Set download_url to the real Lune.exe link (for example a GitHub release asset) when the first public build is published, then run: python3 _build/build.py",
   "releases": [
     {
+      "version": "0.9.0",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Gathering, using Natro Macro's paths and patterns.",
+      "changes": [
+        [
+          "new",
+          "Gathering: Lune resets to your hive, travels to up to 3 fields in turn, places your sprinkler, gathers until the time or backpack limit, goes back and makes honey."
+        ],
+        [
+          "new",
+          "Uses Natro Macro's field paths for all 17 fields (walk or cannon) and all 12 of its gather patterns, with each field's usual pattern, size and sprinkler spot as defaults."
+        ],
+        [
+          "new",
+          "Sprinkler placement for Basic, Silver, Golden, Diamond and Supreme sprinklers."
+        ],
+        [
+          "new",
+          "Gather page: pattern, size, minutes and backpack limit per slot; travel, return, sprinkler and bee count settings."
+        ],
+        [
+          "changed",
+          "Move speed takes decimals (for example 33.35) so walks are timed exactly."
+        ],
+        [
+          "changed",
+          "Lune is now open source under the GNU GPL v3, because it uses Natro Macro's files."
+        ],
+        [
+          "known",
+          "Not yet tested in-game across every field. Haste and other speed buffs aren't detected, so walks are timed from your base move speed."
+        ],
+        [
+          "known",
+          "Dying mid-gather and the honey balloon aren't handled yet."
+        ]
+      ]
+    },
+    {
       "version": "0.8.5",
       "date": "2026-12-28",
       "kind": "Test build",
