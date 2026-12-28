@@ -2,6 +2,34 @@
   "download_url": "/download/Lune-v0.11.0.exe",
   "releases": [
     {
+      "version": "0.12.1",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "A redesigned Progress tab.",
+      "changes": [
+        [
+          "new",
+          "Progress is now a stage list beside the selected stage, with collapsible sections: checklist, equipment, materials still needed, hive, swaps, unlocks, tips and warnings."
+        ],
+        [
+          "new",
+          "Stages follow the progression guide video in its order, and every line is tagged as written on screen, shown in game or said in the narration, with a timestamp. Anything the video doesn't make clear is labelled instead of guessed."
+        ],
+        [
+          "new",
+          "Objectives are marked Required or Optional and can be ticked off. Stage progress and your current stage update as you go."
+        ],
+        [
+          "new",
+          "Up next and Save these panels show your next upgrades and the video's list of materials to keep, measured against your Collect inventory."
+        ],
+        [
+          "improved",
+          "Smaller, denser layout that works from small windows to full screen. The Materials and Gifted types pages are compact too."
+        ]
+      ]
+    },
+    {
       "version": "0.11.4",
       "date": "2026-12-28",
       "kind": "Test build",
