@@ -1,6 +1,34 @@
 {
- "download_url": "/download/Lune-v0.17.0.exe",
+ "download_url": "/download/Lune-v0.17.4.exe",
  "releases": [
+  {
+   "version": "0.17.4",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Clicks Roblox actually sees, and steadier quests and haste.",
+   "changes": [
+    [
+     "fixed",
+     "Lune now moves the mouse with real mouse input before clicking. Roblox reads raw mouse movement, so before this it often didn't notice the mouse had moved and the click landed somewhere else; that's why the Quest Menu wouldn't open."
+    ],
+    [
+     "fixed",
+     "Quests: progress the pinned list cuts off (\"1,000,000,0...\") is no longer read as finished, and Lune reads the full Quest Menu instead. Numbers read as letters (\"1.OOO.OOO\") and a garbled first word (\"oilect Pollen\") are understood, so Tickle The Wind's goals are read and Mountain Top comes before Dandelion."
+    ],
+    [
+     "fixed",
+     "A quest whose goals couldn't be read is never treated as \"only your goals left\"; Lune opens the menu and, if it still can't read them, saves a screenshot and the text it read to the debug folder."
+    ],
+    [
+     "improved",
+     "Haste compensation reads the buff bar about 30 times a second with a lighter capture, only believes a buff after seeing it 3 times in a row (a one-frame match no longer makes pattern steps uneven), and logs only settled haste changes."
+    ],
+    [
+     "improved",
+     "Errors from the window framework, and any last message before Lune closes, now go to lune.log and the crash file."
+    ]
+   ]
+  },
   {
    "version": "0.17.0",
    "date": "2026-12-28",
@@ -846,6 +874,6 @@
    ]
   }
  ],
- "download_sha256": "bbf4a9d51e5fa3d87130ac1a42866c65bb724facf6e94b409a0f0fd80469d412",
- "download_version": "0.17.0"
+ "download_sha256": "8882ae2d694d464cde7dd6b220a3354c152f01d3109f18b2374927d5f0e344a0",
+ "download_version": "0.17.4"
 }
