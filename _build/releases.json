@@ -1,6 +1,38 @@
 {
-  "download_url": "/download/Lune-v0.14.0.exe",
+  "download_url": "/download/Lune-v0.15.0.exe",
   "releases": [
+    {
+      "version": "0.15.0",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "A customizable Home page.",
+      "changes": [
+        [
+          "new",
+          "Home page sections (Macro, Current setup, Notifications, About this build) can be dragged into any order, shown in one or two columns, made full or half width, hidden and shown again. The layout is saved and comes back after a restart; Customize → Reset Home layout puts it back."
+        ],
+        [
+          "new",
+          "Pin sections to a Pinned area at the top, by the pin button or by dropping them there. Pinned sections can be reordered too."
+        ],
+        [
+          "new",
+          "Customizable status bar at the bottom: macro status, current field, profile, gather pattern, session runtime and quests, in any order, expanded or compact, with a live preview before you apply."
+        ],
+        [
+          "new",
+          "Notification history: warnings, errors and finished steps from the macro are kept (up to 150, for 14 days), with times and labels. Repeats are merged with a count. Click one to open the page it's about, or the log line. Delete one, mark all read, or clear the history. A bell in the top bar shows how many are unread."
+        ],
+        [
+          "new",
+          "The macro now reports Starting, Stopping and Error as well as Running, Paused and Stopped. Each has its own label and icon, an error shows why the macro stopped, and the Home page and status bar always show the same state."
+        ],
+        [
+          "new",
+          "Edit the welcome message on Home: several lines, **bold**, *italic* and links, with a reset to the default."
+        ]
+      ]
+    },
     {
       "version": "0.14.0",
       "date": "2026-12-28",
@@ -738,6 +770,6 @@
       ]
     }
   ],
-  "download_sha256": "d562bb2bdd260f64b0c82c376acb82bdfd304eb57364bb7a4269ed7713cc8ea9",
-  "download_version": "0.14.0"
+  "download_sha256": "e34a8ebf50cc464b627f37384f8616c41ab84b05f2fec5eb6cfb1bbb1c115d75",
+  "download_version": "0.15.0"
 }
