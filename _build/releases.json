@@ -1,6 +1,34 @@
 {
-  "download_url": "/download/Lune-v0.15.1.exe",
+  "download_url": "/download/Lune-v0.16.0.exe",
   "releases": [
+    {
+      "version": "0.16.0",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Discord messages like Natro's.",
+      "changes": [
+        [
+          "new",
+          "Every step of a run is posted to your webhook as it happens, like Natro: \"[00:24:11] Traveling: Pine Tree\", \"Gathering: Pine Tree\" with the limit, pattern, size and sprinkler, \"Gathering: Ended\" with the time, reason and return, \"Converting: Backpack\", \"Backpack Emptied\", resets, quest visits, new and finished quests, warnings and errors."
+        ],
+        [
+          "new",
+          "Each kind of message has Natro's colour: green for gathering, yellow-brown for converting, orange for quests, red for errors, and so on."
+        ],
+        [
+          "new",
+          "Gathering and converting messages carry the in-game Honey and Pollen bars, and one \"Current Honey/Pollen\" message is kept up to date every few seconds while gathering or converting."
+        ],
+        [
+          "improved",
+          "Errors come with a screenshot and ping you; the same warning is only sent once every 5 minutes. Messages always arrive in order, and thread webhooks keep working."
+        ],
+        [
+          "improved",
+          "Home: the Macro panel and Notifications are gone (the bottom bar covers them), and while paused there's one Resume button."
+        ]
+      ]
+    },
     {
       "version": "0.15.1",
       "date": "2026-12-28",
@@ -794,6 +822,6 @@
       ]
     }
   ],
-  "download_sha256": "5b93c089a2eb633447f2ce432e4ab30b735d67b48549b0cc56bdca605efec7d7",
-  "download_version": "0.15.1"
+  "download_sha256": "ea49f4aa6d1edff6489f346dab6ea7d48971a478c20f5befa1b607d0da12cfee",
+  "download_version": "0.16.0"
 }

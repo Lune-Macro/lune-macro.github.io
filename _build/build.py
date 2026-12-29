@@ -154,7 +154,7 @@ WORKS = [
     ("Quests", "Reads the Quest Menu and your pinned quests, hands in and picks up quests, and gathers for 7 givers. New, being tested."),
     ("Progress guide", "Stage-by-stage progression from a guide video, with checklists and the materials you still need."),
     ("Honey tracking", "Reads your honey for Discord updates and the stuck check, and remembers it between restarts."),
-    ("Discord updates", "Honey reports with screenshots sent to your webhook."),
+    ("Discord updates", "Every step of the run posted like Natro, with Honey/Pollen images and a live honey message."),
     ("Themes and profiles", "8 themes, custom colors, macro profiles, backups."),
     ("Floating window", "Fixed-size window with an optional always-on-top pin."),
     ("Home page", "Your current setup, your own welcome message, and a status bar you set up yourself."),
