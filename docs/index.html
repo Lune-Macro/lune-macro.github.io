@@ -44,7 +44,7 @@
     <nav><h5>Getting started</h5><a href="#install">Installation</a><a href="#setup">Initial setup</a><h5>Using Lune</h5><a href="#macro">Macro configuration</a><a href="#window">The Lune window</a><a href="#hive">Hive Builder</a><a href="#gear">Gear Showcase</a><a href="#killcollect">Kill and Collect</a><a href="#themes">Theme customization</a><h5>Help</h5><a href="#troubleshooting">Troubleshooting</a><a href="#faq">FAQ</a></nav>
   </aside>
   <div class="dcontent"><p class="dhits" hidden aria-live="polite"></p><section id="install" aria-labelledby="install-h"><h2 id="install-h">Installation</h2><p>Lune is a single app, <strong>Lune.exe</strong>. There is no installer.</p>
-<div class="callout warn">There's no public download yet. See the <a class="link" href="/download/">download page</a> for the current status.</div>
+<div class="callout warn">Lune is an early test build. Get the newest one from the <a class="link" href="/download/">download page</a>.</div>
 <ol><li>Download Lune.exe and put it in its own folder.</li><li>Double-click it. If Windows shows "Windows protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>. Lune isn't code-signed yet, so Windows warns about it.</li>
 <li>If Lune doesn't open at all, install the Microsoft Edge WebView2 Runtime from Microsoft and try again.</li></ol>
 <p>Your settings, hives, gear, profiles, themes and planner data are saved here:</p><div class="code"><code>%APPDATA%\Lune</code></div>
@@ -68,7 +68,11 @@
 <p><strong>Your own patterns:</strong> in <strong>Macro → Gather → Patterns</strong>, click <strong>Import…</strong> and pick Natro-style <code>.ahk</code> pattern files. Lune test-runs each one before adding it and skips copies of patterns it already has. Imported patterns show under "Your patterns" in each slot's pattern list.</p>
 <p><strong>Settings strings:</strong> each slot has <strong>Copy settings</strong> and <strong>Paste settings</strong>, using the same text as Natro's field settings, for example <code>{"Name":"Pine Tree","Pattern":"Kettle","PatternSize":"M","SprinklerLoc":"Upper Left",...}</code>. <strong>More options</strong> shows width, camera turns, sprinkler spot and distance, pattern flips and return method for that slot.</p>
 <div class="callout warn">Gathering is new. Haste buffs aren't detected yet, so walks are timed from your base speed; if Lune overshoots fields while hasted, that's why.</div>
-<h3>Settings for features still being built</h3><p>The <strong>Quests</strong> and <strong>Auto-collect</strong> pages, and the macro switches in the Kill tab, are saved now and used once those features ship. Each page says so at the top.</p>
+<h3>Settings for features still being built</h3><p>The <strong>Auto-collect</strong> page and the macro switches in the Kill tab are saved now and used once those features ship. Each page says so at the top.</p>
+<h3>Progress guide</h3><p>Open <strong>Progress → Guide</strong>. Pick a stage on the left, tick off checklist items and the gear you own, and set your honey at the top. "You're here" marks the first stage you haven't finished.</p>
+<ul><li>Materials come from your Collect inventory, so you only enter them once. <strong>Progress → Materials</strong> totals what everything you haven't finished still needs.</li>
+<li>Use the ⋯ next to an item to skip it or add a note. <strong>Your goals</strong> holds things the guide doesn't cover.</li>
+<li>Tags show where each line came from: <strong>Slide</strong> (written on screen), <strong>In game</strong> or <strong>Narration</strong>, with the video time.</li></ul>
 <h3>Profiles</h3><p>Save your whole macro setup as a profile in <strong>Settings → Profiles</strong> and load it again in one click. The dashboard shows which profile is loaded.</p></section><section id="window" aria-labelledby="window-h"><h2 id="window-h">The Lune window</h2><p>Lune is a fixed-size floating window, like Natro. Drag the top bar to move it. Lune remembers where you left it.</p>
 <ul><li><strong>Size:</strong> Compact (880 × 560), Small, Medium or Large in <strong>Settings → General → Window</strong>.</li>
 <li><strong>Always on top:</strong> off by default. Click the pin in the top bar, or use the switch in the same settings page.</li>

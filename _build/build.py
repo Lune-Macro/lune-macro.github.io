@@ -138,6 +138,7 @@ TABS = [
     ("craft", "Crafting", "Pick a blender recipe and see what you have, what's missing and what to farm.", "Crafting planner for Purple Potion (sample data)"),
     ("themes", "Themes", "Eight built-in themes, each with its own logo, or build your own colors.", "Appearance settings with the 8 themes"),
     ("loadout", "Gear", "Record what you have equipped and what you own, slot by slot.", "Gear loadout page"),
+    ("progress", "Progress", "A stage-by-stage progression guide with checklists, upgrades and the materials to save.", "Progress guide, Stage 2 (sample data)"),
 ]
 tabs_html = "".join(
     f'<li role="presentation"><button role="tab" type="button" id="tab-{k}" aria-controls="show-panel" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}" '
@@ -150,6 +151,8 @@ WORKS = [
     ("Kill planner", "Mobs, bosses, respawn timers, kill targets, Robo Bear log."),
     ("Collect planner", "Inventory, goals, checklists, crafting with verified recipes."),
     ("Gathering", "Resets, travels to your fields, places sprinklers, gathers and makes honey. New, being tested."),
+    ("Quests", "Reads your quest log, hands in and picks up quests, and gathers for 7 givers. New, being tested."),
+    ("Progress guide", "Stage-by-stage progression from a guide video, with checklists and the materials you still need."),
     ("Honey tracking", "Reads your honey from the screen and works out honey per hour."),
     ("Discord updates", "Honey reports with screenshots sent to your webhook."),
     ("Themes and profiles", "8 themes, custom colors, macro profiles, backups."),
@@ -157,9 +160,9 @@ WORKS = [
 ]
 SOON = [
     ("AI token gathering", "Reading the field and walking to the best tokens."),
-    ("Quests", "Spirit Bear first, then the other bears."),
     ("Auto-collect", "Wealth Clock, dispensers, boosters and the Wind Shrine."),
     ("Mob hunting", "Uses the switches you set in the Kill tab."),
+    ("Quest kills and items", "The quest goals Lune lists for you today."),
 ]
 def status_list(items, ok):
     icn = ic("check") if ok else ic("clock")
@@ -171,7 +174,7 @@ home = f"""
     <div>
       <span class="eyebrow">Bee Swarm Simulator macro</span>
       <h1>Know your hive. <em>Then let it run.</em></h1>
-      <p class="lead">Lune is a free, open-source Windows macro for Bee Swarm Simulator. It gathers in your fields and makes honey, plans your hive, gear, kills and crafting, and reports to Discord. Quests are being built now.</p>
+      <p class="lead">Lune is a free, open-source Windows macro for Bee Swarm Simulator. It gathers in your fields, does quests and makes honey, plans your hive, gear, kills and crafting, walks you through progression, and reports to Discord.</p>
       <div class="cta">
         <a class="btn btn-primary" href="/download/">{ic("download")}Download</a>
         <a class="btn btn-line" href="{DISCORD}" target="_blank" rel="noopener">{ic("discord")}Join the Discord</a>
@@ -244,7 +247,7 @@ home = f"""
   </div>
 </section>
 """
-page("home", "/", "Lune: the Bee Swarm Simulator macro", "Lune is a free Bee Swarm Simulator macro for Windows with a Hive Builder, gear showcase, kill and collect planners, themes and Discord honey updates. Gathering and quests are in development.", home)
+page("home", "/", "Lune: the Bee Swarm Simulator macro", "Lune is a free Bee Swarm Simulator macro for Windows with a Hive Builder, gear showcase, kill and collect planners, themes and Discord honey updates. Gathering and quests are new and being tested.", home)
 
 # =====================================================================
 # FEATURES
@@ -281,6 +284,11 @@ FEATS = [
   [("All 52 items with the official BSS icons", 1), ("Targets, favorites and a still-needed column", 1),
    ("Several saved inventories, import and export", 1), ("Goals with progress bars, and checklists", 1),
    ("10 blender recipes checked against the wiki, broken down to base materials", 1), ("Tropical Drink recipe (not verified yet)", 0)], "Ready"),
+ ("progress", "Progress guide", None, "progress", "Progress guide, Stage 2 (sample data)",
+  "A progression guide you work through stage by stage. It follows a Bee Swarm guide video, and every line says whether it was on a slide, shown in game or said in the narration.",
+  [("Stages in the video's order, each with a checklist marked required or optional", 1), ("Gear for each stage with honey and material costs, checked against your Collect inventory", 1),
+   ("Up next and save these panels for your next upgrades", 1), ("Your own goals, notes and skips, and several progress profiles", 1),
+   ("40 gifted types tracker, with a fill-in from your saved hives", 1), ("Nothing is read from the game: you tick off what you have", 1)], "Ready"),
  ("themes", "Custom themes", None, "themes", "Appearance settings",
   "Lune looks the way you want, from colors to fonts to roundness.",
   [("8 built-in themes, each with its own cat logo", 1), ("Edit every color, font, text size, density and roundness", 1),
@@ -400,7 +408,7 @@ page("changelog", "/changelog/", "Changelog", "Lune's version history: new featu
 DOCS = [
  ("Getting started", [
   ("install", "Installation", f"""<p>Lune is a single app, <strong>Lune.exe</strong>. There is no installer.</p>
-<div class="callout warn">There's no public download yet. See the <a class="link" href="/download/">download page</a> for the current status.</div>
+<div class="callout warn">Lune is an early test build. Get the newest one from the <a class="link" href="/download/">download page</a>.</div>
 <ol><li>Download Lune.exe and put it in its own folder.</li><li>Double-click it. If Windows shows "Windows protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>. Lune isn't code-signed yet, so Windows warns about it.</li>
 <li>If Lune doesn't open at all, install the Microsoft Edge WebView2 Runtime from Microsoft and try again.</li></ol>
 <p>Your settings, hives, gear, profiles, themes and planner data are saved here:</p><div class="code"><code>%APPDATA%\\Lune</code></div>
@@ -428,7 +436,11 @@ DOCS = [
 <p><strong>Your own patterns:</strong> in <strong>Macro → Gather → Patterns</strong>, click <strong>Import…</strong> and pick Natro-style <code>.ahk</code> pattern files. Lune test-runs each one before adding it and skips copies of patterns it already has. Imported patterns show under "Your patterns" in each slot's pattern list.</p>
 <p><strong>Settings strings:</strong> each slot has <strong>Copy settings</strong> and <strong>Paste settings</strong>, using the same text as Natro's field settings, for example <code>{"Name":"Pine Tree","Pattern":"Kettle","PatternSize":"M","SprinklerLoc":"Upper Left",...}</code>. <strong>More options</strong> shows width, camera turns, sprinkler spot and distance, pattern flips and return method for that slot.</p>
 <div class="callout warn">Gathering is new. Haste buffs aren't detected yet, so walks are timed from your base speed; if Lune overshoots fields while hasted, that's why.</div>
-<h3>Settings for features still being built</h3><p>The <strong>Quests</strong> and <strong>Auto-collect</strong> pages, and the macro switches in the Kill tab, are saved now and used once those features ship. Each page says so at the top.</p>
+<h3>Settings for features still being built</h3><p>The <strong>Auto-collect</strong> page and the macro switches in the Kill tab are saved now and used once those features ship. Each page says so at the top.</p>
+<h3>Progress guide</h3><p>Open <strong>Progress → Guide</strong>. Pick a stage on the left, tick off checklist items and the gear you own, and set your honey at the top. "You're here" marks the first stage you haven't finished.</p>
+<ul><li>Materials come from your Collect inventory, so you only enter them once. <strong>Progress → Materials</strong> totals what everything you haven't finished still needs.</li>
+<li>Use the ⋯ next to an item to skip it or add a note. <strong>Your goals</strong> holds things the guide doesn't cover.</li>
+<li>Tags show where each line came from: <strong>Slide</strong> (written on screen), <strong>In game</strong> or <strong>Narration</strong>, with the video time.</li></ul>
 <h3>Profiles</h3><p>Save your whole macro setup as a profile in <strong>Settings → Profiles</strong> and load it again in one click. The dashboard shows which profile is loaded.</p>"""),
   ("window", "The Lune window", """<p>Lune is a fixed-size floating window, like Natro. Drag the top bar to move it. Lune remembers where you left it.</p>
 <ul><li><strong>Size:</strong> Compact (880 × 560), Small, Medium or Large in <strong>Settings → General → Window</strong>.</li>
@@ -517,7 +529,7 @@ about = f"""
     <p>It's written in Go, runs as one small Windows app and only works with what's on your screen. It never touches Roblox's memory.</p>
     <p>Gathering is built on <a class="link" href="https://github.com/NatroTeam/NatroMacro" target="_blank" rel="noopener">Natro Macro</a>'s field paths and patterns, used under the GNU GPL v3, so Lune is GPL v3 too.</p>
     <h2>Where it's at</h2>
-    <p>The planners are done: Hive Builder, Gear Showcase, Kill and Collect. The macro finds Roblox, reads your honey and reports to Discord. Gathering, AI token gathering and quests are what's being built next. The <a class="link" href="/changelog/">changelog</a> has every step.</p>
+    <p>The planners are done: Hive Builder, Gear Showcase, Kill and Collect. The macro finds Roblox, reads your honey and reports to Discord. Gathering and quests work and are being tested, and the Progress tab walks you through the game stage by stage. AI token gathering and auto-collect are next. The <a class="link" href="/changelog/">changelog</a> has every step.</p>
     <h2>Honest by design</h2>
     <p>Lune doesn't pretend. Anything you type in is labeled as yours, anything Lune records is labeled as recorded, and features that aren't finished say so.</p>
     <h2>Open source</h2>
