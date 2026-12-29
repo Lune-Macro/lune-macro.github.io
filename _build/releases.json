@@ -13,6 +13,10 @@
         ],
         [
           "improved",
+          "The Macro panel and Notifications are off Home (the bar at the bottom already shows the macro's state and has Start, Pause and Stop), along with the bell. Home now shows Current setup and About this build. (In builds after 0.15.1.)"
+        ],
+        [
+          "improved",
           "The honey numbers are off the Macro panel."
         ],
         [

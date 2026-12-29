@@ -157,7 +157,7 @@ WORKS = [
     ("Discord updates", "Honey reports with screenshots sent to your webhook."),
     ("Themes and profiles", "8 themes, custom colors, macro profiles, backups."),
     ("Floating window", "Fixed-size window with an optional always-on-top pin."),
-    ("Home page", "Your own status bar, notification history and welcome message."),
+    ("Home page", "Your current setup, your own welcome message, and a status bar you set up yourself."),
 ]
 SOON = [
     ("AI token gathering", "Reading the field and walking to the best tokens."),
@@ -313,7 +313,7 @@ for i, (k, t, _, img, alt, intro, ticks, state) in enumerate(FEATS):
   <div class="feat-text"><span class="idx">{i+1:02d}</span><h2>{e(t)}</h2><span class="pill {pill}">{e(state)}</span><p style="margin-top:16px">{e(intro)}</p><ul class="ticks">{tk}</ul></div>
   <div class="feat-media">{shot(img, alt, cap=alt)}</div>
 </article>""")
-QOL = [("Custom status bar", "Pick what the bar at the bottom shows and in what order."), ("Notification history", "Warnings, errors and finished steps kept with times; click to jump to the page."),
+QOL = [("Custom status bar", "Pick what the bar at the bottom shows and in what order."),
        ("Ctrl + K search", "Jump to any page or setting by name."), ("Searchable log", "Filter, copy and export what the macro did."),
        ("Floating window", "Compact, fixed size, with an always-on-top pin."), ("Remembers your place", "Reopens on your last page and window position."),
        ("Hotkey conflict warnings", "Tells you if another program already uses a key."), ("Keyboard shortcuts", "Undo, select all, zoom and more in the planners.")]
