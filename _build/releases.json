@@ -1,6 +1,34 @@
 {
-  "download_url": "/download/Lune-v0.13.0.exe",
+  "download_url": "/download/Lune-v0.14.0.exe",
   "releases": [
+    {
+      "version": "0.14.0",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Live honey tracker on the dashboard.",
+      "changes": [
+        [
+          "new",
+          "The dashboard reads your honey counter every 3 seconds while the macro runs: current honey, honey made this session, and honey per second over the last minute. A small flash shows each new reading."
+        ],
+        [
+          "new",
+          "Paused or stopped, the last reading stays on screen and the rate shows 0/s. A refresh button reads the counter once while the macro is stopped."
+        ],
+        [
+          "new",
+          "Your last honey is saved (on stop, on close, and every 15 seconds while running) and shown again when you reopen Lune."
+        ],
+        [
+          "improved",
+          "A reading that jumps far from the last one (an OCR slip) waits for a second reading to agree, and a failed reading never replaces your honey with zero."
+        ],
+        [
+          "fixed",
+          "Big numbers are abbreviated the same way everywhere: 1K, 1M, 1B, 1T, and 999,999 shows as 1M."
+        ]
+      ]
+    },
     {
       "version": "0.13.0",
       "date": "2026-12-28",
@@ -710,6 +738,6 @@
       ]
     }
   ],
-  "download_sha256": "e8e67dcd5e980606f4208516e0d3c22d970609214bc61576c0bd87672febe5eb",
-  "download_version": "0.13.0"
+  "download_sha256": "d562bb2bdd260f64b0c82c376acb82bdfd304eb57364bb7a4269ed7713cc8ea9",
+  "download_version": "0.14.0"
 }

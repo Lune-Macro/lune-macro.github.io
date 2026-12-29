@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=0.13.0b">
+<link rel="stylesheet" href="/assets/site.css?v=0.14.0b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,8 +39,11 @@
 <section class="phead"><div class="wrap"><span class="eyebrow">Changelog</span><h1>Every change, every build.</h1><p>Newest first. v0.11.0 is the first public build, an early test build; earlier versions were private test builds.</p></div></section>
 <section class="section" style="border-top:0;padding-top:40px"><div class="wrap">
   <div class="filters" role="group" aria-label="Filter changes"><button class="chip" type="button" data-type="all" aria-pressed="true">All</button><button class="chip" type="button" data-type="new" aria-pressed="false">New</button><button class="chip" type="button" data-type="improved" aria-pressed="false">Improved</button><button class="chip" type="button" data-type="changed" aria-pressed="false">Changed</button><button class="chip" type="button" data-type="fixed" aria-pressed="false">Fixed</button><button class="chip" type="button" data-type="known" aria-pressed="false">Known issues</button><label class="search"><span class="sr">Search the changelog</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="cl-q" type="search" placeholder="Search changes" autocomplete="off"></label></div>
-  <div class="timeline" data-changelog><article class="rel latest" id="v0-13-0">
-  <div class="rel-side"><h2>v0.13.0</h2><time datetime="2026-12-28">Dec 28, 2026</time><span class="pill acc">Test build · latest</span></div>
+  <div class="timeline" data-changelog><article class="rel latest" id="v0-14-0">
+  <div class="rel-side"><h2>v0.14.0</h2><time datetime="2026-12-28">Dec 28, 2026</time><span class="pill acc">Test build · latest</span></div>
+  <div class="rel-body"><h3>Live honey tracker on the dashboard.</h3><ul class="changes"><li data-type="new"><span class="ctype new">New</span><span>The dashboard reads your honey counter every 3 seconds while the macro runs: current honey, honey made this session, and honey per second over the last minute. A small flash shows each new reading.</span></li><li data-type="new"><span class="ctype new">New</span><span>Paused or stopped, the last reading stays on screen and the rate shows 0/s. A refresh button reads the counter once while the macro is stopped.</span></li><li data-type="new"><span class="ctype new">New</span><span>Your last honey is saved (on stop, on close, and every 15 seconds while running) and shown again when you reopen Lune.</span></li><li data-type="improved"><span class="ctype improved">Improved</span><span>A reading that jumps far from the last one (an OCR slip) waits for a second reading to agree, and a failed reading never replaces your honey with zero.</span></li><li data-type="fixed"><span class="ctype fixed">Fixed</span><span>Big numbers are abbreviated the same way everywhere: 1K, 1M, 1B, 1T, and 999,999 shows as 1M.</span></li></ul></div>
+</article><article class="rel" id="v0-13-0">
+  <div class="rel-side"><h2>v0.13.0</h2><time datetime="2026-12-28">Dec 28, 2026</time><span class="pill">Test build</span></div>
   <div class="rel-body"><h3>Quests work with Bee Swarm&#x27;s new Quest Menu.</h3><ul class="changes"><li data-type="fixed"><span class="ctype fixed">Fixed</span><span>Bee Swarm replaced the old quest log with a new Quest Menu, so Lune couldn&#x27;t read quests and gathered in your fields instead. Lune now reads the new menu by its text, so quests come first again.</span></li><li data-type="new"><span class="ctype new">New</span><span>Pinned quests (ticked in the Quest Menu, shown on the left while it&#x27;s closed) are read without clicking anything. Lune only opens the menu for a giver that isn&#x27;t pinned, then closes it.</span></li><li data-type="fixed"><span class="ctype fixed">Fixed</span><span>Lune no longer clicks the quest button over and over (which could close the menu again or click your bees).</span></li><li data-type="new"><span class="ctype new">New</span><span>Gather with Shift Lock, the way Natro&#x27;s &quot;Gather w/Shift-Lock&quot; works. Patterns that ask for it in their settings (like Kettle) get it automatically, and each slot can turn it on or off.</span></li><li data-type="new"><span class="ctype new">New</span><span>Digi stops: patterns that support it (Kettle) can pause over Digital Bee tokens. A switch shows on the slot when the pattern has it.</span></li></ul></div>
 </article><article class="rel" id="v0-12-4">
   <div class="rel-side"><h2>v0.12.4</h2><time datetime="2026-12-28">Dec 28, 2026</time><span class="pill">Test build</span></div>
@@ -164,9 +167,9 @@
       <div><h5>Help</h5><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/#troubleshooting">Troubleshooting</a></li><li><a href="/community/">Community</a></li></ul></div>
       <div><h5>Lune</h5><ul><li><a href="/about/">About</a></li><li><a href="https://discord.gg/P6Z3xewhE6" target="_blank" rel="noopener">Discord</a></li><li><a href="https://github.com/Lune-Macro/Lune-Macro" target="_blank" rel="noopener">Source code</a></li></ul></div>
     </div>
-    <div class="foot-bot"><span>Lune v0.13.0 · test build, Dec 28, 2026</span><span>Not affiliated with Roblox Corporation or Onett. Bee Swarm Simulator belongs to its owners.</span></div>
+    <div class="foot-bot"><span>Lune v0.14.0 · test build, Dec 28, 2026</span><span>Not affiliated with Roblox Corporation or Onett. Bee Swarm Simulator belongs to its owners.</span></div>
   </div>
 </footer>
-<script src="/assets/site.js?v=0.13.0b" defer></script>
+<script src="/assets/site.js?v=0.14.0b" defer></script>
 </body>
 </html>
