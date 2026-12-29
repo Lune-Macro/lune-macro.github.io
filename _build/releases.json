@@ -2,6 +2,26 @@
   "download_url": "/download/Lune-v0.11.0.exe",
   "releases": [
     {
+      "version": "0.12.3",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Faces the right way after a reset.",
+      "changes": [
+        [
+          "fixed",
+          "After a reset Lune now turns the camera to face your hive, the way Natro's paths expect. Before, it could end up facing the sunflower field, so every path walked the wrong way."
+        ],
+        [
+          "improved",
+          "The hive direction is found the way Natro does it: the view where the camera is pressed into your hive (solid hive orange at the bottom), then a half turn. Checked against real camera sweeps from a player's PC."
+        ],
+        [
+          "improved",
+          "Tools → Check what Lune sees also reports how much hive orange is at the bottom of the screen."
+        ]
+      ]
+    },
+    {
       "version": "0.12.2",
       "date": "2026-12-28",
       "kind": "Test build",
