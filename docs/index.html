@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=0.12.3b">
+<link rel="stylesheet" href="/assets/site.css?v=0.12.4b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -49,6 +49,7 @@
 <li>If Lune doesn't open at all, install the Microsoft Edge WebView2 Runtime from Microsoft and try again.</li></ol>
 <p>Your settings, hives, gear, profiles, themes and planner data are saved here:</p><div class="code"><code>%APPDATA%\Lune</code></div>
 <p>To update, replace Lune.exe with the new one. Your data stays where it is.</p>
+<p>Lune's log is saved to <code>%APPDATA%\Lune\logs\lune.log</code>. If Lune ever closes on its own, a <code>crash-….txt</code> file there says why; send it in the Discord.</p>
 <h3>Building from source</h3><p>The code is on <a class="link" href="https://github.com/Lune-Macro/Lune-Macro" target="_blank" rel="noopener">GitHub</a>. With Go 1.24 or newer installed, run this in the project folder:</p><div class="code"><code>go build -tags desktop,production -ldflags "-H windowsgui" -o build/Lune.exe .</code></div></section><section id="setup" aria-labelledby="setup-h"><h2 id="setup-h">Initial setup</h2><ol><li>Open Roblox and join Bee Swarm Simulator. Keep the game window visible, not minimized.</li>
 <li>Open Lune and go to <strong>Home → Tools</strong>.</li>
 <li>Next to <strong>Find Roblox</strong>, click <strong>Run</strong>. The log should say Lune found the window.</li>
@@ -113,9 +114,9 @@
       <div><h5>Help</h5><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/#troubleshooting">Troubleshooting</a></li><li><a href="/community/">Community</a></li></ul></div>
       <div><h5>Lune</h5><ul><li><a href="/about/">About</a></li><li><a href="https://discord.gg/P6Z3xewhE6" target="_blank" rel="noopener">Discord</a></li><li><a href="https://github.com/Lune-Macro/Lune-Macro" target="_blank" rel="noopener">Source code</a></li></ul></div>
     </div>
-    <div class="foot-bot"><span>Lune v0.12.3 · test build, Dec 28, 2026</span><span>Not affiliated with Roblox Corporation or Onett. Bee Swarm Simulator belongs to its owners.</span></div>
+    <div class="foot-bot"><span>Lune v0.12.4 · test build, Dec 28, 2026</span><span>Not affiliated with Roblox Corporation or Onett. Bee Swarm Simulator belongs to its owners.</span></div>
   </div>
 </footer>
-<script src="/assets/site.js?v=0.12.3b" defer></script>
+<script src="/assets/site.js?v=0.12.4b" defer></script>
 </body>
 </html>

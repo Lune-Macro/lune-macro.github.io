@@ -413,6 +413,7 @@ DOCS = [
 <li>If Lune doesn't open at all, install the Microsoft Edge WebView2 Runtime from Microsoft and try again.</li></ol>
 <p>Your settings, hives, gear, profiles, themes and planner data are saved here:</p><div class="code"><code>%APPDATA%\\Lune</code></div>
 <p>To update, replace Lune.exe with the new one. Your data stays where it is.</p>
+<p>Lune's log is saved to <code>%APPDATA%\\Lune\\logs\\lune.log</code>. If Lune ever closes on its own, a <code>crash-….txt</code> file there says why; send it in the Discord.</p>
 <h3>Building from source</h3><p>The code is on <a class="link" href="https://github.com/Lune-Macro/Lune-Macro" target="_blank" rel="noopener">GitHub</a>. With Go 1.24 or newer installed, run this in the project folder:</p><div class="code"><code>go build -tags desktop,production -ldflags "-H windowsgui" -o build/Lune.exe .</code></div>"""),
   ("setup", "Initial setup", """<ol><li>Open Roblox and join Bee Swarm Simulator. Keep the game window visible, not minimized.</li>
 <li>Open Lune and go to <strong>Home → Tools</strong>.</li>

@@ -1,6 +1,26 @@
 {
-  "download_url": "/download/Lune-v0.12.3.exe",
+  "download_url": "/download/Lune-v0.12.4.exe",
   "releases": [
+    {
+      "version": "0.12.4",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Fixes Lune closing by itself.",
+      "changes": [
+        [
+          "fixed",
+          "Lune could close without warning after Stop then Start (or quick hotkey presses): the stopping run marked the macro stopped under the new one, so two runs could end up going at once and crash the app. A new run now waits for the last one to finish."
+        ],
+        [
+          "improved",
+          "Background jobs (honey reports, the stuck check, patterns, hotkeys, Discord messages, backups) can no longer take the whole app down; a problem is written to the log instead."
+        ],
+        [
+          "new",
+          "Lune keeps a log file in %APPDATA%\\Lune\\logs (lune.log), and if it ever crashes, the reason goes in a crash file next to it."
+        ]
+      ]
+    },
     {
       "version": "0.12.3",
       "date": "2026-12-28",
@@ -662,6 +682,6 @@
       ]
     }
   ],
-  "download_sha256": "9e58c74459b313b0bfaeb9836e64193ce57a79bec60b0ebd5ab04270aae9c0d4",
-  "download_version": "0.12.3"
+  "download_sha256": "79cd522ec71fc1e049aaa77241f301c602826c15233c37ba0f36b55e474a087b",
+  "download_version": "0.12.4"
 }
