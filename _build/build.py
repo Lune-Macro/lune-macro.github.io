@@ -150,7 +150,7 @@ WORKS = [
     ("Gear Showcase", "Loadouts, owned gear, compare loadouts."),
     ("Kill planner", "Mobs, bosses, respawn timers, kill targets, Robo Bear log."),
     ("Collect planner", "Inventory, goals, checklists, crafting with verified recipes."),
-    ("Gathering", "Resets, travels to your fields, places sprinklers, gathers and makes honey. New, being tested."),
+    ("Gathering", "Resets, travels to your fields, places sprinklers, gathers and makes honey, with haste and field drift compensation. New, being tested."),
     ("Quests", "Reads the Quest Menu and your pinned quests, hands in and picks up quests, and gathers for 7 givers. New, being tested."),
     ("Progress guide", "Stage-by-stage progression from a guide video, with checklists and the materials you still need."),
     ("Honey tracking", "Reads your honey for Discord updates and the stuck check, and remembers it between restarts."),
@@ -259,13 +259,15 @@ FEATS = [
   [("Gathering: reset to hive, travel, sprinkler, pattern, return and convert (new, being tested)", 1),
    ("Quests: read the Quest Menu and pinned quests, hand in, pick up and gather for 7 givers (new, being tested)", 1),
    ("Gather with Shift Lock, and digi stops for patterns that support them", 1),
+   ("Haste compensation: walks timed from the haste, coconut haste, haste+, bear, oil and smoothie buffs on screen", 1),
+   ("Field drift compensation: walks back to the Supreme Saturator after each pattern loop", 1),
    ("Natro Macro's paths for all 17 fields, walk or cannon, and all 12 of its patterns", 1),
    ("Finds the Roblox window and reads your honey with the OCR built into Windows", 1),
    ("Reads your honey for Discord updates, kept between restarts", 1),
    ("Discord webhook updates with screenshots, every few minutes", 1),
    ("Start, pause and stop on any of F1 to F12", 1),
    ("Setup tools: find Roblox, read honey, test movement, save a screenshot, send a test Discord message", 1),
-   ("Haste and speed-buff timing", 0), ("AI token gathering", 0), ("Quest kills, items and Wealth Clock", 0), ("Auto-collect and boosts", 0)],
+   ("AI token gathering", 0), ("Quest kills, items and Wealth Clock", 0), ("Auto-collect and boosts", 0)],
   "Gathering in testing"),
  ("hive", "Hive Builder", None, "hive", "Hive Builder with a full hive (sample data)",
   "A full 50-slot honeycomb you fill in yourself. Lune doesn't scan your hive: you're in control of what's recorded.",
@@ -440,7 +442,7 @@ DOCS = [
 <p>Goals Lune can't do yet (kills, items, tokens, the Wealth Clock) are shown as "You" on the Quests page.</p>
 <p><strong>Your own patterns:</strong> in <strong>Macro → Gather → Patterns</strong>, click <strong>Import…</strong> and pick Natro-style <code>.ahk</code> pattern files. Lune test-runs each one before adding it and skips copies of patterns it already has. Imported patterns show under "Your patterns" in each slot's pattern list.</p>
 <p><strong>Settings strings:</strong> each slot has <strong>Copy settings</strong> and <strong>Paste settings</strong>, using the same text as Natro's field settings, for example <code>{"Name":"Pine Tree","Pattern":"Kettle","PatternSize":"M","SprinklerLoc":"Upper Left",...}</code>. <strong>More options</strong> shows width, camera turns, sprinkler spot and distance, pattern flips and return method for that slot.</p>
-<div class="callout warn">Gathering is new. Haste buffs aren't detected yet, so walks are timed from your base speed; if Lune overshoots fields while hasted, that's why.</div>
+<div class="callout">Haste compensation (Settings → Macro) reads your speed buffs from the buff bar while walking. Field drift compensation is a switch on each gather slot and needs the Supreme Saturator.</div>
 <h3>Settings for features still being built</h3><p>The <strong>Auto-collect</strong> page and the macro switches in the Kill tab are saved now and used once those features ship. Each page says so at the top.</p>
 <h3>Progress guide</h3><p>Open <strong>Progress → Guide</strong>. Pick a stage on the left, tick off checklist items and the gear you own, and set your honey at the top. "You're here" marks the first stage you haven't finished.</p>
 <ul><li>Materials come from your Collect inventory, so you only enter them once. <strong>Progress → Materials</strong> totals what everything you haven't finished still needs.</li>
