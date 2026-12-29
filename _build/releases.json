@@ -1,827 +1,851 @@
 {
-  "download_url": "/download/Lune-v0.16.0.exe",
-  "releases": [
-    {
-      "version": "0.16.0",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Discord messages like Natro's.",
-      "changes": [
-        [
-          "new",
-          "Every step of a run is posted to your webhook as it happens, like Natro: \"[00:24:11] Traveling: Pine Tree\", \"Gathering: Pine Tree\" with the limit, pattern, size and sprinkler, \"Gathering: Ended\" with the time, reason and return, \"Converting: Backpack\", \"Backpack Emptied\", resets, quest visits, new and finished quests, warnings and errors."
-        ],
-        [
-          "new",
-          "Each kind of message has Natro's colour: green for gathering, yellow-brown for converting, orange for quests, red for errors, and so on."
-        ],
-        [
-          "new",
-          "Gathering and converting messages carry the in-game Honey and Pollen bars, and one \"Current Honey/Pollen\" message is kept up to date every few seconds while gathering or converting."
-        ],
-        [
-          "improved",
-          "Errors come with a screenshot and ping you; the same warning is only sent once every 5 minutes. Messages always arrive in order, and thread webhooks keep working."
-        ],
-        [
-          "improved",
-          "Home: the Macro panel and Notifications are gone (the bottom bar covers them), and while paused there's one Resume button."
-        ]
-      ]
-    },
-    {
-      "version": "0.15.1",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "A simpler Home page.",
-      "changes": [
-        [
-          "improved",
-          "Home is back to a fixed order: Macro, Current setup, Notifications, About this build. Dragging, pinning and columns are gone; any section can still be hidden."
-        ],
-        [
-          "improved",
-          "The Macro panel and Notifications are off Home (the bar at the bottom already shows the macro's state and has Start, Pause and Stop), along with the bell. Home now shows Current setup and About this build. (In builds after 0.15.1.)"
-        ],
-        [
-          "improved",
-          "The honey numbers are off the Macro panel."
-        ],
-        [
-          "fixed",
-          "The honey reader no longer reads the counter while another window (often Lune itself) is covering it, which could give a wrong number like 275."
-        ]
-      ]
-    },
-    {
-      "version": "0.15.0",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "A customizable Home page.",
-      "changes": [
-        [
-          "new",
-          "Home page sections (Macro, Current setup, Notifications, About this build) can be dragged into any order, shown in one or two columns, made full or half width, hidden and shown again. The layout is saved and comes back after a restart; Customize → Reset Home layout puts it back."
-        ],
-        [
-          "new",
-          "Pin sections to a Pinned area at the top, by the pin button or by dropping them there. Pinned sections can be reordered too."
-        ],
-        [
-          "new",
-          "Customizable status bar at the bottom: macro status, current field, profile, gather pattern, session runtime and quests, in any order, expanded or compact, with a live preview before you apply."
-        ],
-        [
-          "new",
-          "Notification history: warnings, errors and finished steps from the macro are kept (up to 150, for 14 days), with times and labels. Repeats are merged with a count. Click one to open the page it's about, or the log line. Delete one, mark all read, or clear the history. A bell in the top bar shows how many are unread."
-        ],
-        [
-          "new",
-          "The macro now reports Starting, Stopping and Error as well as Running, Paused and Stopped. Each has its own label and icon, an error shows why the macro stopped, and the Home page and status bar always show the same state."
-        ],
-        [
-          "new",
-          "Edit the welcome message on Home: several lines, **bold**, *italic* and links, with a reset to the default."
-        ]
-      ]
-    },
-    {
-      "version": "0.14.0",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Live honey tracker on the dashboard.",
-      "changes": [
-        [
-          "new",
-          "The dashboard reads your honey counter every 3 seconds while the macro runs: current honey, honey made this session, and honey per second over the last minute. A small flash shows each new reading."
-        ],
-        [
-          "new",
-          "Paused or stopped, the last reading stays on screen and the rate shows 0/s. A refresh button reads the counter once while the macro is stopped."
-        ],
-        [
-          "new",
-          "Your last honey is saved (on stop, on close, and every 15 seconds while running) and shown again when you reopen Lune."
-        ],
-        [
-          "improved",
-          "A reading that jumps far from the last one (an OCR slip) waits for a second reading to agree, and a failed reading never replaces your honey with zero."
-        ],
-        [
-          "fixed",
-          "Big numbers are abbreviated the same way everywhere: 1K, 1M, 1B, 1T, and 999,999 shows as 1M."
-        ]
-      ]
-    },
-    {
-      "version": "0.13.0",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Quests work with Bee Swarm's new Quest Menu.",
-      "changes": [
-        [
-          "fixed",
-          "Bee Swarm replaced the old quest log with a new Quest Menu, so Lune couldn't read quests and gathered in your fields instead. Lune now reads the new menu by its text, so quests come first again."
-        ],
-        [
-          "new",
-          "Pinned quests (ticked in the Quest Menu, shown on the left while it's closed) are read without clicking anything. Lune only opens the menu for a giver that isn't pinned, then closes it."
-        ],
-        [
-          "fixed",
-          "Lune no longer clicks the quest button over and over (which could close the menu again or click your bees)."
-        ],
-        [
-          "new",
-          "Gather with Shift Lock, the way Natro's \"Gather w/Shift-Lock\" works. Patterns that ask for it in their settings (like Kettle) get it automatically, and each slot can turn it on or off."
-        ],
-        [
-          "new",
-          "Digi stops: patterns that support it (Kettle) can pause over Digital Bee tokens. A switch shows on the slot when the pattern has it."
-        ]
-      ]
-    },
-    {
-      "version": "0.12.4",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Fixes Lune closing by itself.",
-      "changes": [
-        [
-          "fixed",
-          "Lune could close without warning after Stop then Start (or quick hotkey presses): the stopping run marked the macro stopped under the new one, so two runs could end up going at once and crash the app. A new run now waits for the last one to finish."
-        ],
-        [
-          "improved",
-          "Background jobs (honey reports, the stuck check, patterns, hotkeys, Discord messages, backups) can no longer take the whole app down; a problem is written to the log instead."
-        ],
-        [
-          "new",
-          "Lune keeps a log file in %APPDATA%\\Lune\\logs (lune.log), and if it ever crashes, the reason goes in a crash file next to it."
-        ]
-      ]
-    },
-    {
-      "version": "0.12.3",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Faces the right way after a reset.",
-      "changes": [
-        [
-          "fixed",
-          "After a reset Lune now turns the camera to face your hive, the way Natro's paths expect. Before, it could end up facing the sunflower field, so every path walked the wrong way."
-        ],
-        [
-          "improved",
-          "The hive direction is found the way Natro does it: the view where the camera is pressed into your hive (solid hive orange at the bottom), then a half turn. Checked against real camera sweeps from a player's PC."
-        ],
-        [
-          "improved",
-          "Tools → Check what Lune sees also reports how much hive orange is at the bottom of the screen."
-        ]
-      ]
-    },
-    {
-      "version": "0.12.2",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Clearer Progress tab.",
-      "changes": [
-        [
-          "improved",
-          "In smaller windows the stage strip scrolls with the mouse wheel and has arrow buttons, and jumps to the stage you pick."
-        ],
-        [
-          "improved",
-          "Stages have their own short names (both early slides were titled \"What to buy\"); the slide's title is still shown under each stage."
-        ],
-        [
-          "improved",
-          "Plainer labels: \"You're here\" for your current stage, \"3 of 7\" counts, \"Buy 1st\" order, column headings on equipment, and \"2 things missing\" in Up next."
-        ]
-      ]
-    },
-    {
-      "version": "0.12.1",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "A redesigned Progress tab.",
-      "changes": [
-        [
-          "new",
-          "Progress is now a stage list beside the selected stage, with collapsible sections: checklist, equipment, materials still needed, hive, swaps, unlocks, tips and warnings."
-        ],
-        [
-          "new",
-          "Stages follow the progression guide video in its order, and every line is tagged as written on screen, shown in game or said in the narration, with a timestamp. Anything the video doesn't make clear is labelled instead of guessed."
-        ],
-        [
-          "new",
-          "Objectives are marked Required or Optional and can be ticked off. Stage progress and your current stage update as you go."
-        ],
-        [
-          "new",
-          "Up next and Save these panels show your next upgrades and the video's list of materials to keep, measured against your Collect inventory."
-        ],
-        [
-          "improved",
-          "Smaller, denser layout that works from small windows to full screen. The Materials and Gifted types pages are compact too."
-        ]
-      ]
-    },
-    {
-      "version": "0.12.0",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "New Progress tab.",
-      "changes": [
-        [
-          "new",
-          "Progress tab with a staged progression guide (stages 2–6 from a BSS progression guide video: gear, honey costs and materials, swap recommendations, bees to get, a Petal Belt vs Diamond Mask comparison, coconut gear and the 40 gifted types plan). Stage 1 is left for your own items because the guide's version isn't readable."
-        ],
-        [
-          "new",
-          "Mark items done, skip them, add notes, add your own goals and reorder them, and keep several progression profiles."
-        ],
-        [
-          "new",
-          "Materials page: what everything you haven't finished still needs, what you have (shared with your Collect inventory), what's saved for it and what's still to get."
-        ],
-        [
-          "new",
-          "Gifted types page: track gifted bee types toward 40, Star Eggs and Star Treats, with a button to fill it in from your saved hives."
-        ]
-      ]
-    },
-    {
-      "version": "0.11.5",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Hotkeys fixed.",
-      "changes": [
-        [
-          "fixed",
-          "F1/F2/F3 didn't work when another program (like Natro) already used those keys. Lune now watches the keyboard the way AutoHotkey does, so they work regardless."
-        ]
-      ]
-    },
-    {
-      "version": "0.11.4",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Hive Builder comb cells.",
-      "changes": [
-        [
-          "improved",
-          "Bee icons sit whole inside their comb cell, which takes on the icon's own background colours, so there's no cropped square."
-        ]
-      ]
-    },
-    {
-      "version": "0.11.0",
-      "date": "2026-12-28",
-      "kind": "Early test build",
-      "summary": "Quests.",
-      "changes": [
-        [
-          "new",
-          "Quests for Spirit Bear, Polar Bear, Black Bear, Brown Bear, Riley Bee, Bucko Bee and Honey Bee. Between gather trips Lune reads your quest log with Windows' text reader, walks to givers to hand in and pick up quests, and gathers in the fields the quests need (by field or by colour)."
-        ],
-        [
-          "new",
-          "Macro → Quests shows each quest's goals, which ones are done, and which Lune does versus which are up to you (kills, items, tokens and so on, for now)."
-        ],
-        [
-          "new",
-          "Home → Tools → Check quests reads your quest log once and logs every goal, without walking anywhere."
-        ],
-        [
-          "improved",
-          "With quests on, Lune can run with no gather fields set: it gathers for quests and waits when none need gathering."
-        ]
-      ]
-    },
-    {
-      "version": "0.10.3",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Stuck check, and a better hive direction check.",
-      "changes": [
-        [
-          "new",
-          "If neither honey nor pollen changes for 5 minutes (time paused doesn't count), Lune decides it's stuck, resets and moves on to the next field. It logs this and sends a Discord message with a screenshot."
-        ],
-        [
-          "fixed",
-          "Lining the camera up with the hive could mistake the yellow wall beside a hive for the hive. Lune now only counts the bright honeycomb frame and weighs each direction together with its neighbours."
-        ]
-      ]
-    },
-    {
-      "version": "0.10.2",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Sprinkler choice moved to Settings → Macro.",
-      "changes": [
-        [
-          "improved",
-          "Which sprinkler you own is now set in Settings → Macro next to your hive slot and move speed, and Reset game settings resets it too."
-        ]
-      ]
-    },
-    {
-      "version": "0.10.1",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "One-click paste.",
-      "changes": [
-        [
-          "improved",
-          "Paste settings now applies whatever settings string you last copied straight away, with no text box."
-        ]
-      ]
-    },
-    {
-      "version": "0.10.0",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Natro-style settings strings and per-slot field options.",
-      "changes": [
-        [
-          "new",
-          "Copy settings and Paste settings on each gather slot use the same text format as Natro, like {\"Name\":\"Pine Tree\",\"Pattern\":\"Kettle\",...}. Pasting fills in the field, pattern, size, width, camera turns, sprinkler spot and distance, pattern flips, time and bag limits and return method."
-        ],
-        [
-          "new",
-          "More options on each slot lets you change those field settings yourself instead of using the field's defaults."
-        ],
-        [
-          "improved",
-          "Anything Lune can't do from a pasted string (drift check, rejoining, a pattern you haven't imported) is listed in the log instead of being silently dropped."
-        ]
-      ]
-    },
-    {
-      "version": "0.9.9",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Your own gather patterns.",
-      "changes": [
-        [
-          "new",
-          "Import Natro-style .ahk gather patterns in Macro → Gather → Patterns. Lune does a dry run of each one first, refuses scripts it can't run or that never finish, and skips files that are copies of a pattern it already has."
-        ],
-        [
-          "new",
-          "Imported patterns appear under \"Your patterns\" in every slot's pattern list. Removing one puts slots that used it back on the field default."
-        ]
-      ]
-    },
-    {
-      "version": "0.9.8",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Honey counter reading fixed.",
-      "changes": [
-        [
-          "fixed",
-          "Lune couldn't read your honey. It now finds the honey bar where Roblox puts it today and reads only the yellow digits, which Windows' text reader handles far better than the outlined text on a busy background."
-        ]
-      ]
-    },
-    {
-      "version": "0.9.7",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Sturdier hive banner check.",
-      "changes": [
-        [
-          "improved",
-          "The hive banner is recognised from any of its phrases (\"To Make Honey\", \"Collect Pollen\" or \"From Flower Fields\"), so it still counts when part of it is covered or cut off."
-        ]
-      ]
-    },
-    {
-      "version": "0.9.6",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Hive detection that works with how Roblox looks now.",
-      "changes": [
-        [
-          "fixed",
-          "Lune couldn't tell it was at the hive, because Roblox now draws text and the top bar differently from the screenshots Natro's checks were made from. Lune now recognises the hive banner and the honey/pollen bar by the shape of their text, and spots prompt banners by their colour."
-        ],
-        [
-          "improved",
-          "Lining the camera up with the hive now turns a full circle, measures how much honeycomb is in view at each step and faces away from the best one, so graphics settings and time of day matter less. If the camera doesn't turn at all, the log says so."
-        ],
-        [
-          "improved",
-          "Making honey only presses E again if the backpack stops emptying, so it can't switch converting off by accident."
-        ]
-      ]
-    },
-    {
-      "version": "0.9.5",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Hives with fewer than 50 slots.",
-      "changes": [
-        [
-          "new",
-          "Set how many slots your hive has, from 1 to 50: use − and + in the Hive toolbar, click the count to type a number, or click the dashed + cell to unlock the next slot."
-        ],
-        [
-          "improved",
-          "Bee counts, empty slots and Fill all use your slot count. Removing a slot with a bee in it asks first, and Ctrl+Z undoes it."
-        ]
-      ]
-    },
-    {
-      "version": "0.9.4",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Upright hive and better troubleshooting.",
-      "changes": [
-        [
-          "changed",
-          "The Hive Builder honeycomb stands upright like in the game, even in the small window. The layout button still switches to sideways."
-        ],
-        [
-          "new",
-          "Home → Tools → Check what Lune sees: runs every screen check the macro uses, logs the results and saves a screenshot."
-        ],
-        [
-          "improved",
-          "When Lune can't line up with the hive after a reset, the log says how close it got and a screenshot is saved for troubleshooting."
-        ]
-      ]
-    },
-    {
-      "version": "0.9.3",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Easier decimal move speed.",
-      "changes": [
-        [
-          "improved",
-          "The move speed box takes any decimal (like 33.35), and its arrows step by 1 instead of 0.01."
-        ]
-      ]
-    },
-    {
-      "version": "0.9.2",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Macro settings get their own page.",
-      "changes": [
-        [
-          "changed",
-          "Hive slot, move speed and key delay moved from Settings → Profiles to a new Settings → Macro page."
-        ],
-        [
-          "changed",
-          "Discord message colours match the Lune logo's orange."
-        ]
-      ]
-    },
-    {
-      "version": "0.9.1",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Discord messages post as your webhook.",
-      "changes": [
-        [
-          "changed",
-          "Discord messages now use the name and picture you gave the webhook in Discord, instead of always posting as \"Lune\"."
-        ],
-        [
-          "new",
-          "Optional custom sender name and picture in Settings → Notifications."
-        ],
-        [
-          "changed",
-          "Message colors match Lune's orange."
-        ]
-      ]
-    },
-    {
-      "version": "0.9.0",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Gathering, using Natro Macro's paths and patterns.",
-      "changes": [
-        [
-          "new",
-          "Gathering: Lune resets to your hive, travels to up to 3 fields in turn, places your sprinkler, gathers until the time or backpack limit, goes back and makes honey."
-        ],
-        [
-          "new",
-          "Uses Natro Macro's field paths for all 17 fields (walk or cannon) and all 12 of its gather patterns, with each field's usual pattern, size and sprinkler spot as defaults."
-        ],
-        [
-          "new",
-          "Sprinkler placement for Basic, Silver, Golden, Diamond and Supreme sprinklers."
-        ],
-        [
-          "new",
-          "Gather page: pattern, size, minutes and backpack limit per slot; travel, return, sprinkler and bee count settings."
-        ],
-        [
-          "changed",
-          "Move speed takes decimals (for example 33.35) so walks are timed exactly."
-        ],
-        [
-          "changed",
-          "Lune is now open source under the GNU GPL v3, because it uses Natro Macro's files."
-        ],
-        [
-          "known",
-          "Not yet tested in-game across every field. Haste and other speed buffs aren't detected, so walks are timed from your base move speed."
-        ],
-        [
-          "known",
-          "Dying mid-gather and the honey balloon aren't handled yet."
-        ]
-      ]
-    },
-    {
-      "version": "0.8.5",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Lune's source code is on GitHub.",
-      "changes": [
-        [
-          "new",
-          "Lune's full source code is public at github.com/Lune-Macro/Lune-Macro."
-        ],
-        [
-          "new",
-          "Source code link in Settings → Data."
-        ]
-      ]
-    },
-    {
-      "version": "0.8.4",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "New website address.",
-      "changes": [
-        [
-          "changed",
-          "The Website link in Settings → Data now opens lune-macro.github.io."
-        ]
-      ]
-    },
-    {
-      "version": "0.8.3",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Clearer about what the macro does today.",
-      "changes": [
-        [
-          "improved",
-          "The Gather, Quests and Auto-collect pages now say that those macro features are still being built, and that your settings are saved for when they ship."
-        ],
-        [
-          "improved",
-          "The Kill tab explains that mob hunting isn't in the macro yet, so every switch there is for planning for now."
-        ]
-      ]
-    },
-    {
-      "version": "0.8.2",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Always-on-top is off unless you turn it on.",
-      "changes": [
-        [
-          "changed",
-          "Always stay on top is off by default. Turn it on with the pin in the top bar or in Settings → General → Window."
-        ]
-      ]
-    },
-    {
-      "version": "0.8.1",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "A smaller window and a one-click pin.",
-      "changes": [
-        [
-          "new",
-          "Compact window size (880 × 560), now the default."
-        ],
-        [
-          "new",
-          "Pin button in the top bar to switch always-on-top on or off."
-        ],
-        [
-          "new",
-          "Always stay on top switch in Settings → General → Window."
-        ],
-        [
-          "improved",
-          "The Collect inventory side panel tucks under the table at small sizes so the item list has room."
-        ]
-      ]
-    },
-    {
-      "version": "0.8.0",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Lune is now a floating window, like Natro.",
-      "changes": [
-        [
-          "new",
-          "Fixed-size floating window: no maximize, no fullscreen, no drag-resizing. Drag the top bar to move it."
-        ],
-        [
-          "new",
-          "Window size setting: Small, Medium or Large."
-        ],
-        [
-          "new",
-          "Stay-on-top option."
-        ],
-        [
-          "fixed",
-          "The Equipped slots on the gear Collection page overlapped at smaller sizes."
-        ],
-        [
-          "fixed",
-          "Long gear names such as Porcelain Port-O-Hive were cut off."
-        ]
-      ]
-    },
-    {
-      "version": "0.7.2",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Cleaner mob list.",
-      "changes": [
-        [
-          "changed",
-          "Removed the letter placeholders next to mobs and bosses. There are no official mob icons, so the list shows names only."
-        ]
-      ]
-    },
-    {
-      "version": "0.7.1",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Real item icons.",
-      "changes": [
-        [
-          "new",
-          "Official Bee Swarm Simulator icons for all 52 items in the Collect tab, taken from the BSS wiki's icon files."
-        ]
-      ]
-    },
-    {
-      "version": "0.7.0",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "The Kill and Collect tabs.",
-      "changes": [
-        [
-          "new",
-          "Kill tab: 31 mobs and bosses with search, filters, priority, kill targets, respawn countdowns, notes and Select all / Deselect all."
-        ],
-        [
-          "new",
-          "Robo Bear log: rounds reached, rewards and notes, with your best round."
-        ],
-        [
-          "new",
-          "Kill stats that keep numbers you enter separate from anything Lune records."
-        ],
-        [
-          "new",
-          "Collect tab: inventory with saved inventories, favorites, targets, import and export."
-        ],
-        [
-          "new",
-          "Collection goals with progress bars, plus checklists."
-        ],
-        [
-          "new",
-          "Crafting planner with 10 recipes checked against the BSS wiki, ingredient breakdown and \"I crafted this\"."
-        ],
-        [
-          "changed",
-          "The macro's Bugs and Collect settings moved into the new tabs."
-        ],
-        [
-          "fixed",
-          "Removed the line between the sidebar and the page."
-        ],
-        [
-          "known",
-          "The Tropical Drink recipe isn't verified yet, so it can't be planned."
-        ]
-      ]
-    },
-    {
-      "version": "0.6.3",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Tidier sidebar.",
-      "changes": [
-        [
-          "improved",
-          "The Discord link and version sit right under the tabs instead of at the bottom of the sidebar."
-        ]
-      ]
-    },
-    {
-      "version": "0.6.2",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Fewer tabs, same features.",
-      "changes": [
-        [
-          "improved",
-          "Sidebar grouped into Home, Hive, Macro and Settings."
-        ],
-        [
-          "improved",
-          "Themes, logo and colors merged into one Appearance page. Hotkeys moved into General, About into Data."
-        ],
-        [
-          "improved",
-          "Hive slot numbers use a rounder, crisper font."
-        ],
-        [
-          "fixed",
-          "The tab bar no longer fades out at the end."
-        ]
-      ]
-    },
-    {
-      "version": "0.6.1",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "A logo for every theme.",
-      "changes": [
-        [
-          "new",
-          "Each built-in theme has its own cat logo, with a logo picker in Appearance."
-        ]
-      ]
-    },
-    {
-      "version": "0.6",
-      "date": "2026-12-28",
-      "kind": "Test build",
-      "summary": "Themes, settings and backups.",
-      "changes": [
-        [
-          "new",
-          "Theme system: 8 built-in themes, editable colors, fonts, density, roundness and background image."
-        ],
-        [
-          "new",
-          "Custom themes you can save, rename, duplicate, import and export."
-        ],
-        [
-          "new",
-          "Macro profiles and configurable F1 to F12 hotkeys."
-        ],
-        [
-          "new",
-          "Backups: automatic daily backup (keeps 15), manual backup, export and restore."
-        ],
-        [
-          "new",
-          "Log search, filter, copy and export. Ctrl + K searches every setting and page."
-        ],
-        [
-          "improved",
-          "Lune reopens on the page you had open."
-        ]
-      ]
-    },
-    {
-      "version": "0.3 – 0.5",
-      "date": "2026-12-28",
-      "kind": "Early test builds",
-      "summary": "Hive Builder, Gear Showcase and interface scaling.",
-      "changes": [
-        [
-          "new",
-          "Hive Builder: a 50-slot honeycomb with bee levels, gifted bees, mutations and beequips, saved hives and multi-select."
-        ],
-        [
-          "new",
-          "Gear Showcase: loadout, owned-gear collection, loadout compare and saved loadouts."
-        ],
-        [
-          "new",
-          "Interface scaling from 90% to 175%."
-        ]
-      ]
-    }
-  ],
-  "download_sha256": "ea49f4aa6d1edff6489f346dab6ea7d48971a478c20f5befa1b607d0da12cfee",
-  "download_version": "0.16.0"
+ "download_url": "/download/Lune-v0.17.0.exe",
+ "releases": [
+  {
+   "version": "0.17.0",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Haste compensation and field drift compensation.",
+   "changes": [
+    [
+     "new",
+     "Haste compensation (Settings → Macro, on by default): while walking, Lune reads haste stacks, coconut haste, haste+, bear morphs, oil and super smoothie from your buff bar and times every walk from the speed they give, so walks don't overshoot when you're hasted. Hasty Guard and Gifted Hasty are worked out from the move speed you enter, like Natro."
+    ],
+    [
+     "new",
+     "Field drift compensation (per gather slot): after each pattern loop Lune looks for the Supreme Saturator's blue and walks back until it's in the middle of the screen, so you don't drift off the field. Like Natro's, it needs the Supreme Saturator. Natro settings strings now copy and paste it too."
+    ],
+    [
+     "fixed",
+     "Quests: goals that don't show their progress are no longer glued onto the next goal (Tickle The Wind's pollen goals were being left to you), and Lune tries a few times to open the Quest Menu when another menu like Bees is already open."
+    ],
+    [
+     "improved",
+     "Hive Builder: every cell has one solid background colour behind its bee, with no streaks or fading."
+    ]
+   ]
+  },
+  {
+   "version": "0.16.0",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Discord messages like Natro's.",
+   "changes": [
+    [
+     "new",
+     "Every step of a run is posted to your webhook as it happens, like Natro: \"[00:24:11] Traveling: Pine Tree\", \"Gathering: Pine Tree\" with the limit, pattern, size and sprinkler, \"Gathering: Ended\" with the time, reason and return, \"Converting: Backpack\", \"Backpack Emptied\", resets, quest visits, new and finished quests, warnings and errors."
+    ],
+    [
+     "new",
+     "Each kind of message has Natro's colour: green for gathering, yellow-brown for converting, orange for quests, red for errors, and so on."
+    ],
+    [
+     "new",
+     "Gathering and converting messages carry the in-game Honey and Pollen bars, and one \"Current Honey/Pollen\" message is kept up to date every few seconds while gathering or converting."
+    ],
+    [
+     "improved",
+     "Errors come with a screenshot and ping you; the same warning is only sent once every 5 minutes. Messages always arrive in order, and thread webhooks keep working."
+    ],
+    [
+     "improved",
+     "Home: the Macro panel and Notifications are gone (the bottom bar covers them), and while paused there's one Resume button."
+    ]
+   ]
+  },
+  {
+   "version": "0.15.1",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "A simpler Home page.",
+   "changes": [
+    [
+     "improved",
+     "Home is back to a fixed order: Macro, Current setup, Notifications, About this build. Dragging, pinning and columns are gone; any section can still be hidden."
+    ],
+    [
+     "improved",
+     "The Macro panel and Notifications are off Home (the bar at the bottom already shows the macro's state and has Start, Pause and Stop), along with the bell. Home now shows Current setup and About this build. (In builds after 0.15.1.)"
+    ],
+    [
+     "improved",
+     "The honey numbers are off the Macro panel."
+    ],
+    [
+     "fixed",
+     "The honey reader no longer reads the counter while another window (often Lune itself) is covering it, which could give a wrong number like 275."
+    ]
+   ]
+  },
+  {
+   "version": "0.15.0",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "A customizable Home page.",
+   "changes": [
+    [
+     "new",
+     "Home page sections (Macro, Current setup, Notifications, About this build) can be dragged into any order, shown in one or two columns, made full or half width, hidden and shown again. The layout is saved and comes back after a restart; Customize → Reset Home layout puts it back."
+    ],
+    [
+     "new",
+     "Pin sections to a Pinned area at the top, by the pin button or by dropping them there. Pinned sections can be reordered too."
+    ],
+    [
+     "new",
+     "Customizable status bar at the bottom: macro status, current field, profile, gather pattern, session runtime and quests, in any order, expanded or compact, with a live preview before you apply."
+    ],
+    [
+     "new",
+     "Notification history: warnings, errors and finished steps from the macro are kept (up to 150, for 14 days), with times and labels. Repeats are merged with a count. Click one to open the page it's about, or the log line. Delete one, mark all read, or clear the history. A bell in the top bar shows how many are unread."
+    ],
+    [
+     "new",
+     "The macro now reports Starting, Stopping and Error as well as Running, Paused and Stopped. Each has its own label and icon, an error shows why the macro stopped, and the Home page and status bar always show the same state."
+    ],
+    [
+     "new",
+     "Edit the welcome message on Home: several lines, **bold**, *italic* and links, with a reset to the default."
+    ]
+   ]
+  },
+  {
+   "version": "0.14.0",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Live honey tracker on the dashboard.",
+   "changes": [
+    [
+     "new",
+     "The dashboard reads your honey counter every 3 seconds while the macro runs: current honey, honey made this session, and honey per second over the last minute. A small flash shows each new reading."
+    ],
+    [
+     "new",
+     "Paused or stopped, the last reading stays on screen and the rate shows 0/s. A refresh button reads the counter once while the macro is stopped."
+    ],
+    [
+     "new",
+     "Your last honey is saved (on stop, on close, and every 15 seconds while running) and shown again when you reopen Lune."
+    ],
+    [
+     "improved",
+     "A reading that jumps far from the last one (an OCR slip) waits for a second reading to agree, and a failed reading never replaces your honey with zero."
+    ],
+    [
+     "fixed",
+     "Big numbers are abbreviated the same way everywhere: 1K, 1M, 1B, 1T, and 999,999 shows as 1M."
+    ]
+   ]
+  },
+  {
+   "version": "0.13.0",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Quests work with Bee Swarm's new Quest Menu.",
+   "changes": [
+    [
+     "fixed",
+     "Bee Swarm replaced the old quest log with a new Quest Menu, so Lune couldn't read quests and gathered in your fields instead. Lune now reads the new menu by its text, so quests come first again."
+    ],
+    [
+     "new",
+     "Pinned quests (ticked in the Quest Menu, shown on the left while it's closed) are read without clicking anything. Lune only opens the menu for a giver that isn't pinned, then closes it."
+    ],
+    [
+     "fixed",
+     "Lune no longer clicks the quest button over and over (which could close the menu again or click your bees)."
+    ],
+    [
+     "new",
+     "Gather with Shift Lock, the way Natro's \"Gather w/Shift-Lock\" works. Patterns that ask for it in their settings (like Kettle) get it automatically, and each slot can turn it on or off."
+    ],
+    [
+     "new",
+     "Digi stops: patterns that support it (Kettle) can pause over Digital Bee tokens. A switch shows on the slot when the pattern has it."
+    ]
+   ]
+  },
+  {
+   "version": "0.12.4",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Fixes Lune closing by itself.",
+   "changes": [
+    [
+     "fixed",
+     "Lune could close without warning after Stop then Start (or quick hotkey presses): the stopping run marked the macro stopped under the new one, so two runs could end up going at once and crash the app. A new run now waits for the last one to finish."
+    ],
+    [
+     "improved",
+     "Background jobs (honey reports, the stuck check, patterns, hotkeys, Discord messages, backups) can no longer take the whole app down; a problem is written to the log instead."
+    ],
+    [
+     "new",
+     "Lune keeps a log file in %APPDATA%\\Lune\\logs (lune.log), and if it ever crashes, the reason goes in a crash file next to it."
+    ]
+   ]
+  },
+  {
+   "version": "0.12.3",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Faces the right way after a reset.",
+   "changes": [
+    [
+     "fixed",
+     "After a reset Lune now turns the camera to face your hive, the way Natro's paths expect. Before, it could end up facing the sunflower field, so every path walked the wrong way."
+    ],
+    [
+     "improved",
+     "The hive direction is found the way Natro does it: the view where the camera is pressed into your hive (solid hive orange at the bottom), then a half turn. Checked against real camera sweeps from a player's PC."
+    ],
+    [
+     "improved",
+     "Tools → Check what Lune sees also reports how much hive orange is at the bottom of the screen."
+    ]
+   ]
+  },
+  {
+   "version": "0.12.2",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Clearer Progress tab.",
+   "changes": [
+    [
+     "improved",
+     "In smaller windows the stage strip scrolls with the mouse wheel and has arrow buttons, and jumps to the stage you pick."
+    ],
+    [
+     "improved",
+     "Stages have their own short names (both early slides were titled \"What to buy\"); the slide's title is still shown under each stage."
+    ],
+    [
+     "improved",
+     "Plainer labels: \"You're here\" for your current stage, \"3 of 7\" counts, \"Buy 1st\" order, column headings on equipment, and \"2 things missing\" in Up next."
+    ]
+   ]
+  },
+  {
+   "version": "0.12.1",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "A redesigned Progress tab.",
+   "changes": [
+    [
+     "new",
+     "Progress is now a stage list beside the selected stage, with collapsible sections: checklist, equipment, materials still needed, hive, swaps, unlocks, tips and warnings."
+    ],
+    [
+     "new",
+     "Stages follow the progression guide video in its order, and every line is tagged as written on screen, shown in game or said in the narration, with a timestamp. Anything the video doesn't make clear is labelled instead of guessed."
+    ],
+    [
+     "new",
+     "Objectives are marked Required or Optional and can be ticked off. Stage progress and your current stage update as you go."
+    ],
+    [
+     "new",
+     "Up next and Save these panels show your next upgrades and the video's list of materials to keep, measured against your Collect inventory."
+    ],
+    [
+     "improved",
+     "Smaller, denser layout that works from small windows to full screen. The Materials and Gifted types pages are compact too."
+    ]
+   ]
+  },
+  {
+   "version": "0.12.0",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "New Progress tab.",
+   "changes": [
+    [
+     "new",
+     "Progress tab with a staged progression guide (stages 2–6 from a BSS progression guide video: gear, honey costs and materials, swap recommendations, bees to get, a Petal Belt vs Diamond Mask comparison, coconut gear and the 40 gifted types plan). Stage 1 is left for your own items because the guide's version isn't readable."
+    ],
+    [
+     "new",
+     "Mark items done, skip them, add notes, add your own goals and reorder them, and keep several progression profiles."
+    ],
+    [
+     "new",
+     "Materials page: what everything you haven't finished still needs, what you have (shared with your Collect inventory), what's saved for it and what's still to get."
+    ],
+    [
+     "new",
+     "Gifted types page: track gifted bee types toward 40, Star Eggs and Star Treats, with a button to fill it in from your saved hives."
+    ]
+   ]
+  },
+  {
+   "version": "0.11.5",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Hotkeys fixed.",
+   "changes": [
+    [
+     "fixed",
+     "F1/F2/F3 didn't work when another program (like Natro) already used those keys. Lune now watches the keyboard the way AutoHotkey does, so they work regardless."
+    ]
+   ]
+  },
+  {
+   "version": "0.11.4",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Hive Builder comb cells.",
+   "changes": [
+    [
+     "improved",
+     "Bee icons sit whole inside their comb cell, which takes on the icon's own background colours, so there's no cropped square."
+    ]
+   ]
+  },
+  {
+   "version": "0.11.0",
+   "date": "2026-12-28",
+   "kind": "Early test build",
+   "summary": "Quests.",
+   "changes": [
+    [
+     "new",
+     "Quests for Spirit Bear, Polar Bear, Black Bear, Brown Bear, Riley Bee, Bucko Bee and Honey Bee. Between gather trips Lune reads your quest log with Windows' text reader, walks to givers to hand in and pick up quests, and gathers in the fields the quests need (by field or by colour)."
+    ],
+    [
+     "new",
+     "Macro → Quests shows each quest's goals, which ones are done, and which Lune does versus which are up to you (kills, items, tokens and so on, for now)."
+    ],
+    [
+     "new",
+     "Home → Tools → Check quests reads your quest log once and logs every goal, without walking anywhere."
+    ],
+    [
+     "improved",
+     "With quests on, Lune can run with no gather fields set: it gathers for quests and waits when none need gathering."
+    ]
+   ]
+  },
+  {
+   "version": "0.10.3",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Stuck check, and a better hive direction check.",
+   "changes": [
+    [
+     "new",
+     "If neither honey nor pollen changes for 5 minutes (time paused doesn't count), Lune decides it's stuck, resets and moves on to the next field. It logs this and sends a Discord message with a screenshot."
+    ],
+    [
+     "fixed",
+     "Lining the camera up with the hive could mistake the yellow wall beside a hive for the hive. Lune now only counts the bright honeycomb frame and weighs each direction together with its neighbours."
+    ]
+   ]
+  },
+  {
+   "version": "0.10.2",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Sprinkler choice moved to Settings → Macro.",
+   "changes": [
+    [
+     "improved",
+     "Which sprinkler you own is now set in Settings → Macro next to your hive slot and move speed, and Reset game settings resets it too."
+    ]
+   ]
+  },
+  {
+   "version": "0.10.1",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "One-click paste.",
+   "changes": [
+    [
+     "improved",
+     "Paste settings now applies whatever settings string you last copied straight away, with no text box."
+    ]
+   ]
+  },
+  {
+   "version": "0.10.0",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Natro-style settings strings and per-slot field options.",
+   "changes": [
+    [
+     "new",
+     "Copy settings and Paste settings on each gather slot use the same text format as Natro, like {\"Name\":\"Pine Tree\",\"Pattern\":\"Kettle\",...}. Pasting fills in the field, pattern, size, width, camera turns, sprinkler spot and distance, pattern flips, time and bag limits and return method."
+    ],
+    [
+     "new",
+     "More options on each slot lets you change those field settings yourself instead of using the field's defaults."
+    ],
+    [
+     "improved",
+     "Anything Lune can't do from a pasted string (drift check, rejoining, a pattern you haven't imported) is listed in the log instead of being silently dropped."
+    ]
+   ]
+  },
+  {
+   "version": "0.9.9",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Your own gather patterns.",
+   "changes": [
+    [
+     "new",
+     "Import Natro-style .ahk gather patterns in Macro → Gather → Patterns. Lune does a dry run of each one first, refuses scripts it can't run or that never finish, and skips files that are copies of a pattern it already has."
+    ],
+    [
+     "new",
+     "Imported patterns appear under \"Your patterns\" in every slot's pattern list. Removing one puts slots that used it back on the field default."
+    ]
+   ]
+  },
+  {
+   "version": "0.9.8",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Honey counter reading fixed.",
+   "changes": [
+    [
+     "fixed",
+     "Lune couldn't read your honey. It now finds the honey bar where Roblox puts it today and reads only the yellow digits, which Windows' text reader handles far better than the outlined text on a busy background."
+    ]
+   ]
+  },
+  {
+   "version": "0.9.7",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Sturdier hive banner check.",
+   "changes": [
+    [
+     "improved",
+     "The hive banner is recognised from any of its phrases (\"To Make Honey\", \"Collect Pollen\" or \"From Flower Fields\"), so it still counts when part of it is covered or cut off."
+    ]
+   ]
+  },
+  {
+   "version": "0.9.6",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Hive detection that works with how Roblox looks now.",
+   "changes": [
+    [
+     "fixed",
+     "Lune couldn't tell it was at the hive, because Roblox now draws text and the top bar differently from the screenshots Natro's checks were made from. Lune now recognises the hive banner and the honey/pollen bar by the shape of their text, and spots prompt banners by their colour."
+    ],
+    [
+     "improved",
+     "Lining the camera up with the hive now turns a full circle, measures how much honeycomb is in view at each step and faces away from the best one, so graphics settings and time of day matter less. If the camera doesn't turn at all, the log says so."
+    ],
+    [
+     "improved",
+     "Making honey only presses E again if the backpack stops emptying, so it can't switch converting off by accident."
+    ]
+   ]
+  },
+  {
+   "version": "0.9.5",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Hives with fewer than 50 slots.",
+   "changes": [
+    [
+     "new",
+     "Set how many slots your hive has, from 1 to 50: use − and + in the Hive toolbar, click the count to type a number, or click the dashed + cell to unlock the next slot."
+    ],
+    [
+     "improved",
+     "Bee counts, empty slots and Fill all use your slot count. Removing a slot with a bee in it asks first, and Ctrl+Z undoes it."
+    ]
+   ]
+  },
+  {
+   "version": "0.9.4",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Upright hive and better troubleshooting.",
+   "changes": [
+    [
+     "changed",
+     "The Hive Builder honeycomb stands upright like in the game, even in the small window. The layout button still switches to sideways."
+    ],
+    [
+     "new",
+     "Home → Tools → Check what Lune sees: runs every screen check the macro uses, logs the results and saves a screenshot."
+    ],
+    [
+     "improved",
+     "When Lune can't line up with the hive after a reset, the log says how close it got and a screenshot is saved for troubleshooting."
+    ]
+   ]
+  },
+  {
+   "version": "0.9.3",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Easier decimal move speed.",
+   "changes": [
+    [
+     "improved",
+     "The move speed box takes any decimal (like 33.35), and its arrows step by 1 instead of 0.01."
+    ]
+   ]
+  },
+  {
+   "version": "0.9.2",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Macro settings get their own page.",
+   "changes": [
+    [
+     "changed",
+     "Hive slot, move speed and key delay moved from Settings → Profiles to a new Settings → Macro page."
+    ],
+    [
+     "changed",
+     "Discord message colours match the Lune logo's orange."
+    ]
+   ]
+  },
+  {
+   "version": "0.9.1",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Discord messages post as your webhook.",
+   "changes": [
+    [
+     "changed",
+     "Discord messages now use the name and picture you gave the webhook in Discord, instead of always posting as \"Lune\"."
+    ],
+    [
+     "new",
+     "Optional custom sender name and picture in Settings → Notifications."
+    ],
+    [
+     "changed",
+     "Message colors match Lune's orange."
+    ]
+   ]
+  },
+  {
+   "version": "0.9.0",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Gathering, using Natro Macro's paths and patterns.",
+   "changes": [
+    [
+     "new",
+     "Gathering: Lune resets to your hive, travels to up to 3 fields in turn, places your sprinkler, gathers until the time or backpack limit, goes back and makes honey."
+    ],
+    [
+     "new",
+     "Uses Natro Macro's field paths for all 17 fields (walk or cannon) and all 12 of its gather patterns, with each field's usual pattern, size and sprinkler spot as defaults."
+    ],
+    [
+     "new",
+     "Sprinkler placement for Basic, Silver, Golden, Diamond and Supreme sprinklers."
+    ],
+    [
+     "new",
+     "Gather page: pattern, size, minutes and backpack limit per slot; travel, return, sprinkler and bee count settings."
+    ],
+    [
+     "changed",
+     "Move speed takes decimals (for example 33.35) so walks are timed exactly."
+    ],
+    [
+     "changed",
+     "Lune is now open source under the GNU GPL v3, because it uses Natro Macro's files."
+    ],
+    [
+     "known",
+     "Not yet tested in-game across every field. Haste and other speed buffs aren't detected, so walks are timed from your base move speed."
+    ],
+    [
+     "known",
+     "Dying mid-gather and the honey balloon aren't handled yet."
+    ]
+   ]
+  },
+  {
+   "version": "0.8.5",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Lune's source code is on GitHub.",
+   "changes": [
+    [
+     "new",
+     "Lune's full source code is public at github.com/Lune-Macro/Lune-Macro."
+    ],
+    [
+     "new",
+     "Source code link in Settings → Data."
+    ]
+   ]
+  },
+  {
+   "version": "0.8.4",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "New website address.",
+   "changes": [
+    [
+     "changed",
+     "The Website link in Settings → Data now opens lune-macro.github.io."
+    ]
+   ]
+  },
+  {
+   "version": "0.8.3",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Clearer about what the macro does today.",
+   "changes": [
+    [
+     "improved",
+     "The Gather, Quests and Auto-collect pages now say that those macro features are still being built, and that your settings are saved for when they ship."
+    ],
+    [
+     "improved",
+     "The Kill tab explains that mob hunting isn't in the macro yet, so every switch there is for planning for now."
+    ]
+   ]
+  },
+  {
+   "version": "0.8.2",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Always-on-top is off unless you turn it on.",
+   "changes": [
+    [
+     "changed",
+     "Always stay on top is off by default. Turn it on with the pin in the top bar or in Settings → General → Window."
+    ]
+   ]
+  },
+  {
+   "version": "0.8.1",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "A smaller window and a one-click pin.",
+   "changes": [
+    [
+     "new",
+     "Compact window size (880 × 560), now the default."
+    ],
+    [
+     "new",
+     "Pin button in the top bar to switch always-on-top on or off."
+    ],
+    [
+     "new",
+     "Always stay on top switch in Settings → General → Window."
+    ],
+    [
+     "improved",
+     "The Collect inventory side panel tucks under the table at small sizes so the item list has room."
+    ]
+   ]
+  },
+  {
+   "version": "0.8.0",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Lune is now a floating window, like Natro.",
+   "changes": [
+    [
+     "new",
+     "Fixed-size floating window: no maximize, no fullscreen, no drag-resizing. Drag the top bar to move it."
+    ],
+    [
+     "new",
+     "Window size setting: Small, Medium or Large."
+    ],
+    [
+     "new",
+     "Stay-on-top option."
+    ],
+    [
+     "fixed",
+     "The Equipped slots on the gear Collection page overlapped at smaller sizes."
+    ],
+    [
+     "fixed",
+     "Long gear names such as Porcelain Port-O-Hive were cut off."
+    ]
+   ]
+  },
+  {
+   "version": "0.7.2",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Cleaner mob list.",
+   "changes": [
+    [
+     "changed",
+     "Removed the letter placeholders next to mobs and bosses. There are no official mob icons, so the list shows names only."
+    ]
+   ]
+  },
+  {
+   "version": "0.7.1",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Real item icons.",
+   "changes": [
+    [
+     "new",
+     "Official Bee Swarm Simulator icons for all 52 items in the Collect tab, taken from the BSS wiki's icon files."
+    ]
+   ]
+  },
+  {
+   "version": "0.7.0",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "The Kill and Collect tabs.",
+   "changes": [
+    [
+     "new",
+     "Kill tab: 31 mobs and bosses with search, filters, priority, kill targets, respawn countdowns, notes and Select all / Deselect all."
+    ],
+    [
+     "new",
+     "Robo Bear log: rounds reached, rewards and notes, with your best round."
+    ],
+    [
+     "new",
+     "Kill stats that keep numbers you enter separate from anything Lune records."
+    ],
+    [
+     "new",
+     "Collect tab: inventory with saved inventories, favorites, targets, import and export."
+    ],
+    [
+     "new",
+     "Collection goals with progress bars, plus checklists."
+    ],
+    [
+     "new",
+     "Crafting planner with 10 recipes checked against the BSS wiki, ingredient breakdown and \"I crafted this\"."
+    ],
+    [
+     "changed",
+     "The macro's Bugs and Collect settings moved into the new tabs."
+    ],
+    [
+     "fixed",
+     "Removed the line between the sidebar and the page."
+    ],
+    [
+     "known",
+     "The Tropical Drink recipe isn't verified yet, so it can't be planned."
+    ]
+   ]
+  },
+  {
+   "version": "0.6.3",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Tidier sidebar.",
+   "changes": [
+    [
+     "improved",
+     "The Discord link and version sit right under the tabs instead of at the bottom of the sidebar."
+    ]
+   ]
+  },
+  {
+   "version": "0.6.2",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Fewer tabs, same features.",
+   "changes": [
+    [
+     "improved",
+     "Sidebar grouped into Home, Hive, Macro and Settings."
+    ],
+    [
+     "improved",
+     "Themes, logo and colors merged into one Appearance page. Hotkeys moved into General, About into Data."
+    ],
+    [
+     "improved",
+     "Hive slot numbers use a rounder, crisper font."
+    ],
+    [
+     "fixed",
+     "The tab bar no longer fades out at the end."
+    ]
+   ]
+  },
+  {
+   "version": "0.6.1",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "A logo for every theme.",
+   "changes": [
+    [
+     "new",
+     "Each built-in theme has its own cat logo, with a logo picker in Appearance."
+    ]
+   ]
+  },
+  {
+   "version": "0.6",
+   "date": "2026-12-28",
+   "kind": "Test build",
+   "summary": "Themes, settings and backups.",
+   "changes": [
+    [
+     "new",
+     "Theme system: 8 built-in themes, editable colors, fonts, density, roundness and background image."
+    ],
+    [
+     "new",
+     "Custom themes you can save, rename, duplicate, import and export."
+    ],
+    [
+     "new",
+     "Macro profiles and configurable F1 to F12 hotkeys."
+    ],
+    [
+     "new",
+     "Backups: automatic daily backup (keeps 15), manual backup, export and restore."
+    ],
+    [
+     "new",
+     "Log search, filter, copy and export. Ctrl + K searches every setting and page."
+    ],
+    [
+     "improved",
+     "Lune reopens on the page you had open."
+    ]
+   ]
+  },
+  {
+   "version": "0.3 – 0.5",
+   "date": "2026-12-28",
+   "kind": "Early test builds",
+   "summary": "Hive Builder, Gear Showcase and interface scaling.",
+   "changes": [
+    [
+     "new",
+     "Hive Builder: a 50-slot honeycomb with bee levels, gifted bees, mutations and beequips, saved hives and multi-select."
+    ],
+    [
+     "new",
+     "Gear Showcase: loadout, owned-gear collection, loadout compare and saved loadouts."
+    ],
+    [
+     "new",
+     "Interface scaling from 90% to 175%."
+    ]
+   ]
+  }
+ ],
+ "download_sha256": "bbf4a9d51e5fa3d87130ac1a42866c65bb724facf6e94b409a0f0fd80469d412",
+ "download_version": "0.17.0"
 }

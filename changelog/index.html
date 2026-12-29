@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=0.16.0b">
+<link rel="stylesheet" href="/assets/site.css?v=0.17.0b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,8 +39,11 @@
 <section class="phead"><div class="wrap"><span class="eyebrow">Changelog</span><h1>Every change, every build.</h1><p>Newest first. v0.11.0 is the first public build, an early test build; earlier versions were private test builds.</p></div></section>
 <section class="section" style="border-top:0;padding-top:40px"><div class="wrap">
   <div class="filters" role="group" aria-label="Filter changes"><button class="chip" type="button" data-type="all" aria-pressed="true">All</button><button class="chip" type="button" data-type="new" aria-pressed="false">New</button><button class="chip" type="button" data-type="improved" aria-pressed="false">Improved</button><button class="chip" type="button" data-type="changed" aria-pressed="false">Changed</button><button class="chip" type="button" data-type="fixed" aria-pressed="false">Fixed</button><button class="chip" type="button" data-type="known" aria-pressed="false">Known issues</button><label class="search"><span class="sr">Search the changelog</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="cl-q" type="search" placeholder="Search changes" autocomplete="off"></label></div>
-  <div class="timeline" data-changelog><article class="rel latest" id="v0-16-0">
-  <div class="rel-side"><h2>v0.16.0</h2><time datetime="2026-12-28">Dec 28, 2026</time><span class="pill acc">Test build · latest</span></div>
+  <div class="timeline" data-changelog><article class="rel latest" id="v0-17-0">
+  <div class="rel-side"><h2>v0.17.0</h2><time datetime="2026-12-28">Dec 28, 2026</time><span class="pill acc">Test build · latest</span></div>
+  <div class="rel-body"><h3>Haste compensation and field drift compensation.</h3><ul class="changes"><li data-type="new"><span class="ctype new">New</span><span>Haste compensation (Settings → Macro, on by default): while walking, Lune reads haste stacks, coconut haste, haste+, bear morphs, oil and super smoothie from your buff bar and times every walk from the speed they give, so walks don&#x27;t overshoot when you&#x27;re hasted. Hasty Guard and Gifted Hasty are worked out from the move speed you enter, like Natro.</span></li><li data-type="new"><span class="ctype new">New</span><span>Field drift compensation (per gather slot): after each pattern loop Lune looks for the Supreme Saturator&#x27;s blue and walks back until it&#x27;s in the middle of the screen, so you don&#x27;t drift off the field. Like Natro&#x27;s, it needs the Supreme Saturator. Natro settings strings now copy and paste it too.</span></li><li data-type="fixed"><span class="ctype fixed">Fixed</span><span>Quests: goals that don&#x27;t show their progress are no longer glued onto the next goal (Tickle The Wind&#x27;s pollen goals were being left to you), and Lune tries a few times to open the Quest Menu when another menu like Bees is already open.</span></li><li data-type="improved"><span class="ctype improved">Improved</span><span>Hive Builder: every cell has one solid background colour behind its bee, with no streaks or fading.</span></li></ul></div>
+</article><article class="rel" id="v0-16-0">
+  <div class="rel-side"><h2>v0.16.0</h2><time datetime="2026-12-28">Dec 28, 2026</time><span class="pill">Test build</span></div>
   <div class="rel-body"><h3>Discord messages like Natro&#x27;s.</h3><ul class="changes"><li data-type="new"><span class="ctype new">New</span><span>Every step of a run is posted to your webhook as it happens, like Natro: &quot;[00:24:11] Traveling: Pine Tree&quot;, &quot;Gathering: Pine Tree&quot; with the limit, pattern, size and sprinkler, &quot;Gathering: Ended&quot; with the time, reason and return, &quot;Converting: Backpack&quot;, &quot;Backpack Emptied&quot;, resets, quest visits, new and finished quests, warnings and errors.</span></li><li data-type="new"><span class="ctype new">New</span><span>Each kind of message has Natro&#x27;s colour: green for gathering, yellow-brown for converting, orange for quests, red for errors, and so on.</span></li><li data-type="new"><span class="ctype new">New</span><span>Gathering and converting messages carry the in-game Honey and Pollen bars, and one &quot;Current Honey/Pollen&quot; message is kept up to date every few seconds while gathering or converting.</span></li><li data-type="improved"><span class="ctype improved">Improved</span><span>Errors come with a screenshot and ping you; the same warning is only sent once every 5 minutes. Messages always arrive in order, and thread webhooks keep working.</span></li><li data-type="improved"><span class="ctype improved">Improved</span><span>Home: the Macro panel and Notifications are gone (the bottom bar covers them), and while paused there&#x27;s one Resume button.</span></li></ul></div>
 </article><article class="rel" id="v0-15-1">
   <div class="rel-side"><h2>v0.15.1</h2><time datetime="2026-12-28">Dec 28, 2026</time><span class="pill">Test build</span></div>
@@ -176,9 +179,9 @@
       <div><h5>Help</h5><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/#troubleshooting">Troubleshooting</a></li><li><a href="/community/">Community</a></li></ul></div>
       <div><h5>Lune</h5><ul><li><a href="/about/">About</a></li><li><a href="https://discord.gg/P6Z3xewhE6" target="_blank" rel="noopener">Discord</a></li><li><a href="https://github.com/Lune-Macro/Lune-Macro" target="_blank" rel="noopener">Source code</a></li></ul></div>
     </div>
-    <div class="foot-bot"><span>Lune v0.16.0 · test build, Dec 28, 2026</span><span>Not affiliated with Roblox Corporation or Onett. Bee Swarm Simulator belongs to its owners.</span></div>
+    <div class="foot-bot"><span>Lune v0.17.0 · test build, Dec 28, 2026</span><span>Not affiliated with Roblox Corporation or Onett. Bee Swarm Simulator belongs to its owners.</span></div>
   </div>
 </footer>
-<script src="/assets/site.js?v=0.16.0b" defer></script>
+<script src="/assets/site.js?v=0.17.0b" defer></script>
 </body>
 </html>
