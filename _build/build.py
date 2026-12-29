@@ -4,7 +4,7 @@
 Shared parts (head, nav, footer) and release data live here and in releases.json,
 so every page stays consistent. Run from anywhere:  python3 _build/build.py
 """
-import json, html, datetime, pathlib
+import json, re, html, datetime, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "_build" / "releases.json").read_text())
@@ -164,6 +164,13 @@ SOON = [
     ("Auto-collect", "Wealth Clock, dispensers, boosters and the Wind Shrine."),
     ("Mob hunting", "Uses the switches you set in the Kill tab."),
     ("Quest kills and items", "The quest goals Lune lists for you today."),
+]
+REQS = [
+    ("System", "Windows 10 or 11, 64-bit"),
+    ("Runtime", "Microsoft Edge WebView2 (built into Windows 11 and most Windows 10 PCs)"),
+    ("Honey reading", "Windows' built-in text recognition (OCR) with an English language pack"),
+    ("Game", "Roblox with Bee Swarm Simulator open and not minimized"),
+    ("Disk", "About 13 MB for the app, plus your settings"),
 ]
 def status_list(items, ok):
     icn = ic("check") if ok else ic("clock")
@@ -357,11 +364,7 @@ download = f"""
   <div>
     <h3 style="margin-bottom:12px">System requirements</h3>
     <table class="spec"><tbody>
-      <tr><th scope="row">System</th><td>Windows 10 or 11, 64-bit</td></tr>
-      <tr><th scope="row">Runtime</th><td>Microsoft Edge WebView2 (built into Windows 11 and most Windows 10 PCs)</td></tr>
-      <tr><th scope="row">Honey reading</th><td>Windows' built-in text recognition (OCR) with an English language pack</td></tr>
-      <tr><th scope="row">Game</th><td>Roblox with Bee Swarm Simulator open and not minimized</td></tr>
-      <tr><th scope="row">Disk</th><td>About 13 MB for the app, plus your settings</td></tr>
+      {"".join(f'<tr><th scope="row">{e(k)}</th><td>{e(v)}</td></tr>' for k, v in REQS)}
     </tbody></table>
   </div>
 </div></section>
@@ -567,5 +570,14 @@ paths = ["/", "/features/", "/download/", "/changelog/", "/docs/", "/community/"
 # release data for the Lune Discord server bot (/download, /changelog, release announcements)
 (ROOT / "releases.json").write_text(json.dumps({"download_url": (SITE + DATA["download_url"]) if DATA.get("download_url", "").startswith("/") else DATA.get("download_url", ""),
     "download_version": DATA.get("download_version", ""), "download_sha256": DATA.get("download_sha256", ""), "site": SITE, "discord": DISCORD,
-    "releases": DATA["releases"][:30]}, indent=1, ensure_ascii=False) + "\n")
+    "requirements": [[k, v] for k, v in REQS], "works": [[k, v] for k, v in WORKS], "soon": [[k, v] for k, v in SOON],
+    "notice": DATA.get("notice", ""), "releases": DATA["releases"][:30]}, indent=1, ensure_ascii=False) + "\n")
+# the docs as plain text, for the bot's /docs search
+import html as _html
+def _text(h):
+    h = re.sub(r"<(li|p|h3|summary|details|tr|ol|ul|div)[^>]*>", "\n", h)
+    h = re.sub(r"<[^>]+>", "", h)
+    return re.sub(r"\n\s*\n+", "\n", _html.unescape(h)).strip()
+(ROOT / "docs.json").write_text(json.dumps({"site": SITE, "sections": [{"key": k, "group": g, "title": t, "url": f"{SITE}/docs/#{k}", "text": _text(b)}
+    for g, secs in DOCS for k, t, b in secs]}, indent=1, ensure_ascii=False) + "\n")
 print("built", len(paths) + 1, "pages")

@@ -1,0 +1,82 @@
+{
+ "site": "https://lune-macro.github.io",
+ "sections": [
+  {
+   "key": "install",
+   "group": "Getting started",
+   "title": "Installation",
+   "url": "https://lune-macro.github.io/docs/#install",
+   "text": "Lune is a single app, Lune.exe. There is no installer.\nLune is an early test build. Get the newest one from the download page.\nDownload Lune.exe and put it in its own folder.\nDouble-click it. If Windows shows \"Windows protected your PC\", click More info, then Run anyway. Lune isn't code-signed yet, so Windows warns about it.\nIf Lune doesn't open at all, install the Microsoft Edge WebView2 Runtime from Microsoft and try again.\nYour settings, hives, gear, profiles, themes and planner data are saved here:\n%APPDATA%\\Lune\nTo update, replace Lune.exe with the new one. Your data stays where it is.\nLune's log is saved to %APPDATA%\\Lune\\logs\\lune.log. If Lune ever closes on its own, a crash-….txt file there says why; send it in the Discord.\nBuilding from source\nThe code is on GitHub. With Go 1.24 or newer installed, run this in the project folder:\ngo build -tags desktop,production -ldflags \"-H windowsgui\" -o build/Lune.exe ."
+  },
+  {
+   "key": "setup",
+   "group": "Getting started",
+   "title": "Initial setup",
+   "url": "https://lune-macro.github.io/docs/#setup",
+   "text": "Open Roblox and join Bee Swarm Simulator. Keep the game window visible, not minimized.\nOpen Lune and go to Home → Tools.\nNext to Find Roblox, click Run. The log should say Lune found the window.\nRun Read honey to check that Lune can read your honey.\nRun Test movement. Your character walks forward and back for a second each.\nOptional: paste a Discord webhook URL in Settings → Notifications, then click Send test message.\nLune works only with what's on screen. If something is covering the game, it can't see it."
+  },
+  {
+   "key": "macro",
+   "group": "Using Lune",
+   "title": "Macro configuration",
+   "url": "https://lune-macro.github.io/docs/#macro",
+   "text": "Press F1 to start, F2 to pause or resume and F3 to stop. Change these in Settings → General → Hotkeys. They work while Roblox is focused.\nGathering\nIn Settings → Macro, set your hive slot (1 is closest to the red cannon) and your exact move speed from the game's stats, without haste.\nPut your sprinkler in hotbar slot 1 and pick which one you have, also in Settings → Macro.\nPick up to 3 fields. Each uses that field's usual pattern, size and sprinkler spot unless you change them.\nChoose how long to stay (minutes) and when to leave (backpack %), then press F1.\nLune cycles through your fields: reset at the hive, travel there, place the sprinkler, gather, go back and make honey. Paths and patterns come from Natro Macro.\nQuests\nTurn on the quest givers you want in Macro → Quests.\nIn Bee Swarm's Quest Menu, tick the quests you want Lune to follow so they stay pinned on the left. Lune reads pinned quests without clicking, and only opens the menu for a giver that isn't pinned.\nWith Bee Swarm open, run Home → Tools → Check quests once: it logs every goal Lune read.\nStart the macro. Between gather trips Lune reads your quests, hands in finished ones, picks up new ones and gathers where they need pollen or goo.\nGoals Lune can't do yet (kills, items, tokens, the Wealth Clock) are shown as \"You\" on the Quests page.\nYour own patterns: in Macro → Gather → Patterns, click Import… and pick Natro-style .ahk pattern files. Lune test-runs each one before adding it and skips copies of patterns it already has. Imported patterns show under \"Your patterns\" in each slot's pattern list.\nSettings strings: each slot has Copy settings and Paste settings, using the same text as Natro's field settings, for example {\"Name\":\"Pine Tree\",\"Pattern\":\"Kettle\",\"PatternSize\":\"M\",\"SprinklerLoc\":\"Upper Left\",...}. More options shows width, camera turns, sprinkler spot and distance, pattern flips and return method for that slot.\nHaste compensation (Settings → Macro) reads your speed buffs from the buff bar while walking. Field drift compensation is a switch on each gather slot and needs the Supreme Saturator.\nSettings for features still being built\nThe Auto-collect page and the macro switches in the Kill tab are saved now and used once those features ship. Each page says so at the top.\nProgress guide\nOpen Progress → Guide. Pick a stage on the left, tick off checklist items and the gear you own, and set your honey at the top. \"You're here\" marks the first stage you haven't finished.\nMaterials come from your Collect inventory, so you only enter them once. Progress → Materials totals what everything you haven't finished still needs.\nUse the ⋯ next to an item to skip it or add a note. Your goals holds things the guide doesn't cover.\nTags show where each line came from: Slide (written on screen), In game or Narration, with the video time.\nProfiles\nSave your whole macro setup as a profile in Settings → Profiles and load it again in one click. The dashboard shows which profile is loaded."
+  },
+  {
+   "key": "discord-bot",
+   "group": "Using Lune",
+   "title": "Discord bot",
+   "url": "https://lune-macro.github.io/docs/#discord-bot",
+   "text": "Lune can run its own Discord bot, so you can check on it and control it from your phone with slash commands:\n/status: state, field, run time and honey\n/start, /pause (pause or resume) and /stop\n/honey, /screenshot, /quests and /log\nSetting it up\nGo to discord.com/developers/applications and click New Application. Name it whatever you like.\nOpen Bot, click Reset Token and copy the token. Treat it like a password: anyone with it can run your bot.\nIn Lune, open Settings → Notifications → Discord bot. Paste the token, add your Discord user ID (Discord → Settings → Advanced → Developer Mode, then right-click your name → Copy User ID), and turn the bot on. The log says when it's connected.\nBack in the Developer Portal, open Installation, tick User Install, and open the install link. The commands then work in any DM or server. You can also invite the bot to your own server with the Guild Install link.\nOnly the user IDs you list can use the commands; anyone else gets told they're not allowed. The bot only runs while Lune is open."
+  },
+  {
+   "key": "window",
+   "group": "Using Lune",
+   "title": "The Lune window",
+   "url": "https://lune-macro.github.io/docs/#window",
+   "text": "Lune is a fixed-size floating window, like Natro. Drag the top bar to move it. Lune remembers where you left it.\nSize: Compact (880 × 560), Small, Medium or Large in Settings → General → Window.\nAlways on top: off by default. Click the pin in the top bar, or use the switch in the same settings page.\nText size: Ctrl + + / − scales the interface from 90% to 175%; Ctrl + 0 resets it."
+  },
+  {
+   "key": "hive",
+   "group": "Using Lune",
+   "title": "Hive Builder",
+   "url": "https://lune-macro.github.io/docs/#hive",
+   "text": "Open Hive → Hive. You fill in your hive yourself; Lune never scans the game for it.\nSet how many slots your hive has (1–50) with − and + in the toolbar, or click the dashed + cell to unlock the next one.\nClick an empty slot to add a bee, or pick a bee on the left and click slots to fill them quickly.\nClick a bee to set its level, gifted, mutation and beequip.\nRight-click for bulk actions. Ctrl + A selects all, G toggles gifted, Del removes, Ctrl + Z undoes.\nDrag bees to rearrange. Ctrl + scroll zooms.\nUse the hive menu at the top to create, rename, duplicate or delete saved hives.\nYou can swap in your own bee pictures: put PNGs named after each bee in this folder and click Reload:\n%APPDATA%\\Lune\\custom-bee-icons"
+  },
+  {
+   "key": "gear",
+   "group": "Using Lune",
+   "title": "Gear Showcase",
+   "url": "https://lune-macro.github.io/docs/#gear",
+   "text": "Hive → Loadout records what you have equipped: click a slot and choose the item. Hive → Collection lists every piece of gear: tick what you own, double-click to equip.\nRight-click a category to mark everything in it as owned.\nSave several loadouts and compare two of them.\nBeequips go on bees, so you set them in the Hive Builder.\nGear has no icons yet. You can add your own PNGs here:\n%APPDATA%\\Lune\\custom-gear-icons"
+  },
+  {
+   "key": "killcollect",
+   "group": "Using Lune",
+   "title": "Kill and Collect",
+   "url": "https://lune-macro.github.io/docs/#killcollect",
+   "text": "Kill\nMobs and bosses: click a mob for priority, kill target, kills, respawn timer and notes. Killed just now starts its respawn countdown.\nSwitches on mobs tagged macro are the macro's own settings; the rest are for planning.\nRobo Bear: log each run's round, rewards and notes.\nStats: totals, per-mob counts and history. Numbers you enter are labeled \"entered by you\", kept apart from anything Lune records.\nCollect\nInventory: type amounts or use − / + (hold Shift for 10). Set targets to see what you still need.\nThe ⋯ menu next to the inventory name creates, duplicates, renames, imports, exports and deletes inventories.\nGoals and lists: goals track amounts from your inventory and tell you when they're done. Checklists are free text.\nCrafting: pick a recipe and an amount to see what's missing. Add missing to a goal turns the shortfall into a goal; I crafted updates your inventory."
+  },
+  {
+   "key": "themes",
+   "group": "Using Lune",
+   "title": "Theme customization",
+   "url": "https://lune-macro.github.io/docs/#themes",
+   "text": "Open Settings → Appearance.\nPick one of 8 built-in themes. Each comes with its own logo, which you can also pick on its own.\nChange any color by hex code, plus font, text size, density, roundness, animations and a background image.\nSave your changes as a custom theme, then rename, duplicate, export or import it. Exported themes are small files you can share."
+  },
+  {
+   "key": "troubleshooting",
+   "group": "Help",
+   "title": "Troubleshooting",
+   "url": "https://lune-macro.github.io/docs/#troubleshooting",
+   "text": "\"Roblox not found\"\nMake sure Bee Swarm is open and not minimized, then run Find Roblox in Home → Tools again.\nHoney shows \"couldn't read\"\nLune uses the text recognition built into Windows. Check that an English language pack is installed in Windows settings, and that the honey counter isn't covered by another window.\nA hotkey doesn't work\nAnother program is already using that key, and the log says which one. Pick a different key in Settings → General → Hotkeys.\nLune won't open\nInstall the Microsoft Edge WebView2 Runtime, then open Lune again. If Windows blocked it, use More info → Run anyway.\nMy settings were reset\nIf the settings file gets damaged, Lune sets it aside and starts fresh rather than crashing. Restore a backup in Settings → Data. Backups are kept here:\n%APPDATA%\\Lune\\backups\nDiscord updates don't arrive\nClick Send test message in Settings → Notifications. If nothing arrives, copy the webhook URL again from your Discord channel settings."
+  },
+  {
+   "key": "faq",
+   "group": "Help",
+   "title": "FAQ",
+   "url": "https://lune-macro.github.io/docs/#faq",
+   "text": "Is Lune free?\nYes.\nDoes Lune read Roblox's memory or inject anything?\nNo. It only looks at the screen and presses keys, like you would.\nCan Lune gather or do quests yet?\nYes, both are new and being tested: gathering since v0.9.0 and quests since v0.11.0. For quests Lune does the pollen and goo goals; kills, items and tokens are listed for you.\nDoes it work on Mac or mobile?\nNo, Lune is Windows only.\nWhere's the download?\nOn the download page. It's an early test build, so expect rough edges and report problems in the Discord.\nCan I move my data to another PC?\nYes. Make a backup in Settings → Data, copy it over and restore it there."
+  }
+ ]
+}

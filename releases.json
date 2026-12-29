@@ -4,6 +4,97 @@
  "download_sha256": "ed3d071a3a5ed082a04cefa9c0d968506d34c92ce6bc3bd308482e49fa9064d4",
  "site": "https://lune-macro.github.io",
  "discord": "https://discord.gg/P6Z3xewhE6",
+ "requirements": [
+  [
+   "System",
+   "Windows 10 or 11, 64-bit"
+  ],
+  [
+   "Runtime",
+   "Microsoft Edge WebView2 (built into Windows 11 and most Windows 10 PCs)"
+  ],
+  [
+   "Honey reading",
+   "Windows' built-in text recognition (OCR) with an English language pack"
+  ],
+  [
+   "Game",
+   "Roblox with Bee Swarm Simulator open and not minimized"
+  ],
+  [
+   "Disk",
+   "About 13 MB for the app, plus your settings"
+  ]
+ ],
+ "works": [
+  [
+   "Hive Builder",
+   "50 slots, levels, gifted, mutations, beequips, saved hives."
+  ],
+  [
+   "Gear Showcase",
+   "Loadouts, owned gear, compare loadouts."
+  ],
+  [
+   "Kill planner",
+   "Mobs, bosses, respawn timers, kill targets, Robo Bear log."
+  ],
+  [
+   "Collect planner",
+   "Inventory, goals, checklists, crafting with verified recipes."
+  ],
+  [
+   "Gathering",
+   "Resets, travels to your fields, places sprinklers, gathers and makes honey, with haste and field drift compensation. New, being tested."
+  ],
+  [
+   "Quests",
+   "Reads the Quest Menu and your pinned quests, hands in and picks up quests, and gathers for 7 givers. New, being tested."
+  ],
+  [
+   "Progress guide",
+   "Stage-by-stage progression from a guide video, with checklists and the materials you still need."
+  ],
+  [
+   "Honey tracking",
+   "Reads your honey for Discord updates and the stuck check, and remembers it between restarts."
+  ],
+  [
+   "Discord updates",
+   "Every step of the run posted like Natro, with Honey/Pollen images and a live honey message."
+  ],
+  [
+   "Themes and profiles",
+   "8 themes, custom colors, macro profiles, backups."
+  ],
+  [
+   "Floating window",
+   "Fixed-size window with an optional always-on-top pin."
+  ],
+  [
+   "Home page",
+   "Your current setup, your own welcome message, and a status bar you set up yourself."
+  ]
+ ],
+ "soon": [
+  [
+   "AI token gathering",
+   "Reading the field and walking to the best tokens."
+  ],
+  [
+   "Auto-collect",
+   "Wealth Clock, dispensers, boosters and the Wind Shrine."
+  ],
+  [
+   "Mob hunting",
+   "Uses the switches you set in the Kill tab."
+  ],
+  [
+   "Quest kills and items",
+   "The quest goals Lune lists for you today."
+  ]
+ ],
+ "notice": "",
  "releases": [
   {
    "version": "0.18.0",
