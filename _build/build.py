@@ -153,11 +153,11 @@ WORKS = [
     ("Gathering", "Resets, travels to your fields, places sprinklers, gathers and makes honey. New, being tested."),
     ("Quests", "Reads the Quest Menu and your pinned quests, hands in and picks up quests, and gathers for 7 givers. New, being tested."),
     ("Progress guide", "Stage-by-stage progression from a guide video, with checklists and the materials you still need."),
-    ("Honey tracking", "Live honey, honey this session and honey per second on the dashboard, saved when Lune closes."),
+    ("Honey tracking", "Reads your honey for Discord updates and the stuck check, and remembers it between restarts."),
     ("Discord updates", "Honey reports with screenshots sent to your webhook."),
     ("Themes and profiles", "8 themes, custom colors, macro profiles, backups."),
     ("Floating window", "Fixed-size window with an optional always-on-top pin."),
-    ("Customizable Home", "Movable and pinnable sections, your own status bar, notification history and welcome message."),
+    ("Home page", "Your own status bar, notification history and welcome message."),
 ]
 SOON = [
     ("AI token gathering", "Reading the field and walking to the best tokens."),
@@ -261,7 +261,7 @@ FEATS = [
    ("Gather with Shift Lock, and digi stops for patterns that support them", 1),
    ("Natro Macro's paths for all 17 fields, walk or cannon, and all 12 of its patterns", 1),
    ("Finds the Roblox window and reads your honey with the OCR built into Windows", 1),
-   ("Live honey tracker: honey, this session and honey per second, kept after a stop and between restarts", 1),
+   ("Reads your honey for Discord updates, kept between restarts", 1),
    ("Discord webhook updates with screenshots, every few minutes", 1),
    ("Start, pause and stop on any of F1 to F12", 1),
    ("Setup tools: find Roblox, read honey, test movement, save a screenshot, send a test Discord message", 1),
@@ -313,7 +313,7 @@ for i, (k, t, _, img, alt, intro, ticks, state) in enumerate(FEATS):
   <div class="feat-text"><span class="idx">{i+1:02d}</span><h2>{e(t)}</h2><span class="pill {pill}">{e(state)}</span><p style="margin-top:16px">{e(intro)}</p><ul class="ticks">{tk}</ul></div>
   <div class="feat-media">{shot(img, alt, cap=alt)}</div>
 </article>""")
-QOL = [("Customizable Home", "Drag sections, pin them to the top, pick what the status bar shows."), ("Notification history", "Warnings, errors and finished steps kept with times; click to jump to the page."),
+QOL = [("Custom status bar", "Pick what the bar at the bottom shows and in what order."), ("Notification history", "Warnings, errors and finished steps kept with times; click to jump to the page."),
        ("Ctrl + K search", "Jump to any page or setting by name."), ("Searchable log", "Filter, copy and export what the macro did."),
        ("Floating window", "Compact, fixed size, with an always-on-top pin."), ("Remembers your place", "Reopens on your last page and window position."),
        ("Hotkey conflict warnings", "Tells you if another program already uses a key."), ("Keyboard shortcuts", "Undo, select all, zoom and more in the planners.")]

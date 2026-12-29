@@ -1,6 +1,26 @@
 {
-  "download_url": "/download/Lune-v0.15.0.exe",
+  "download_url": "/download/Lune-v0.15.1.exe",
   "releases": [
+    {
+      "version": "0.15.1",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "A simpler Home page.",
+      "changes": [
+        [
+          "improved",
+          "Home is back to a fixed order: Macro, Current setup, Notifications, About this build. Dragging, pinning and columns are gone; any section can still be hidden."
+        ],
+        [
+          "improved",
+          "The honey numbers are off the Macro panel."
+        ],
+        [
+          "fixed",
+          "The honey reader no longer reads the counter while another window (often Lune itself) is covering it, which could give a wrong number like 275."
+        ]
+      ]
+    },
     {
       "version": "0.15.0",
       "date": "2026-12-28",
@@ -770,6 +790,6 @@
       ]
     }
   ],
-  "download_sha256": "e34a8ebf50cc464b627f37384f8616c41ab84b05f2fec5eb6cfb1bbb1c115d75",
-  "download_version": "0.15.0"
+  "download_sha256": "5b93c089a2eb633447f2ce432e4ab30b735d67b48549b0cc56bdca605efec7d7",
+  "download_version": "0.15.1"
 }
