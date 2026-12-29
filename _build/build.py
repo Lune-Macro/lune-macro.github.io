@@ -377,7 +377,7 @@ download = f"""
   </div>
 </div></section>
 <section class="section alt tight"><div class="wrap"><span class="idx">PREVIOUS VERSIONS</span><h2 style="margin:12px 0 12px">Older downloads</h2>
-<p class="muted" style="margin:0">None yet: v0.11.0 is the first public build. Earlier test builds weren't published. Their notes are in the <a class="link" href="/changelog/">changelog</a>.</p></div></section>
+<p class="muted" style="margin:0">Only the newest build is hosted here. Every earlier version's notes are in the <a class="link" href="/changelog/">changelog</a>.</p></div></section>
 """
 page("download", "/download/", "Download", f"Download Lune for Windows. Current download v{DL_REL['version']}, release status, system requirements and install steps.", download)
 
