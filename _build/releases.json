@@ -1,6 +1,34 @@
 {
-  "download_url": "/download/Lune-v0.12.4.exe",
+  "download_url": "/download/Lune-v0.13.0.exe",
   "releases": [
+    {
+      "version": "0.13.0",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Quests work with Bee Swarm's new Quest Menu.",
+      "changes": [
+        [
+          "fixed",
+          "Bee Swarm replaced the old quest log with a new Quest Menu, so Lune couldn't read quests and gathered in your fields instead. Lune now reads the new menu by its text, so quests come first again."
+        ],
+        [
+          "new",
+          "Pinned quests (ticked in the Quest Menu, shown on the left while it's closed) are read without clicking anything. Lune only opens the menu for a giver that isn't pinned, then closes it."
+        ],
+        [
+          "fixed",
+          "Lune no longer clicks the quest button over and over (which could close the menu again or click your bees)."
+        ],
+        [
+          "new",
+          "Gather with Shift Lock, the way Natro's \"Gather w/Shift-Lock\" works. Patterns that ask for it in their settings (like Kettle) get it automatically, and each slot can turn it on or off."
+        ],
+        [
+          "new",
+          "Digi stops: patterns that support it (Kettle) can pause over Digital Bee tokens. A switch shows on the slot when the pattern has it."
+        ]
+      ]
+    },
     {
       "version": "0.12.4",
       "date": "2026-12-28",
@@ -682,6 +710,6 @@
       ]
     }
   ],
-  "download_sha256": "79cd522ec71fc1e049aaa77241f301c602826c15233c37ba0f36b55e474a087b",
-  "download_version": "0.12.4"
+  "download_sha256": "e8e67dcd5e980606f4208516e0d3c22d970609214bc61576c0bd87672febe5eb",
+  "download_version": "0.13.0"
 }

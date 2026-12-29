@@ -151,7 +151,7 @@ WORKS = [
     ("Kill planner", "Mobs, bosses, respawn timers, kill targets, Robo Bear log."),
     ("Collect planner", "Inventory, goals, checklists, crafting with verified recipes."),
     ("Gathering", "Resets, travels to your fields, places sprinklers, gathers and makes honey. New, being tested."),
-    ("Quests", "Reads your quest log, hands in and picks up quests, and gathers for 7 givers. New, being tested."),
+    ("Quests", "Reads the Quest Menu and your pinned quests, hands in and picks up quests, and gathers for 7 givers. New, being tested."),
     ("Progress guide", "Stage-by-stage progression from a guide video, with checklists and the materials you still need."),
     ("Honey tracking", "Reads your honey from the screen and works out honey per hour."),
     ("Discord updates", "Honey reports with screenshots sent to your webhook."),
@@ -256,7 +256,8 @@ FEATS = [
  ("macro", "Macro automation", None, "home", "Lune's dashboard",
   "The macro runs from the dashboard or with your hotkeys, even while Roblox is focused. It only looks at the screen and presses keys, like you would.",
   [("Gathering: reset to hive, travel, sprinkler, pattern, return and convert (new, being tested)", 1),
-   ("Quests: read the quest log, hand in, pick up and gather for 7 givers (new, being tested)", 1),
+   ("Quests: read the Quest Menu and pinned quests, hand in, pick up and gather for 7 givers (new, being tested)", 1),
+   ("Gather with Shift Lock, and digi stops for patterns that support them", 1),
    ("Natro Macro's paths for all 17 fields, walk or cannon, and all 12 of its patterns", 1),
    ("Finds the Roblox window and reads your honey with the OCR built into Windows", 1),
    ("Honey per hour and session time on the dashboard", 1),
@@ -431,7 +432,8 @@ DOCS = [
 <li>Choose how long to stay (minutes) and when to leave (backpack %), then press <kbd>F1</kbd>.</li></ol>
 <p>Lune cycles through your fields: reset at the hive, travel there, place the sprinkler, gather, go back and make honey. Paths and patterns come from Natro Macro.</p>
 <h3>Quests</h3><ol><li>Turn on the quest givers you want in <strong>Macro → Quests</strong>.</li>
-<li>With Bee Swarm open, run <strong>Home → Tools → Check quests</strong> once: it opens your quest log and logs every goal Lune read.</li>
+<li>In Bee Swarm's Quest Menu, tick the quests you want Lune to follow so they stay pinned on the left. Lune reads pinned quests without clicking, and only opens the menu for a giver that isn't pinned.</li>
+<li>With Bee Swarm open, run <strong>Home → Tools → Check quests</strong> once: it logs every goal Lune read.</li>
 <li>Start the macro. Between gather trips Lune reads your quests, hands in finished ones, picks up new ones and gathers where they need pollen or goo.</li></ol>
 <p>Goals Lune can't do yet (kills, items, tokens, the Wealth Clock) are shown as "You" on the Quests page.</p>
 <p><strong>Your own patterns:</strong> in <strong>Macro → Gather → Patterns</strong>, click <strong>Import…</strong> and pick Natro-style <code>.ahk</code> pattern files. Lune test-runs each one before adding it and skips copies of patterns it already has. Imported patterns show under "Your patterns" in each slot's pattern list.</p>
