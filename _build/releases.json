@@ -1,6 +1,22 @@
 {
- "download_url": "/download/Lune-v0.17.4.exe",
+ "download_url": "/download/Lune-v0.18.0.exe",
  "releases": [
+  {
+   "version": "0.18.0",
+   "date": "2026-12-29",
+   "kind": "Test build",
+   "summary": "Control Lune from Discord with its own bot.",
+   "changes": [
+    [
+     "new",
+     "Discord bot (Settings → Notifications → Discord bot): slash commands /status, /start, /pause, /stop, /honey, /screenshot, /quests and /log, for the Discord user IDs you allow. Install it to your account to use it in any DM or server. See Docs → Discord bot for setup."
+    ],
+    [
+     "new",
+     "The Lune Discord server has a bot too: /download, /changelog, /faq and /links, and it posts when a new version is out."
+    ]
+   ]
+  },
   {
    "version": "0.17.4",
    "date": "2026-12-28",
@@ -874,6 +890,6 @@
    ]
   }
  ],
- "download_sha256": "8882ae2d694d464cde7dd6b220a3354c152f01d3109f18b2374927d5f0e344a0",
- "download_version": "0.17.4"
+ "download_sha256": "ed3d071a3a5ed082a04cefa9c0d968506d34c92ce6bc3bd308482e49fa9064d4",
+ "download_version": "0.18.0"
 }

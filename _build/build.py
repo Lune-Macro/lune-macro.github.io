@@ -261,6 +261,7 @@ FEATS = [
    ("Gather with Shift Lock, and digi stops for patterns that support them", 1),
    ("Haste compensation: walks timed from the haste, coconut haste, haste+, bear, oil and smoothie buffs on screen", 1),
    ("Field drift compensation: walks back to the Supreme Saturator after each pattern loop", 1),
+   ("Discord bot: check on and control Lune with slash commands", 1),
    ("Natro Macro's paths for all 17 fields, walk or cannon, and all 12 of its patterns", 1),
    ("Finds the Roblox window and reads your honey with the OCR built into Windows", 1),
    ("Reads your honey for Discord updates, kept between restarts", 1),
@@ -449,6 +450,13 @@ DOCS = [
 <li>Use the ⋯ next to an item to skip it or add a note. <strong>Your goals</strong> holds things the guide doesn't cover.</li>
 <li>Tags show where each line came from: <strong>Slide</strong> (written on screen), <strong>In game</strong> or <strong>Narration</strong>, with the video time.</li></ul>
 <h3>Profiles</h3><p>Save your whole macro setup as a profile in <strong>Settings → Profiles</strong> and load it again in one click. The dashboard shows which profile is loaded.</p>"""),
+  ("discord-bot", "Discord bot", """<p>Lune can run its own Discord bot, so you can check on it and control it from your phone with slash commands:</p>
+<ul><li><code>/status</code>: state, field, run time and honey</li><li><code>/start</code>, <code>/pause</code> (pause or resume) and <code>/stop</code></li><li><code>/honey</code>, <code>/screenshot</code>, <code>/quests</code> and <code>/log</code></li></ul>
+<h3>Setting it up</h3><ol><li>Go to <a class="link" href="https://discord.com/developers/applications" target="_blank" rel="noopener">discord.com/developers/applications</a> and click <strong>New Application</strong>. Name it whatever you like.</li>
+<li>Open <strong>Bot</strong>, click <strong>Reset Token</strong> and copy the token. Treat it like a password: anyone with it can run your bot.</li>
+<li>In Lune, open <strong>Settings → Notifications → Discord bot</strong>. Paste the token, add your Discord user ID (Discord → Settings → Advanced → Developer Mode, then right-click your name → <strong>Copy User ID</strong>), and turn the bot on. The log says when it's connected.</li>
+<li>Back in the Developer Portal, open <strong>Installation</strong>, tick <strong>User Install</strong>, and open the install link. The commands then work in any DM or server. You can also invite the bot to your own server with the <strong>Guild Install</strong> link.</li></ol>
+<div class="callout">Only the user IDs you list can use the commands; anyone else gets told they're not allowed. The bot only runs while Lune is open.</div>"""),
   ("window", "The Lune window", """<p>Lune is a fixed-size floating window, like Natro. Drag the top bar to move it. Lune remembers where you left it.</p>
 <ul><li><strong>Size:</strong> Compact (880 × 560), Small, Medium or Large in <strong>Settings → General → Window</strong>.</li>
 <li><strong>Always on top:</strong> off by default. Click the pin in the top bar, or use the switch in the same settings page.</li>
@@ -556,4 +564,8 @@ page("404", "/404.html", "Page not found", "This page doesn't exist.", nf)
 paths = ["/", "/features/", "/download/", "/changelog/", "/docs/", "/community/", "/about/"]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{LATEST['date']}</lastmod></url>\n" for p in paths) + "</urlset>\n")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+# release data for the Lune Discord server bot (/download, /changelog, release announcements)
+(ROOT / "releases.json").write_text(json.dumps({"download_url": (SITE + DATA["download_url"]) if DATA.get("download_url", "").startswith("/") else DATA.get("download_url", ""),
+    "download_version": DATA.get("download_version", ""), "download_sha256": DATA.get("download_sha256", ""), "site": SITE, "discord": DISCORD,
+    "releases": DATA["releases"][:30]}, indent=1, ensure_ascii=False) + "\n")
 print("built", len(paths) + 1, "pages")

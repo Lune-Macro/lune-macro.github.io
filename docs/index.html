@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=0.17.4b">
+<link rel="stylesheet" href="/assets/site.css?v=0.18.0b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +41,7 @@
   <aside class="dside" aria-label="Documentation">
     <label class="search"><span class="sr">Search the docs</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="doc-q" type="search" placeholder="Search docs  ( / )" autocomplete="off"></label>
     <button class="btn btn-line btn-sm dtoggle" type="button" aria-expanded="false">Sections<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M9 6l6 6-6 6"/></svg></button>
-    <nav><h5>Getting started</h5><a href="#install">Installation</a><a href="#setup">Initial setup</a><h5>Using Lune</h5><a href="#macro">Macro configuration</a><a href="#window">The Lune window</a><a href="#hive">Hive Builder</a><a href="#gear">Gear Showcase</a><a href="#killcollect">Kill and Collect</a><a href="#themes">Theme customization</a><h5>Help</h5><a href="#troubleshooting">Troubleshooting</a><a href="#faq">FAQ</a></nav>
+    <nav><h5>Getting started</h5><a href="#install">Installation</a><a href="#setup">Initial setup</a><h5>Using Lune</h5><a href="#macro">Macro configuration</a><a href="#discord-bot">Discord bot</a><a href="#window">The Lune window</a><a href="#hive">Hive Builder</a><a href="#gear">Gear Showcase</a><a href="#killcollect">Kill and Collect</a><a href="#themes">Theme customization</a><h5>Help</h5><a href="#troubleshooting">Troubleshooting</a><a href="#faq">FAQ</a></nav>
   </aside>
   <div class="dcontent"><p class="dhits" hidden aria-live="polite"></p><section id="install" aria-labelledby="install-h"><h2 id="install-h">Installation</h2><p>Lune is a single app, <strong>Lune.exe</strong>. There is no installer.</p>
 <div class="callout warn">Lune is an early test build. Get the newest one from the <a class="link" href="/download/">download page</a>.</div>
@@ -75,7 +75,13 @@
 <ul><li>Materials come from your Collect inventory, so you only enter them once. <strong>Progress → Materials</strong> totals what everything you haven't finished still needs.</li>
 <li>Use the ⋯ next to an item to skip it or add a note. <strong>Your goals</strong> holds things the guide doesn't cover.</li>
 <li>Tags show where each line came from: <strong>Slide</strong> (written on screen), <strong>In game</strong> or <strong>Narration</strong>, with the video time.</li></ul>
-<h3>Profiles</h3><p>Save your whole macro setup as a profile in <strong>Settings → Profiles</strong> and load it again in one click. The dashboard shows which profile is loaded.</p></section><section id="window" aria-labelledby="window-h"><h2 id="window-h">The Lune window</h2><p>Lune is a fixed-size floating window, like Natro. Drag the top bar to move it. Lune remembers where you left it.</p>
+<h3>Profiles</h3><p>Save your whole macro setup as a profile in <strong>Settings → Profiles</strong> and load it again in one click. The dashboard shows which profile is loaded.</p></section><section id="discord-bot" aria-labelledby="discord-bot-h"><h2 id="discord-bot-h">Discord bot</h2><p>Lune can run its own Discord bot, so you can check on it and control it from your phone with slash commands:</p>
+<ul><li><code>/status</code>: state, field, run time and honey</li><li><code>/start</code>, <code>/pause</code> (pause or resume) and <code>/stop</code></li><li><code>/honey</code>, <code>/screenshot</code>, <code>/quests</code> and <code>/log</code></li></ul>
+<h3>Setting it up</h3><ol><li>Go to <a class="link" href="https://discord.com/developers/applications" target="_blank" rel="noopener">discord.com/developers/applications</a> and click <strong>New Application</strong>. Name it whatever you like.</li>
+<li>Open <strong>Bot</strong>, click <strong>Reset Token</strong> and copy the token. Treat it like a password: anyone with it can run your bot.</li>
+<li>In Lune, open <strong>Settings → Notifications → Discord bot</strong>. Paste the token, add your Discord user ID (Discord → Settings → Advanced → Developer Mode, then right-click your name → <strong>Copy User ID</strong>), and turn the bot on. The log says when it's connected.</li>
+<li>Back in the Developer Portal, open <strong>Installation</strong>, tick <strong>User Install</strong>, and open the install link. The commands then work in any DM or server. You can also invite the bot to your own server with the <strong>Guild Install</strong> link.</li></ol>
+<div class="callout">Only the user IDs you list can use the commands; anyone else gets told they're not allowed. The bot only runs while Lune is open.</div></section><section id="window" aria-labelledby="window-h"><h2 id="window-h">The Lune window</h2><p>Lune is a fixed-size floating window, like Natro. Drag the top bar to move it. Lune remembers where you left it.</p>
 <ul><li><strong>Size:</strong> Compact (880 × 560), Small, Medium or Large in <strong>Settings → General → Window</strong>.</li>
 <li><strong>Always on top:</strong> off by default. Click the pin in the top bar, or use the switch in the same settings page.</li>
 <li><strong>Text size:</strong> <kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>−</kbd> scales the interface from 90% to 175%; <kbd>Ctrl</kbd> + <kbd>0</kbd> resets it.</li></ul></section><section id="hive" aria-labelledby="hive-h"><h2 id="hive-h">Hive Builder</h2><p>Open <strong>Hive → Hive</strong>. You fill in your hive yourself; Lune never scans the game for it.</p>
@@ -115,9 +121,9 @@
       <div><h5>Help</h5><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/#troubleshooting">Troubleshooting</a></li><li><a href="/community/">Community</a></li></ul></div>
       <div><h5>Lune</h5><ul><li><a href="/about/">About</a></li><li><a href="https://discord.gg/P6Z3xewhE6" target="_blank" rel="noopener">Discord</a></li><li><a href="https://github.com/Lune-Macro/Lune-Macro" target="_blank" rel="noopener">Source code</a></li></ul></div>
     </div>
-    <div class="foot-bot"><span>Lune v0.17.4 · test build, Dec 28, 2026</span><span>Not affiliated with Roblox Corporation or Onett. Bee Swarm Simulator belongs to its owners.</span></div>
+    <div class="foot-bot"><span>Lune v0.18.0 · test build, Dec 29, 2026</span><span>Not affiliated with Roblox Corporation or Onett. Bee Swarm Simulator belongs to its owners.</span></div>
   </div>
 </footer>
-<script src="/assets/site.js?v=0.17.4b" defer></script>
+<script src="/assets/site.js?v=0.18.0b" defer></script>
 </body>
 </html>

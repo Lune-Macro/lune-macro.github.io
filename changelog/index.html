@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=0.17.4b">
+<link rel="stylesheet" href="/assets/site.css?v=0.18.0b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,8 +39,11 @@
 <section class="phead"><div class="wrap"><span class="eyebrow">Changelog</span><h1>Every change, every build.</h1><p>Newest first. v0.11.0 is the first public build, an early test build; earlier versions were private test builds.</p></div></section>
 <section class="section" style="border-top:0;padding-top:40px"><div class="wrap">
   <div class="filters" role="group" aria-label="Filter changes"><button class="chip" type="button" data-type="all" aria-pressed="true">All</button><button class="chip" type="button" data-type="new" aria-pressed="false">New</button><button class="chip" type="button" data-type="improved" aria-pressed="false">Improved</button><button class="chip" type="button" data-type="changed" aria-pressed="false">Changed</button><button class="chip" type="button" data-type="fixed" aria-pressed="false">Fixed</button><button class="chip" type="button" data-type="known" aria-pressed="false">Known issues</button><label class="search"><span class="sr">Search the changelog</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="cl-q" type="search" placeholder="Search changes" autocomplete="off"></label></div>
-  <div class="timeline" data-changelog><article class="rel latest" id="v0-17-4">
-  <div class="rel-side"><h2>v0.17.4</h2><time datetime="2026-12-28">Dec 28, 2026</time><span class="pill acc">Test build · latest</span></div>
+  <div class="timeline" data-changelog><article class="rel latest" id="v0-18-0">
+  <div class="rel-side"><h2>v0.18.0</h2><time datetime="2026-12-29">Dec 29, 2026</time><span class="pill acc">Test build · latest</span></div>
+  <div class="rel-body"><h3>Control Lune from Discord with its own bot.</h3><ul class="changes"><li data-type="new"><span class="ctype new">New</span><span>Discord bot (Settings → Notifications → Discord bot): slash commands /status, /start, /pause, /stop, /honey, /screenshot, /quests and /log, for the Discord user IDs you allow. Install it to your account to use it in any DM or server. See Docs → Discord bot for setup.</span></li><li data-type="new"><span class="ctype new">New</span><span>The Lune Discord server has a bot too: /download, /changelog, /faq and /links, and it posts when a new version is out.</span></li></ul></div>
+</article><article class="rel" id="v0-17-4">
+  <div class="rel-side"><h2>v0.17.4</h2><time datetime="2026-12-28">Dec 28, 2026</time><span class="pill">Test build</span></div>
   <div class="rel-body"><h3>Clicks Roblox actually sees, and steadier quests and haste.</h3><ul class="changes"><li data-type="fixed"><span class="ctype fixed">Fixed</span><span>Lune now moves the mouse with real mouse input before clicking. Roblox reads raw mouse movement, so before this it often didn&#x27;t notice the mouse had moved and the click landed somewhere else; that&#x27;s why the Quest Menu wouldn&#x27;t open.</span></li><li data-type="fixed"><span class="ctype fixed">Fixed</span><span>Quests: progress the pinned list cuts off (&quot;1,000,000,0...&quot;) is no longer read as finished, and Lune reads the full Quest Menu instead. Numbers read as letters (&quot;1.OOO.OOO&quot;) and a garbled first word (&quot;oilect Pollen&quot;) are understood, so Tickle The Wind&#x27;s goals are read and Mountain Top comes before Dandelion.</span></li><li data-type="fixed"><span class="ctype fixed">Fixed</span><span>A quest whose goals couldn&#x27;t be read is never treated as &quot;only your goals left&quot;; Lune opens the menu and, if it still can&#x27;t read them, saves a screenshot and the text it read to the debug folder.</span></li><li data-type="improved"><span class="ctype improved">Improved</span><span>Haste compensation reads the buff bar about 30 times a second with a lighter capture, only believes a buff after seeing it 3 times in a row (a one-frame match no longer makes pattern steps uneven), and logs only settled haste changes.</span></li><li data-type="improved"><span class="ctype improved">Improved</span><span>Errors from the window framework, and any last message before Lune closes, now go to lune.log and the crash file.</span></li></ul></div>
 </article><article class="rel" id="v0-17-0">
   <div class="rel-side"><h2>v0.17.0</h2><time datetime="2026-12-28">Dec 28, 2026</time><span class="pill">Test build</span></div>
@@ -182,9 +185,9 @@
       <div><h5>Help</h5><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/#troubleshooting">Troubleshooting</a></li><li><a href="/community/">Community</a></li></ul></div>
       <div><h5>Lune</h5><ul><li><a href="/about/">About</a></li><li><a href="https://discord.gg/P6Z3xewhE6" target="_blank" rel="noopener">Discord</a></li><li><a href="https://github.com/Lune-Macro/Lune-Macro" target="_blank" rel="noopener">Source code</a></li></ul></div>
     </div>
-    <div class="foot-bot"><span>Lune v0.17.4 · test build, Dec 28, 2026</span><span>Not affiliated with Roblox Corporation or Onett. Bee Swarm Simulator belongs to its owners.</span></div>
+    <div class="foot-bot"><span>Lune v0.18.0 · test build, Dec 29, 2026</span><span>Not affiliated with Roblox Corporation or Onett. Bee Swarm Simulator belongs to its owners.</span></div>
   </div>
 </footer>
-<script src="/assets/site.js?v=0.17.4b" defer></script>
+<script src="/assets/site.js?v=0.18.0b" defer></script>
 </body>
 </html>
