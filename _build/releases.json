@@ -2,6 +2,26 @@
   "download_url": "/download/Lune-v0.11.0.exe",
   "releases": [
     {
+      "version": "0.12.2",
+      "date": "2026-12-28",
+      "kind": "Test build",
+      "summary": "Clearer Progress tab.",
+      "changes": [
+        [
+          "improved",
+          "In smaller windows the stage strip scrolls with the mouse wheel and has arrow buttons, and jumps to the stage you pick."
+        ],
+        [
+          "improved",
+          "Stages have their own short names (both early slides were titled \"What to buy\"); the slide's title is still shown under each stage."
+        ],
+        [
+          "improved",
+          "Plainer labels: \"You're here\" for your current stage, \"3 of 7\" counts, \"Buy 1st\" order, column headings on equipment, and \"2 things missing\" in Up next."
+        ]
+      ]
+    },
+    {
       "version": "0.12.1",
       "date": "2026-12-28",
       "kind": "Test build",
