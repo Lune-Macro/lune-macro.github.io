@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Relay</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;connect-src 'self' wss: ws://127.0.0.1:*;media-src 'self' blob:;object-src 'none';base-uri 'none'">
+<meta name="description" content="See and control Lune or Natro from your phone.">
+<meta name="theme-color" content="#131010">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Relay">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" href="img/icon-32.png">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- first open -->
+<main id="pick" class="page start" hidden>
+  <div class="brand" data-mark></div>
+  <h1>Which macro do you use?</h1>
+  <div class="choices">
+    <button class="choice" data-mode="lune"><i></i><b>Lune</b><span>The Lune app on your PC</span></button>
+    <button class="choice" data-mode="natro"><i></i><b>Natro</b><span>Natro Macro with the phone add-on</span></button>
+  </div>
+  <p class="quiet">You can change this any time in Settings.</p>
+</main>
+
+<main id="pair" class="page start" hidden>
+  <header class="bar"><button class="icon" id="p-back" data-icon="back" aria-label="Back"></button></header>
+  <h1 id="p-title"></h1>
+  <ol class="steps" id="p-steps"></ol>
+  <div class="foot">
+    <button class="btn hexed" id="p-scan"><i data-icon="scan"></i>Scan the QR code</button>
+    <button class="btn plain" id="p-type">Type the code instead</button>
+    <button class="link" id="p-other"></button>
+  </div>
+</main>
+
+<main id="code" class="page start" hidden>
+  <header class="bar"><button class="icon" id="c-back" data-icon="back" aria-label="Back"></button></header>
+  <h1>Type the pairing code</h1>
+  <p class="quiet">It's under the QR code on your PC. Dashes and capitals don't matter.</p>
+  <form id="c-form">
+    <textarea id="p-code" rows="2" aria-label="Pairing code" aria-describedby="p-err c-count" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXXX"></textarea>
+    <div class="between"><p class="err" id="p-err" role="alert"></p><span class="quiet num" id="c-count">0 of 26</span></div>
+    <div class="foot"><button class="btn hexed" id="c-go">Pair</button></div>
+  </form>
+</main>
+
+<main id="find" class="page start mid" hidden>
+  <div class="cell" id="f-cell"></div>
+  <h1 id="f-title" role="status"></h1>
+  <p class="quiet" id="f-text"></p>
+  <div class="foot" id="f-foot"></div>
+</main>
+
+<!-- one PC -->
+<div id="app" class="page" hidden>
+  <header class="bar">
+    <div class="who"><i class="live" id="dot"></i><select id="pc" aria-label="PC"></select><span id="net" role="status"></span></div>
+    <button class="icon" id="b-set" data-icon="settings" aria-label="Settings"></button>
+  </header>
+
+  <section id="v-now" class="view" role="tabpanel" aria-label="Now">
+    <div id="tip" class="notice" hidden><p id="tip-t"></p><div class="row"><button class="btn small" id="tip-do"></button><button class="link" id="tip-no">Not now</button></div></div>
+    <div class="top"><h1 id="state">–</h1><span id="run" class="num"></span></div>
+    <p id="field"></p>
+    <div id="honey" hidden>
+      <h2 class="lab">Honey</h2>
+      <p class="hero num" id="total"></p>
+      <figure id="graph">
+        <div class="plot" id="plot"></div>
+        <figcaption><span id="g-a"></span><span id="g-b"></span></figcaption>
+      </figure>
+      <dl class="stats"><div><dt>This session</dt><dd class="num" id="gained">–</dd></div><div><dt>Each hour</dt><dd class="num" id="rate">–</dd></div></dl>
+    </div>
+    <img id="live" alt="Honey and pollen in the game right now" hidden>
+    <div id="did" hidden>
+      <h2 id="did-t"></h2>
+      <div class="tape" id="tape" role="img"></div>
+      <ul class="keys" id="keys"></ul>
+    </div>
+    <div class="between head"><h2>Latest</h2><button class="link" id="all">All updates</button></div>
+    <div id="latest"></div>
+  </section>
+
+  <section id="v-feed" class="view" role="tabpanel" aria-label="Updates" hidden>
+    <div class="tools"><label class="check"><input type="checkbox" id="only"><span>Important only</span></label></div>
+    <div id="feed"></div>
+    <button class="btn small pill" id="fresh" hidden></button>
+  </section>
+
+  <section id="v-quests" class="view" role="tabpanel" aria-label="Quests" hidden><div id="quests"></div></section>
+
+  <section id="v-text" class="view" role="tabpanel" aria-label="Commands" hidden>
+    <div id="t-out" role="log"></div>
+    <div class="sticky"><div class="chips" id="chips"></div>
+    <form id="t-form" class="row"><input id="t-in" aria-label="Natro command" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="send" placeholder="Type a command"><button class="btn accent square" data-icon="send" aria-label="Send"></button></form></div>
+  </section>
+
+  <section id="v-log" class="view" role="tabpanel" aria-label="Log" hidden>
+    <div class="tools"><label class="check"><input type="checkbox" id="l-bad"><span>Problems only</span></label><button class="link" id="l-copy">Copy</button></div>
+    <div id="log"></div>
+    <button class="btn small pill" id="l-end" hidden>Newest</button>
+  </section>
+
+  <div id="ctl"></div>
+  <nav id="tabs" role="tablist"></nav>
+</div>
+
+<!-- settings -->
+<main id="set" class="page" hidden>
+  <header class="bar"><button class="icon" id="s-back" data-icon="back" aria-label="Back"></button><h1 class="small">Settings</h1></header>
+  <div class="view">
+    <h2>Macro</h2>
+    <div class="seg" id="s-mode" role="radiogroup" aria-label="Macro"></div>
+    <p class="quiet">Switches the whole app. Each one keeps its own PCs and notifications.</p>
+    <h2>Paired PCs</h2>
+    <div id="s-list" class="list"></div>
+    <button class="btn plain" id="s-add">Pair another PC</button>
+    <h2 id="s-th">Theme</h2>
+    <fieldset id="s-themes" aria-labelledby="s-th"></fieldset>
+    <div id="s-phone"></div>
+    <h2>About</h2>
+    <p class="quiet" id="s-about"></p>
+    <button class="btn plain" id="s-diag">Copy details for a bug report</button>
+  </div>
+</main>
+
+<main id="dev" class="page" hidden>
+  <header class="bar"><button class="icon" id="d-back" data-icon="back" aria-label="Back"></button><h1 class="small" id="d-name"></h1><button class="icon" id="d-edit" data-icon="edit" aria-label="Rename"></button></header>
+  <div class="view">
+    <h2 id="d-nt">Notifications</h2>
+    <div class="list" id="d-level" role="radiogroup" aria-labelledby="d-nt"></div>
+    <button class="btn plain" id="s-test" hidden>Send a test</button>
+    <h2>Connection</h2>
+    <dl class="facts" id="d-facts"></dl>
+    <button class="btn plain bad" id="d-remove">Remove this PC</button>
+  </div>
+</main>
+
+<dialog id="d-ask"><h2 id="a-t"></h2><p id="a-b"></p><input id="a-in" hidden maxlength="30" autocomplete="off"><div class="row"><button class="btn plain" data-close>Cancel</button><button class="btn" id="a-ok"></button></div></dialog>
+<dialog id="d-pic"><header class="bar"><button class="icon" data-close data-icon="close" aria-label="Close"></button><h2 id="pic-t"></h2><button class="icon" id="pic-save" data-icon="save" aria-label="Save"></button></header><div id="pic-w"><img id="pic" alt=""></div></dialog>
+<dialog id="d-scan"><video id="cam" playsinline muted></video><div class="aim" aria-hidden="true"></div><header class="bar"><button class="icon" data-close data-icon="close" aria-label="Close"></button></header><p id="cam-t" role="status">Point at the QR code on your PC</p></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="art.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

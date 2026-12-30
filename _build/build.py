@@ -4,7 +4,7 @@
 Shared parts (head, nav, footer) and release data live here and in releases.json,
 so every page stays consistent. Run from anywhere:  python3 _build/build.py
 """
-import json, re, html, datetime, pathlib
+import json, re, html, datetime, pathlib, hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "_build" / "releases.json").read_text())
@@ -559,12 +559,42 @@ about = f"""
 """
 page("about", "/about/", "About", "What Lune is, why it exists and where development is at.", about)
 
+# =====================================================================
+# RELAY (the phone app: /app/ is the app itself, this page is where to get it)
+# =====================================================================
+RELAY = json.loads((ROOT / "_build" / "relay.json").read_text())
+RELAY_APK = f"/relay/Relay-{RELAY['version']}.apk"
+RELAY_SHA = hashlib.sha256((ROOT / RELAY_APK[1:]).read_bytes()).hexdigest()
+rshot = lambda n, alt: f'<img src="/assets/relay/{n}.webp" width="720" height="1520" alt="{e(alt)}" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:18px;border:1px solid var(--line,#2a2420)">'
+relay = f"""
+<section class="phead"><div class="wrap"><img src="/assets/relay/icon.png" width="72" height="72" alt="" style="margin-bottom:18px"><h1>Relay</h1><p>See and control your macro from your phone. Works with Lune and Natro.</p>
+  <div class="cta" style="margin-top:24px"><a class="btn btn-primary" href="{RELAY_APK}" download>{ic("download")}Download for Android</a><a class="btn btn-line" href="/app/">Open in your browser</a></div>
+  <p class="muted small" style="margin-top:14px">Version {e(RELAY['version'])}, for Android 8 and newer.</p></div></section>
+<section class="section"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;max-width:960px">
+  {rshot("now", "Relay showing a running macro, its honey and a chart of the session")}{rshot("updates", "Relay's list of updates from the macro")}{rshot("quests", "Relay showing quest progress")}
+</div></section>
+<section class="section alt"><div class="wrap two">
+  <div><h2 style="margin-bottom:20px">Set it up</h2>
+    <ol class="steps">
+      <li><h4>Install Relay</h4><p>Open the download on your phone. Android may ask you to allow installs from your browser, because Relay isn't on the Play Store.</p></li>
+      <li><h4>Turn it on in your macro</h4><p>In Lune, go to Settings, then Phone app. In Natro, run PHONE APP.bat from your Natro folder.</p></li>
+      <li><h4>Scan the code</h4><p>Pick your macro in Relay and scan the QR code on your PC. After that it connects by itself.</p></li>
+    </ol>
+    <p class="muted small">{e(RELAY['needs'])}</p>
+  </div>
+  <div><h2 style="margin-bottom:20px">On iPhone</h2><p>Open <a class="link" href="/app/">the browser version</a> in Safari, tap Share, then Add to Home Screen, and open it from there. That's also what lets it send notifications.</p>
+    <h2 style="margin:36px 0 20px">Privacy</h2><p>What passes between your PC and phone is encrypted with your pairing code, so the server in between can't read it. Don't share your code: anyone who has it can control your macro.</p>
+    <p class="muted small" style="word-break:break-all">SHA-256 of the download: <code>{RELAY_SHA}</code></p></div>
+</div></section>
+"""
+page("relay", "/relay/", "Relay", "See and control Lune or Natro from your phone: live honey, updates, quests, screenshots and notifications.", relay)
+
 # ---------- 404 ----------
 nf = f"""<section class="wrap nf"><span class="big">404</span><h1 style="font-size:36px;margin:12px 0">That page doesn't exist.</h1><p class="muted">It may have moved when the site was rebuilt.</p><div class="cta"><a class="btn btn-primary" href="/">Go home</a><a class="btn btn-line" href="/docs/">Read the docs</a></div></section>"""
 page("404", "/404.html", "Page not found", "This page doesn't exist.", nf)
 
 # ---------- sitemap / robots ----------
-paths = ["/", "/features/", "/download/", "/changelog/", "/docs/", "/community/", "/about/"]
+paths = ["/", "/features/", "/download/", "/changelog/", "/docs/", "/community/", "/about/", "/relay/"]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{LATEST['date']}</lastmod></url>\n" for p in paths) + "</urlset>\n")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 # release data for the Lune Discord server bot (/download, /changelog, release announcements)
