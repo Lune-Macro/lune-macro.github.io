@@ -1,6 +1,30 @@
 {
- "download_url": "/download/Lune-v0.18.0.exe",
+ "download_url": "/download/Lune-v0.19.2.exe",
  "releases": [
+  {
+   "version": "0.19.2",
+   "date": "2026-12-30",
+   "kind": "Test build",
+   "summary": "Control Lune from your phone with Relay.",
+   "changes": [
+    [
+     "new",
+     "Phone app (Settings → Phone app): see your honey, updates, quests and log on your phone, get notifications, take screenshots, and start, pause or stop Lune from anywhere. Get Relay at lune-macro.github.io/relay. Everything between your PC and phone is encrypted."
+    ],
+    [
+     "improved",
+     "Honey is read every few seconds the whole time Lune is open, also while it's paused or stopped. Honey you make while it's stopped counts toward your total, but not toward the session."
+    ],
+    [
+     "improved",
+     "Starting a run waits for a fresh honey reading, so an old saved amount is never reported as the starting honey."
+    ],
+    [
+     "fixed",
+     "Lune no longer leaves a quest field early when the goal's number is cut off on screen (\"867,000,000/1,000,000,0...\")."
+    ]
+   ]
+  },
   {
    "version": "0.18.0",
    "date": "2026-12-29",
@@ -890,6 +914,6 @@
    ]
   }
  ],
- "download_sha256": "ed3d071a3a5ed082a04cefa9c0d968506d34c92ce6bc3bd308482e49fa9064d4",
- "download_version": "0.18.0"
+ "download_sha256": "addaa3519a96b280b4ca0c62d9501b07828ebf02d6b34ec2740e4718b54ba51c",
+ "download_version": "0.19.2"
 }

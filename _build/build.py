@@ -99,7 +99,7 @@ def page(key, path, title, desc, body, extra_head=""):
     <div class="foot-grid">
       <div><a class="brand" href="/"><img src="/assets/img/icon-64.png" width="30" height="30" alt="">Lune</a>
         <p>A free Bee Swarm Simulator macro for Windows, in active development.</p></div>
-      <div><h5>Product</h5><ul><li><a href="/features/">Features</a></li><li><a href="/download/">Download</a></li><li><a href="/changelog/">Changelog</a></li></ul></div>
+      <div><h5>Product</h5><ul><li><a href="/features/">Features</a></li><li><a href="/download/">Download</a></li><li><a href="/relay/">Relay phone app</a></li><li><a href="/changelog/">Changelog</a></li></ul></div>
       <div><h5>Help</h5><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/#troubleshooting">Troubleshooting</a></li><li><a href="/community/">Community</a></li></ul></div>
       <div><h5>Lune</h5><ul><li><a href="/about/">About</a></li><li><a href="{DISCORD}" target="_blank" rel="noopener">Discord</a></li><li><a href="{GITHUB}" target="_blank" rel="noopener">Source code</a></li></ul></div>
     </div>
@@ -155,6 +155,7 @@ WORKS = [
     ("Progress guide", "Stage-by-stage progression from a guide video, with checklists and the materials you still need."),
     ("Honey tracking", "Reads your honey for Discord updates and the stuck check, and remembers it between restarts."),
     ("Discord updates", "Every step of the run posted like Natro, with Honey/Pollen images and a live honey message."),
+    ("Phone app", "Watch and control Lune from your phone with Relay, with notifications. New, being tested."),
     ("Themes and profiles", "8 themes, custom colors, macro profiles, backups."),
     ("Floating window", "Fixed-size window with an optional always-on-top pin."),
     ("Home page", "Your current setup, your own welcome message, and a status bar you set up yourself."),
@@ -170,7 +171,7 @@ REQS = [
     ("Runtime", "Microsoft Edge WebView2 (built into Windows 11 and most Windows 10 PCs)"),
     ("Honey reading", "Windows' built-in text recognition (OCR) with an English language pack"),
     ("Game", "Roblox with Bee Swarm Simulator open and not minimized"),
-    ("Disk", "About 13 MB for the app, plus your settings"),
+    ("Disk", "About 16 MB for the app, plus your settings"),
 ]
 def status_list(items, ok):
     icn = ic("check") if ok else ic("clock")
@@ -453,6 +454,11 @@ DOCS = [
 <li>Use the ⋯ next to an item to skip it or add a note. <strong>Your goals</strong> holds things the guide doesn't cover.</li>
 <li>Tags show where each line came from: <strong>Slide</strong> (written on screen), <strong>In game</strong> or <strong>Narration</strong>, with the video time.</li></ul>
 <h3>Profiles</h3><p>Save your whole macro setup as a profile in <strong>Settings → Profiles</strong> and load it again in one click. The dashboard shows which profile is loaded.</p>"""),
+  ("phone-app", "Phone app", """<p>Relay shows Lune on your phone and lets you control it from anywhere. It works on Android, and in the browser on iPhone.</p>
+<ol><li>Get it from the <a class="link" href="/relay/">Relay page</a>.</li>
+<li>In Lune, open <strong>Settings → Phone app</strong> and turn it on.</li>
+<li>In Relay, pick Lune and scan the QR code. It connects by itself from then on.</li></ol>
+<p>Keep your pairing code to yourself: anyone who has it can control Lune. If someone got it, make a new one in <strong>Settings → Phone app</strong>, which disconnects every phone.</p>"""),
   ("discord-bot", "Discord bot", """<p>Lune can run its own Discord bot, so you can check on it and control it from your phone with slash commands:</p>
 <ul><li><code>/status</code>: state, field, run time and honey</li><li><code>/start</code>, <code>/pause</code> (pause or resume) and <code>/stop</code></li><li><code>/honey</code>, <code>/screenshot</code>, <code>/quests</code> and <code>/log</code></li></ul>
 <h3>Setting it up</h3><ol><li>Go to <a class="link" href="https://discord.com/developers/applications" target="_blank" rel="noopener">discord.com/developers/applications</a> and click <strong>New Application</strong>. Name it whatever you like.</li>

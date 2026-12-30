@@ -1,4 +1,4 @@
 {
   "version": "1.0.0",
-  "needs": "Needs a Lune with Phone app in its Settings (0.19.2 or newer), or a Natro with the phone add-on. The public Lune download doesn't have it yet."
+  "needs": "Needs Lune 0.19.2 or newer, which is on the download page. Natro needs a phone add-on that isn't out yet."
 }

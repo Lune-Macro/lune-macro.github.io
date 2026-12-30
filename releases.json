@@ -1,7 +1,7 @@
 {
- "download_url": "https://lune-macro.github.io/download/Lune-v0.18.0.exe",
- "download_version": "0.18.0",
- "download_sha256": "ed3d071a3a5ed082a04cefa9c0d968506d34c92ce6bc3bd308482e49fa9064d4",
+ "download_url": "https://lune-macro.github.io/download/Lune-v0.19.2.exe",
+ "download_version": "0.19.2",
+ "download_sha256": "addaa3519a96b280b4ca0c62d9501b07828ebf02d6b34ec2740e4718b54ba51c",
  "site": "https://lune-macro.github.io",
  "discord": "https://discord.gg/P6Z3xewhE6",
  "requirements": [
@@ -23,7 +23,7 @@
   ],
   [
    "Disk",
-   "About 13 MB for the app, plus your settings"
+   "About 16 MB for the app, plus your settings"
   ]
  ],
  "works": [
@@ -64,6 +64,10 @@
    "Every step of the run posted like Natro, with Honey/Pollen images and a live honey message."
   ],
   [
+   "Phone app",
+   "Watch and control Lune from your phone with Relay, with notifications. New, being tested."
+  ],
+  [
    "Themes and profiles",
    "8 themes, custom colors, macro profiles, backups."
   ],
@@ -96,6 +100,30 @@
  ],
  "notice": "",
  "releases": [
+  {
+   "version": "0.19.2",
+   "date": "2026-12-30",
+   "kind": "Test build",
+   "summary": "Control Lune from your phone with Relay.",
+   "changes": [
+    [
+     "new",
+     "Phone app (Settings → Phone app): see your honey, updates, quests and log on your phone, get notifications, take screenshots, and start, pause or stop Lune from anywhere. Get Relay at lune-macro.github.io/relay. Everything between your PC and phone is encrypted."
+    ],
+    [
+     "improved",
+     "Honey is read every few seconds the whole time Lune is open, also while it's paused or stopped. Honey you make while it's stopped counts toward your total, but not toward the session."
+    ],
+    [
+     "improved",
+     "Starting a run waits for a fresh honey reading, so an old saved amount is never reported as the starting honey."
+    ],
+    [
+     "fixed",
+     "Lune no longer leaves a quest field early when the goal's number is cut off on screen (\"867,000,000/1,000,000,0...\")."
+    ]
+   ]
+  },
   {
    "version": "0.18.0",
    "date": "2026-12-29",
@@ -665,46 +693,6 @@
     [
      "changed",
      "Message colors match Lune's orange."
-    ]
-   ]
-  },
-  {
-   "version": "0.9.0",
-   "date": "2026-12-28",
-   "kind": "Test build",
-   "summary": "Gathering, using Natro Macro's paths and patterns.",
-   "changes": [
-    [
-     "new",
-     "Gathering: Lune resets to your hive, travels to up to 3 fields in turn, places your sprinkler, gathers until the time or backpack limit, goes back and makes honey."
-    ],
-    [
-     "new",
-     "Uses Natro Macro's field paths for all 17 fields (walk or cannon) and all 12 of its gather patterns, with each field's usual pattern, size and sprinkler spot as defaults."
-    ],
-    [
-     "new",
-     "Sprinkler placement for Basic, Silver, Golden, Diamond and Supreme sprinklers."
-    ],
-    [
-     "new",
-     "Gather page: pattern, size, minutes and backpack limit per slot; travel, return, sprinkler and bee count settings."
-    ],
-    [
-     "changed",
-     "Move speed takes decimals (for example 33.35) so walks are timed exactly."
-    ],
-    [
-     "changed",
-     "Lune is now open source under the GNU GPL v3, because it uses Natro Macro's files."
-    ],
-    [
-     "known",
-     "Not yet tested in-game across every field. Haste and other speed buffs aren't detected, so walks are timed from your base move speed."
-    ],
-    [
-     "known",
-     "Dying mid-gather and the honey balloon aren't handled yet."
     ]
    ]
   }

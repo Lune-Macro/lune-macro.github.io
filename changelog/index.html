@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=0.18.0b">
+<link rel="stylesheet" href="/assets/site.css?v=0.19.2b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,8 +39,11 @@
 <section class="phead"><div class="wrap"><span class="eyebrow">Changelog</span><h1>Every change, every build.</h1><p>Newest first. v0.11.0 is the first public build, an early test build; earlier versions were private test builds.</p></div></section>
 <section class="section" style="border-top:0;padding-top:40px"><div class="wrap">
   <div class="filters" role="group" aria-label="Filter changes"><button class="chip" type="button" data-type="all" aria-pressed="true">All</button><button class="chip" type="button" data-type="new" aria-pressed="false">New</button><button class="chip" type="button" data-type="improved" aria-pressed="false">Improved</button><button class="chip" type="button" data-type="changed" aria-pressed="false">Changed</button><button class="chip" type="button" data-type="fixed" aria-pressed="false">Fixed</button><button class="chip" type="button" data-type="known" aria-pressed="false">Known issues</button><label class="search"><span class="sr">Search the changelog</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="cl-q" type="search" placeholder="Search changes" autocomplete="off"></label></div>
-  <div class="timeline" data-changelog><article class="rel latest" id="v0-18-0">
-  <div class="rel-side"><h2>v0.18.0</h2><time datetime="2026-12-29">Dec 29, 2026</time><span class="pill acc">Test build · latest</span></div>
+  <div class="timeline" data-changelog><article class="rel latest" id="v0-19-2">
+  <div class="rel-side"><h2>v0.19.2</h2><time datetime="2026-12-30">Dec 30, 2026</time><span class="pill acc">Test build · latest</span></div>
+  <div class="rel-body"><h3>Control Lune from your phone with Relay.</h3><ul class="changes"><li data-type="new"><span class="ctype new">New</span><span>Phone app (Settings → Phone app): see your honey, updates, quests and log on your phone, get notifications, take screenshots, and start, pause or stop Lune from anywhere. Get Relay at lune-macro.github.io/relay. Everything between your PC and phone is encrypted.</span></li><li data-type="improved"><span class="ctype improved">Improved</span><span>Honey is read every few seconds the whole time Lune is open, also while it&#x27;s paused or stopped. Honey you make while it&#x27;s stopped counts toward your total, but not toward the session.</span></li><li data-type="improved"><span class="ctype improved">Improved</span><span>Starting a run waits for a fresh honey reading, so an old saved amount is never reported as the starting honey.</span></li><li data-type="fixed"><span class="ctype fixed">Fixed</span><span>Lune no longer leaves a quest field early when the goal&#x27;s number is cut off on screen (&quot;867,000,000/1,000,000,0...&quot;).</span></li></ul></div>
+</article><article class="rel" id="v0-18-0">
+  <div class="rel-side"><h2>v0.18.0</h2><time datetime="2026-12-29">Dec 29, 2026</time><span class="pill">Test build</span></div>
   <div class="rel-body"><h3>Control Lune from Discord with its own bot.</h3><ul class="changes"><li data-type="new"><span class="ctype new">New</span><span>Discord bot (Settings → Notifications → Discord bot): slash commands /status, /start, /pause, /stop, /honey, /screenshot, /quests and /log, for the Discord user IDs you allow. Install it to your account to use it in any DM or server. See Docs → Discord bot for setup.</span></li><li data-type="new"><span class="ctype new">New</span><span>The Lune Discord server has a bot too: /download, /changelog, /faq and /links, and it posts when a new version is out.</span></li></ul></div>
 </article><article class="rel" id="v0-17-4">
   <div class="rel-side"><h2>v0.17.4</h2><time datetime="2026-12-28">Dec 28, 2026</time><span class="pill">Test build</span></div>
@@ -181,13 +184,13 @@
     <div class="foot-grid">
       <div><a class="brand" href="/"><img src="/assets/img/icon-64.png" width="30" height="30" alt="">Lune</a>
         <p>A free Bee Swarm Simulator macro for Windows, in active development.</p></div>
-      <div><h5>Product</h5><ul><li><a href="/features/">Features</a></li><li><a href="/download/">Download</a></li><li><a href="/changelog/">Changelog</a></li></ul></div>
+      <div><h5>Product</h5><ul><li><a href="/features/">Features</a></li><li><a href="/download/">Download</a></li><li><a href="/relay/">Relay phone app</a></li><li><a href="/changelog/">Changelog</a></li></ul></div>
       <div><h5>Help</h5><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/#troubleshooting">Troubleshooting</a></li><li><a href="/community/">Community</a></li></ul></div>
       <div><h5>Lune</h5><ul><li><a href="/about/">About</a></li><li><a href="https://discord.gg/P6Z3xewhE6" target="_blank" rel="noopener">Discord</a></li><li><a href="https://github.com/Lune-Macro/Lune-Macro" target="_blank" rel="noopener">Source code</a></li></ul></div>
     </div>
-    <div class="foot-bot"><span>Lune v0.18.0 · test build, Dec 29, 2026</span><span>Not affiliated with Roblox Corporation or Onett. Bee Swarm Simulator belongs to its owners.</span></div>
+    <div class="foot-bot"><span>Lune v0.19.2 · test build, Dec 30, 2026</span><span>Not affiliated with Roblox Corporation or Onett. Bee Swarm Simulator belongs to its owners.</span></div>
   </div>
 </footer>
-<script src="/assets/site.js?v=0.18.0b" defer></script>
+<script src="/assets/site.js?v=0.19.2b" defer></script>
 </body>
 </html>
