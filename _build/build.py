@@ -573,7 +573,7 @@ RELAY_APK = f"/relay/Relay-{RELAY['version']}.apk"
 RELAY_SHA = hashlib.sha256((ROOT / RELAY_APK[1:]).read_bytes()).hexdigest()
 rshot = lambda n, alt: f'<img src="/assets/relay/{n}.webp" width="720" height="1520" alt="{e(alt)}" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:18px;border:1px solid var(--line,#2a2420)">'
 relay = f"""
-<section class="phead"><div class="wrap"><img src="/assets/relay/icon.png" width="72" height="72" alt="" style="margin-bottom:18px"><h1>Relay</h1><p>See and control your macro from your phone. Works with Lune and Natro.</p>
+<section class="phead"><div class="wrap"><img src="/assets/relay/icon.png" width="72" height="72" alt="" style="margin-bottom:18px"><h1>Relay</h1><p>See and control Lune from your phone.</p>
   <div class="cta" style="margin-top:24px"><a class="btn btn-primary" href="{RELAY_APK}" download>{ic("download")}Download for Android</a><a class="btn btn-line" href="/app/">Open in your browser</a></div>
   <p class="muted small" style="margin-top:14px">Version {e(RELAY['version'])}, for Android 8 and newer.</p></div></section>
 <section class="section"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;max-width:960px">
@@ -583,7 +583,7 @@ relay = f"""
   <div><h2 style="margin-bottom:20px">Set it up</h2>
     <ol class="steps">
       <li><h4>Install Relay</h4><p>Open the download on your phone. Android may ask you to allow installs from your browser, because Relay isn't on the Play Store.</p></li>
-      <li><h4>Turn it on in your macro</h4><p>In Lune, go to Settings, then Phone app. In Natro, run PHONE APP.bat from your Natro folder.</p></li>
+      <li><h4>Turn it on in your macro</h4><p>In Lune, go to Settings, then Phone app.</p></li>
       <li><h4>Scan the code</h4><p>Pick your macro in Relay and scan the QR code on your PC. After that it connects by itself.</p></li>
     </ol>
     <p class="muted small">{e(RELAY['needs'])}</p>
@@ -593,7 +593,7 @@ relay = f"""
     <p class="muted small" style="word-break:break-all">SHA-256 of the download: <code>{RELAY_SHA}</code></p></div>
 </div></section>
 """
-page("relay", "/relay/", "Relay", "See and control Lune or Natro from your phone: live honey, updates, quests, screenshots and notifications.", relay)
+page("relay", "/relay/", "Relay", "See and control Lune from your phone: live honey, updates, quests, screenshots and notifications.", relay)
 
 # ---------- 404 ----------
 nf = f"""<section class="wrap nf"><span class="big">404</span><h1 style="font-size:36px;margin:12px 0">That page doesn't exist.</h1><p class="muted">It may have moved when the site was rebuilt.</p><div class="cta"><a class="btn btn-primary" href="/">Go home</a><a class="btn btn-line" href="/docs/">Read the docs</a></div></section>"""
