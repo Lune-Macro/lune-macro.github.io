@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  const VERSION = "1.0.0";
+  const VERSION = "1.0.1";
   const $ = (id) => document.getElementById(id);
   const el = (t, c, text) => { const e = document.createElement(t); if (c) e.className = c; if (text != null) e.textContent = text; return e; };
   const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -79,22 +79,27 @@
   }
   function leave() { gen++; link?.close(); link = null; cur = null; st = null; host = false; if (phone) phone.showing(""); }
   document.querySelectorAll(".choice").forEach((b) => (b.onclick = () => switchTo(b.dataset.mode)));
+  const natroOK = () => pcs.some((p) => p.kind === "natro");
+  function natroShown() { document.querySelector('.choice[data-mode="natro"]').hidden = !natroOK(); }
+  natroShown();
 
   // ---------- pairing ----------
   let backTo = ""; // where Back goes from pairing: settings, or nowhere on the first open
   function showPair(from) {
+    if (!mode && !natroOK()) useMode("lune");
     if (!mode) return show("pick");
     backTo = from || "";
+    $("p-back").hidden = !from && !mine().length && !natroOK();
     const n = NAME[mode], step = (...x) => { const l = el("li"), s = el("span"); s.append(...x); l.append(s); return l; }, b = (t) => el("b", "", t);
     $("p-title").textContent = `Pair with ${n}`;
     $("p-steps").replaceChildren(...(mode === "natro"
       ? [step("Open your Natro folder on your PC"), step("Run ", b("PHONE APP.bat")), step("Scan the code it shows")]
       : [step("Open Lune on your PC"), step("Go to ", b("Settings"), ", then ", b("Phone app"), ", and turn it on"), step("Scan the code it shows")]));
-    $("p-other").textContent = `I use ${mode === "natro" ? "Lune" : "Natro"} instead`; $("p-other").hidden = !!from;
+    $("p-other").textContent = `I use ${mode === "natro" ? "Lune" : "Natro"} instead`; $("p-other").hidden = !!from || (mode !== "natro" && !natroOK());
     show("pair", true);
   }
   $("p-other").onclick = () => switchTo(mode === "natro" ? "lune" : "natro");
-  $("p-back").onclick = () => { if (backTo === "set") return showSet(); if (mine().length) return open(cur?.room || mine()[0].room); show("pick", true); };
+  $("p-back").onclick = () => { if (backTo === "set") return showSet(); if (mine().length) return open(cur?.room || mine()[0].room); if (natroOK()) show("pick", true); };
   $("p-type").onclick = () => showCode();
   function showCode(problem) { $("p-err").textContent = problem || ""; show("code", true); if (!problem) { $("p-code").value = ""; count(); } $("p-code").focus({ preventScroll: true }); }
   $("c-back").onclick = () => showPair(backTo);
@@ -587,7 +592,7 @@
   function showSet(move = true) {
     const d = document.documentElement.dataset; document.querySelector(`#s-themes [value="${d.theme}"]`).checked = true;
     const auto = document.querySelector(".mini[data-auto]"); auto.style.setProperty("--accent", Art.themes[mode === "natro" ? "natro" : ""][1].accent);
-    $("s-mode").replaceChildren(...["lune", "natro"].map((m) => { const b = el("button", "", NAME[m]); b.role = "radio"; b.setAttribute("aria-checked", m === mode); b.onclick = () => { if (m !== mode) { buzz(); switchTo(m); } }; return b; }));
+    $("s-macro").hidden = !natroOK(); $("s-mode").replaceChildren(...["lune", "natro"].map((m) => { const b = el("button", "", NAME[m]); b.role = "radio"; b.setAttribute("aria-checked", m === mode); b.onclick = () => { if (m !== mode) { buzz(); switchTo(m); } }; return b; }));
     const list = mine(), names = labels(list);
     $("s-list").replaceChildren(...list.map((p, i) => {
       const b = el("button", "dev"), t = el("div"), dot = el("i", "live" + (p === cur && live() && st?.state !== "Closed" ? " on" : "")); t.append(el("b", "", names[i]), el("small", "", "Notifications: " + LEVELS[p.level || "off"][0].toLowerCase()));

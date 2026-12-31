@@ -111,6 +111,7 @@ const Core = (() => {
       switch (m.k) {
         case "sync":
           if (m.max < this.after) { this.after = 0; this.on.reset(); this.ws.close(); return; } // the relay cleared the room
+          if (m.kind) this.kind = m.kind;
           this.on.sync?.(m); // max: the newest update the relay has, on: the PC is connected
           if (m.state) await this.state(m.state).catch(() => {});
           this.on.host(m.on);
@@ -125,13 +126,17 @@ const Core = (() => {
           if (this.batch) this.batch.push(it); else this.on.feed([it]);
           break;
         }
-        case "host": this.on.host(m.on); break;
+        case "host": if (m.kind) this.kind = m.kind; this.on.host(m.on); break;
         case "state": await this.state(m.d); break;
         case "live": this.on.live((await this.ch.open("live", m.d)).img); break;
         case "res": { const r = await this.ch.open("res", m.d), p = this.pending.get(r.id); if (p) { this.pending.delete(r.id); clearTimeout(p.t); p.ok(r); } break; }
       }
     }
-    async state(d) { const s = await this.ch.open("state", d); this.session = s.session; this.on.state(s); }
+    async state(d) {
+      const s = await this.ch.open("state", d); this.session = s.session;
+      if (this.kind) s.kind = this.kind === "natro" ? "natro" : "lune"; // the relay checks who's really Natro, the PC can't vouch for itself
+      this.on.state(s);
+    }
     async cmd(what, extra = {}) {
       if (!this.ws || this.ws.readyState !== 1) throw new Error("Not connected yet");
       const id = [...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16)).join("");
