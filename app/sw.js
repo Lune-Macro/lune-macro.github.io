@@ -1,5 +1,5 @@
 // Shows notifications, and keeps a copy of the app so it opens without a connection.
-const CACHE = "relay-1.0.1";
+const CACHE = "relay-1.0.2";
 const FILES = ["./", "tokens.css", "app.css", "art.js", "data.js", "core.js", "app.js", "manifest.webmanifest", "img/icon-192.png"];
 const main = self.registration.scope.endsWith("/app/"); // the others only do notifications
 

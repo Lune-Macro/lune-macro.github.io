@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  const VERSION = "1.0.1";
+  const VERSION = "1.0.2";
   const $ = (id) => document.getElementById(id);
   const el = (t, c, text) => { const e = document.createElement(t); if (c) e.className = c; if (text != null) e.textContent = text; return e; };
   const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -10,7 +10,7 @@
   const svg = (tag, a = {}, ...kids) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); e.append(...kids); return e; };
   function icon(name, size = 24) {
     const d = Art.icons[name], solid = d.startsWith("F ");
-    return svg("svg", { width: size, height: size, viewBox: "0 0 24 24", "aria-hidden": "true" }, svg("path", solid ? { d: d.slice(2), fill: "currentColor" } : { d, fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-miterlimit": 10 }));
+    return svg("svg", { width: size, height: size, viewBox: "0 0 24 24", "aria-hidden": "true" }, svg("path", solid ? { d: d.slice(2), fill: "currentColor" } : { d, fill: "none", stroke: "currentColor", "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round" }));
   }
   document.querySelectorAll("[data-icon]").forEach((e) => { const i = icon(e.dataset.icon); e.tagName === "I" ? e.replaceWith(i) : e.prepend(i); });
   document.querySelectorAll("[data-mark]").forEach((e) => e.append(svg("svg", { width: 118, height: 82, viewBox: "8 15.5 48 33", role: "img", "aria-label": "Relay" }, svg("path", { d: Art.mark[0], fill: "#ff9a1f" }), svg("path", { d: Art.mark[1], fill: "var(--text)" }))));
@@ -119,7 +119,7 @@
   };
 
   // The cell shows how pairing is going: a runner around it, filled when it worked, dashed when nothing's there.
-  const HEX = "M48 4L92 29.5V78.5L48 104L4 78.5V29.5Z";
+  const HEX = "M48 10a44 44 0 1 1 0 88a44 44 0 1 1 0-88Z";
   function cell(kind) {
     const s = svg("svg", { width: 96, height: 108, viewBox: "0 0 96 108", "aria-hidden": "true", fill: "none", "stroke-width": 7 });
     if (kind === "wait") s.append(svg("path", { d: HEX, class: "track" }), svg("path", { d: HEX, class: "go", pathLength: 300 }));

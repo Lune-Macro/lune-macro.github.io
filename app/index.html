@@ -5,7 +5,7 @@
 <title>Relay</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;connect-src 'self' wss: ws://127.0.0.1:*;media-src 'self' blob:;object-src 'none';base-uri 'none'">
-<meta name="description" content="See and control Lune or Natro from your phone.">
+<meta name="description" content="See and control Lune from your phone.">
 <meta name="theme-color" content="#131010">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -68,24 +68,26 @@
 
   <section id="v-now" class="view" role="tabpanel" aria-label="Now">
     <div id="tip" class="notice" hidden><p id="tip-t"></p><div class="row"><button class="btn small" id="tip-do"></button><button class="link" id="tip-no">Not now</button></div></div>
-    <div class="top"><h1 id="state">–</h1><span id="run" class="num"></span></div>
-    <p id="field"></p>
+    <h2 class="sec">Right now</h2>
+    <div class="card pad"><div class="top"><h1 id="state">–</h1><span id="run" class="num"></span></div>
+    <p id="field"></p></div>
     <div id="honey" hidden>
-      <h2 class="lab">Honey</h2>
+      <h2 class="sec">Honey</h2>
+      <div class="card"><div class="pad">
       <p class="hero num" id="total"></p>
       <figure id="graph">
         <div class="plot" id="plot"></div>
         <figcaption><span id="g-a"></span><span id="g-b"></span></figcaption>
-      </figure>
-      <dl class="stats"><div><dt>This session</dt><dd class="num" id="gained">–</dd></div><div><dt>Each hour</dt><dd class="num" id="rate">–</dd></div></dl>
+      </figure></div>
+      <dl class="stats"><div><dt>This session</dt><dd class="num" id="gained">–</dd></div><div><dt>Each hour</dt><dd class="num" id="rate">–</dd></div></dl></div>
     </div>
     <img id="live" alt="Honey and pollen in the game right now" hidden>
     <div id="did" hidden>
-      <h2 id="did-t"></h2>
+      <h2 class="sec" id="did-t"></h2>
       <div class="tape" id="tape" role="img"></div>
       <ul class="keys" id="keys"></ul>
     </div>
-    <div class="between head"><h2>Latest</h2><button class="link" id="all">All updates</button></div>
+    <div class="between head"><h2 class="sec">Latest</h2><button class="link" id="all">All updates</button></div>
     <div id="latest"></div>
   </section>
 
